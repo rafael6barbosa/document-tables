@@ -1,6 +1,6 @@
 # Document Tables
 
-Document Tables é uma aplicação web estática, offline e sem dependências para analisar arquivos CSV e montar dicionários de dados em português do Brasil.
+Document Tables é uma aplicação web estática, offline e sem dependências para analisar arquivos CSV e montar dicionários de dados em português do Brasil .
 
 ## Uso
 
