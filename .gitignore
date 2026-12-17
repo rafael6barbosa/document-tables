@@ -1,0 +1,27 @@
+# Dependências e artefatos locais
+node_modules/
+.cache/
+
+# Arquivos temporários e do sistema
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Dados e arquivos produzidos pela aplicação
+*.csv
+*.tsv
+*.json
+*.semantic.json
+*_BACKUP.json
+*_PROJETO.json
+*_DICIONARIO_DADOS.md
+*_DICIONARIO_NORMALIZADO.csv
+
+# Editores
+.vscode/
+.idea/
+
+# O repositório mantém o código-fonte estático.
+# Não adicione exceções para dados privados sem revisar o conteúdo.

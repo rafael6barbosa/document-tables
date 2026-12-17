@@ -1,0 +1,1774 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplicação offline para análise de CSV e documentação de dicionários de dados.">
+  <meta name="theme-color" content="#1769d2">
+  <meta name="color-scheme" content="light dark">
+  <title>Document Tables — Dicionário de Dados</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;--bg:#edf2f8;--panel:#fff;--panel-block:#f8fbff;--panel-block-alt:#eef5fc;--text:#172338;--muted:#62718a;--line:#ccd9e8;--accent:#1769d2;--accent-soft:#eaf3ff;--danger:#a42d36;--warn:#9a5a00;--ok:#16734b;--shadow:0 10px 30px #233a5918}
+    :root[data-theme="dark"]{color-scheme:dark;--bg:#101722;--panel:#182332;--panel-block:#1b2a3d;--panel-block-alt:#22344b;--text:#e9f0fa;--muted:#a3b2c8;--line:#405570;--accent:#79b2ff;--accent-soft:#203854;--danger:#ff8c91;--warn:#ffc15e;--ok:#70d5a5;--shadow:0 10px 30px #0004}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--accent)}
+    .wrap{width:min(1440px,100% - 32px);margin:0 auto}.topbar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.toprow{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:800}.brand h1{font-size:1.05rem;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:.82rem}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.save-status{font-size:.82rem;color:var(--muted)}.save-status[data-state="saved"]{color:var(--ok)}.save-status[data-state="error"]{color:var(--danger)}
+    main{padding:28px 0 56px}.grid{display:grid;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}.panel.collapsed{padding-bottom:18px}.panel.collapsed > :not(.section-title){display:none}.section-title{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px}.section-title h2{font-size:1.28rem;margin:0}.section-title p{margin:4px 0 0;color:var(--muted);font-size:.92rem}.section-title > .panel-toggle + div{margin-right:auto}.panel-heading{display:flex;align-items:center;gap:10px}.panel-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;place-items:center;flex:0 0 auto;font-size:1rem}.panel-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.panel-toggle .arrow{display:inline-block;transition:transform .18s}.panel.collapsed .panel-toggle .arrow{transform:rotate(-90deg)}
+    .section-title > .panel-toggle{margin-left:auto;flex:0 0 auto;align-self:flex-start}.global-panel-tools{display:flex;justify-content:flex-end;gap:8px}.upload{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;transition:.15s}.upload.drag{border-color:var(--accent);background:var(--accent-soft)}.upload strong{display:block;font-size:1.05rem}.upload p{margin:5px 0 14px;color:var(--muted);font-size:.92rem}.toolbar,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:center}.control{display:grid;gap:6px;min-width:145px}.control label,.field label{font-size:.9rem;color:var(--muted);font-weight:650}.control select,.control input,.field input,.field textarea,.field select,.search,.projects select{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px}.field textarea{min-height:82px;resize:vertical}.settings{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:16px}.check{display:flex;align-items:center;gap:7px;min-height:40px}.check label{font-size:.92rem}.hint{font-size:.82rem;color:var(--muted)}.notice{padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:var(--text);font-size:.88rem;margin-top:12px}.notice.warn{background:color-mix(in srgb,#d59115 16%,var(--panel));}.notice.error{background:color-mix(in srgb,#cf3e49 15%,var(--panel));color:var(--danger)}
+    .cards{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:12px;padding:14px;background:color-mix(in srgb,var(--panel) 92%,var(--accent-soft))}.metric span{display:block;font-size:.86rem;color:var(--muted)}.metric strong{display:block;font-size:1.35rem;margin-top:4px;overflow-wrap:anywhere}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.field{display:grid;align-content:start;gap:7px}.field.full{grid-column:1/-1}.field input,.field textarea,.field select{min-width:0;font-size:1rem}.field label{font-size:.92rem}.hint{font-size:.84rem;color:var(--muted)}.source-block{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:16px;background:color-mix(in srgb,var(--accent-soft) 35%,var(--panel))}    .source-block h3{margin:0 0 12px;font-size:1rem}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.columns-tools{display:grid;grid-template-columns:minmax(180px,1fr) 190px auto auto;gap:10px;align-items:center;margin-bottom:12px}.count{font-size:.86rem;color:var(--muted)}.column-list{display:grid;gap:9px}.column-card{border:1px solid var(--line);border-radius:10px;overflow:hidden}.column-card summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:650;display:flex;align-items:center;gap:9px}.column-card summary::-webkit-details-marker{display:none}.column-card summary:before{content:"＋";color:var(--accent);font-weight:800}.column-card[open] summary:before{content:"−"}.column-card summary span{min-width:0;overflow-wrap:anywhere}.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:2px 7px;border-radius:999px;font-size:.72rem;white-space:nowrap}.column-content{border-top:1px solid var(--line);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.column-content h3{margin:0 0 8px;font-size:.95rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:.86rem}.stats div{border-bottom:1px dashed var(--line);padding:4px 0}.stats b{font-weight:650}.doc-fields{display:grid;gap:9px}.doc-fields .field textarea{min-height:68px}.indicator-row{display:grid;grid-template-columns:minmax(140px,.7fr) 1fr auto;gap:8px;align-items:start;border:1px solid var(--line);border-radius:9px;padding:10px}.indicator-row input,.indicator-row textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.indicator-row textarea{min-height:70px;resize:vertical}.indicators{display:grid;gap:8px}.button{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 13px;font-weight:650}.button:hover{border-color:var(--accent);color:var(--accent)}.button.primary{background:var(--accent);border-color:var(--accent);color:#fff}.button.danger{color:var(--danger)}.button:disabled{opacity:.55;cursor:not-allowed}.markdown textarea{width:100%;min-height:420px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:14px;background:var(--bg);font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.projects{display:grid;grid-template-columns:minmax(200px,1fr) repeat(4,auto);gap:8px;align-items:center}.project-list{display:grid;gap:8px}.project-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:9px;padding:10px}.project-item small{display:block;color:var(--muted)}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:9px}.progress{height:5px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:12px}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.column-content{grid-template-columns:1fr}.columns-tools{grid-template-columns:1fr 1fr}.count{grid-column:1/-1}.source-grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr 1fr}.projects select{grid-column:1/-1}.toprow{align-items:flex-start;padding:12px 0}.top-actions{justify-content:flex-end}}
+    @media(max-width:540px){.wrap{width:min(100% - 20px,1440px)}.panel{padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.field.full,.source-block{grid-column:auto}.source-grid{grid-template-columns:1fr}.columns-tools{grid-template-columns:1fr}.count{grid-column:auto}.toprow{display:grid}.top-actions{justify-content:flex-start}.project-item{align-items:flex-start;flex-direction:column}}
+    main > section.panel{background:var(--panel-block)}
+    main > section.panel:nth-of-type(even){background:var(--panel-block-alt)}
+    .panel-toggle{background:#1769d2!important;border-color:#1769d2!important;color:#fff!important;box-shadow:0 3px 10px #1769d24a}
+    .panel-toggle:hover{background:#0f58b5!important;border-color:#0f58b5!important;color:#fff!important}
+    .panel-toggle .arrow{color:#fff!important;font-size:1.1rem;line-height:1;text-shadow:0 1px 1px #0005}
+    .panel.collapsed .section-title{margin-bottom:0}
+    main > section.panel:nth-of-type(1) .panel-toggle{background:#bdd7ff!important;border-color:#91b8ef!important;color:#28568e!important;box-shadow:0 3px 10px #91b8ef55}
+    main > section.panel:nth-of-type(2) .panel-toggle{background:#ffcdbd!important;border-color:#efa78f!important;color:#86462f!important;box-shadow:0 3px 10px #efa78f55}
+    main > section.panel:nth-of-type(3) .panel-toggle{background:#c9ead8!important;border-color:#9bcdb1!important;color:#356a50!important;box-shadow:0 3px 10px #9bcdb155}
+    main > section.panel:nth-of-type(4) .panel-toggle{background:#ead1f5!important;border-color:#caa8dc!important;color:#714a82!important;box-shadow:0 3px 10px #caa8dc55}
+    main > section.panel:nth-of-type(5) .panel-toggle{background:#ffe4a8!important;border-color:#dfbd70!important;color:#79591e!important;box-shadow:0 3px 10px #dfbd7055}
+    main > section.panel:nth-of-type(1) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(2) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(3) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(4) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(5) .panel-toggle .arrow{color:inherit!important;text-shadow:none}
+    main > section.panel:nth-of-type(1) .panel-toggle:hover,
+    main > section.panel:nth-of-type(2) .panel-toggle:hover,
+    main > section.panel:nth-of-type(3) .panel-toggle:hover,
+    main > section.panel:nth-of-type(4) .panel-toggle:hover,
+    main > section.panel:nth-of-type(5) .panel-toggle:hover{filter:brightness(.96)}
+      .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100% - 32px));padding:12px 18px;border-radius:10px;background:var(--text);color:var(--bg);box-shadow:var(--shadow);font-size:.92rem}
+    .toast.error{background:var(--danger);color:#fff}.toast[hidden]{display:none}
+    .button .ico{width:1.05em;height:1.05em;flex:0 0 auto;vertical-align:-0.18em;margin-right:.4em}
+    .block-ico{width:1.4em;height:1.4em;flex:0 0 auto;color:var(--accent,#1769d2);margin-right:.45em;vertical-align:-0.25em}
+    .section-title h2{display:flex;align-items:center;gap:.1em}
+    .button{display:inline-flex;align-items:center;justify-content:center}
+    [hidden]{display:none!important}.req{color:var(--danger);font-weight:800;margin-left:2px}
+    /* ===== AVISO DE FORMATO (warning, não bloqueia) =====
+       Palavras-chave: validação de formato, aviso amarelo/laranja, mismatch, não confere com o exemplo.
+       Classe .fmt-warn é colocada/retirada no <input> por applyFormatFeedback() (JS).
+       Classe .hint.warn é colocada/retirada no <span class="hint"> logo abaixo do campo. */
+    .field input.fmt-warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
+    .hint.warn{color:var(--warn);font-weight:650}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap toprow">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">DT</div><div><h1>Document Tables</h1><p>Dicionário de dados local e privado</p></div></div>
+    <div class="top-actions"><span id="saveStatus" class="save-status" data-state="saved" role="status">Verificando armazenamento…</span><button class="button" id="themeButton" type="button" aria-label="Alternar tema"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button><button class="button" id="backupButton" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Exportar backup</span></button><button class="button" id="restoreButton" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg><span>Importar backup</span></button><button class="button" id="expandAllPanels" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Expandir todos os blocos</span></button><button class="button" id="collapseAllPanels" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span>Ocultar todos os blocos</span></button></div>
+  </div></header>
+  <main class="wrap grid">
+    <section class="panel" aria-labelledby="importTitle">
+      <div class="section-title"><div><h2 id="importTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>Importar amostra dos dados</h2><p>O arquivo é analisado neste navegador e não é enviado a nenhum servidor.</p></div><span id="fileName" class="hint">Nenhum arquivo selecionado</span></div>
+      <div id="dropZone" class="upload" tabindex="0" role="button" aria-label="Solte um CSV ou selecione um arquivo">
+        <strong>Arraste e solte seu CSV aqui</strong><p>ou escolha um arquivo do seu dispositivo</p><div class="toolbar"><button class="button primary" id="selectFile" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Selecionar CSV</span></button><button class="button" id="reanalyzeButton" type="button" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg><span>Reanalisar</span></button></div>
+        <input id="csvFile" class="visually-hidden" type="file" accept=".csv,text/csv,text/plain">
+      </div>
+      <div class="settings" aria-label="Configurações de análise">
+        <div class="control"><label for="delimiter">Delimitador</label><select id="delimiter"><option value="auto">Detectar automaticamente</option><option value=",">Vírgula (,)</option><option value=";">Ponto e vírgula (;)</option><option value="&#9;">Tabulação</option><option value="|">Pipe (|)</option></select></div>
+        <div class="control"><label for="dateFormat">Formato de data</label><select id="dateFormat"><option value="">Não interpretar datas</option><option value="DD/MM/YYYY">DD/MM/AAAA</option><option value="MM/DD/YYYY">MM/DD/AAAA</option><option value="YYYY-MM-DD">AAAA-MM-DD</option></select></div>
+        <div class="control"><label for="decimalSeparator">Separador decimal</label><select id="decimalSeparator"><option value=".">Ponto (.)</option><option value=",">Vírgula (,)</option></select></div>
+        <div class="control"><label for="encoding">Codificação</label><select id="encoding"><option value="utf-8">UTF-8</option><option value="windows-1252">Windows-1252 / Latin-1</option></select></div>
+        <div class="control"><label for="nullValues">Literais nulos (separados por vírgula)</label><input id="nullValues" value="NULL,N/A,None,NaN" aria-describedby="nullHint"></div>
+        <div class="check"><input id="hasHeader" type="checkbox" checked><label for="hasHeader">Primeira linha contém cabeçalho</label></div>
+      </div>
+      <p id="nullHint" class="hint">Campos vazios e só com espaços também são nulos; “0” nunca é nulo por padrão.</p>
+      <div id="storageNotice" class="notice" hidden></div><div id="analysisMessage" class="notice" hidden role="status"></div>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    </section>
+    <section class="panel" aria-labelledby="summaryTitle">
+      <div class="section-title"><div><h2 id="summaryTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Resumo geral</h2><p>Informações do conjunto e detalhes que você pode complementar.</p></div></div>
+      <div id="metrics" class="cards"></div>
+      <div class="form-grid">
+        <div class="field full"><label for="generalDescription">Descrição</label><textarea id="generalDescription" data-general="descricao"></textarea></div>
+        <div class="source-block">
+          <h3>Fonte do objeto</h3>
+          <div class="source-grid">
+            <div class="field"><label for="originType">Tipo de localização<span class="req" aria-hidden="true">*</span></label><select id="originType" data-src="origemTipo" aria-required="true"></select><span class="hint">Escolha onde o objeto ou arquivo está armazenado.</span></div>
+            <div class="field"><label for="originLocation">Local ou caminho completo<span class="req" aria-hidden="true">*</span></label><input id="originLocation" data-general="origemDetalhe" aria-required="true" aria-describedby="originHint" placeholder="Informe o endereço completo da origem"><span id="originHint" class="hint" aria-live="polite"></span></div>
+            <div class="field"><label for="objectName">Nome do Objeto Completo<span class="req" aria-hidden="true">*</span></label><input id="objectName" data-general="nomeObjetoCompleto" aria-required="true" aria-describedby="objectHint" placeholder="Nome completo do objeto"><span id="objectHint" class="hint" aria-live="polite"></span></div>
+            <div class="field"><label for="sourceType">Tipo de origem<span class="req" aria-hidden="true">*</span></label><select id="sourceType" data-src="tipoOrigem" aria-required="true"></select><span class="hint">As opções variam conforme o tipo de localização.</span></div>
+            <div class="field"><label for="connectionType">Tipo de conexão</label><select id="connectionType" data-src="tipoConexao"></select><span class="hint">Tecnologia de acesso, independente da origem (ex.: SQL Server via OLE DB ou JDBC).</span></div>
+            <div class="field"><label for="fileFormat">Formato do arquivo<span id="fileReq" class="req" aria-hidden="true">*</span></label><select id="fileFormat" data-src="formatoArquivo"></select><span id="fileHint" class="hint"></span></div>
+            <div class="field"><label for="sourceStatus">Status de validação da origem<span class="req" aria-hidden="true">*</span></label><select id="sourceStatus" data-src="statusValidacaoOrigem" aria-required="true"></select><span id="sourceStatusHint" class="hint"></span></div>
+            <div class="field" id="failureField" hidden><label for="failureReason">Motivo da falha de validação</label><input id="failureReason" data-general="motivoFalhaValidacao" placeholder="Descreva o motivo, se conhecido"></div>
+          </div>
+        </div>
+        <div class="field full"><label for="owner">Responsável</label><input id="owner" data-general="responsavel"></div>
+        <div class="field full"><label for="granularity">Granularidade da tabela</label><textarea id="granularity" data-general="granularidade" placeholder="O que representa cada registro?"></textarea></div>
+        <div class="field"><label for="validationStatus">Status de validação da documentação</label><select id="validationStatus" data-general="statusValidacao" data-options="statusValidacao"></select></div>
+        <div class="field"><label for="sensitivity">Classificação de sensibilidade</label><select id="sensitivity" data-general="sensibilidade" data-options="sensibilidade" data-empty="Não informado"></select></div>
+        <div class="field"><label for="docVersion">Versão da documentação</label><input id="docVersion" data-general="versaoDocumentacao"></div>
+        <div class="field"><label for="updatedAt">Data de atualização</label><input id="updatedAt" readonly aria-describedby="updatedHint"><span id="updatedHint" class="hint">Atualizada automaticamente a cada alteração.</span></div>
+        <div class="field full"><label for="relatedInput">Objetos relacionados</label>
+          <div class="row"><input id="relatedInput" style="flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px" placeholder="Nome do objeto relacionado (ex.: banco.schema.tabela)"><button class="button primary" id="addRelated" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Inserir</span></button></div>
+          <span class="hint">Digite o nome e clique em Inserir (ou Enter). Cada objeto é adicionado à lista abaixo.</span>
+          <div id="relatedList" class="indicators"></div></div>
+        <div class="field full"><label>Indicadores</label><div id="indicatorsList" class="indicators"></div><button class="button" id="addIndicator" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Adicionar indicador</span></button></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="columnsTitle">
+      <div class="section-title"><div><h2 id="columnsTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Documentação das colunas</h2><p>Estatísticas automáticas à esquerda; documentação manual à direita.</p></div></div>
+      <div class="columns-tools"><input id="columnSearch" class="search" type="search" placeholder="Pesquisar coluna…" aria-label="Pesquisar coluna"><select id="typeFilter" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select><label class="check"><input id="nullFilter" type="checkbox"><span>Somente com nulos</span></label><button class="button" id="toggleColumns" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span>Expandir todos</span></button><span id="documentedCount" class="count"></span></div>
+      <div id="columnList" class="column-list"><div class="empty">Importe um CSV para analisar as colunas.</div></div>
+    </section>
+    <section class="panel markdown" aria-labelledby="markdownTitle">
+      <div class="section-title"><div><h2 id="markdownTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>Dicionário em Markdown</h2><p>Atualizado automaticamente. Texto selecionável para revisão.</p></div><div class="toolbar"><button class="button" id="copyMarkdown" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></button><button class="button primary" id="downloadMarkdown" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar Markdown</span></button><button class="button primary" id="downloadCsv" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Baixar CSV normalizado</span></button><button class="button primary" id="downloadSemantic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg><span>Baixar dataset.semantic.json</span></button></div></div>
+      <textarea id="markdownOutput" aria-label="Visualização Markdown" spellcheck="false"></textarea>
+    </section>
+    <section class="panel" aria-labelledby="projectsTitle">
+      <div class="section-title"><div><h2 id="projectsTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Meus projetos</h2><p>Armazenados somente neste navegador. Exporte backups para preservá-los.</p></div></div>
+      <div class="projects"><select id="projectSelect" aria-label="Selecionar projeto"></select><button class="button" id="openProject" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/></svg><span>Abrir</span></button><button class="button" id="duplicateProject" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Duplicar</span></button><button class="button" id="exportProject" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Exportar JSON</span></button><button class="button danger" id="deleteProject" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg><span>Excluir</span></button></div>
+      <div id="projectList" class="project-list" style="margin-top:12px"></div>
+    </section>
+    <p class="hint">A persistência do navegador não é um backup permanente. O navegador pode limpar os dados, e o armazenamento de páginas abertas como arquivo pode variar.</p>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script>
+  /* =====================================================================
+     ÍNDICE DO CÓDIGO / CODE MAP  (leia primeiro — humanos e IA)
+     =====================================================================
+     App de página única (HTML + CSS + JS, sem dependências) para documentar
+     projetos de dados / dicionário de dados a partir de um CSV.
+     Sinônimos: data dictionary, dicionário de dados, catálogo, metadados,
+     documentação de tabela, ficha da origem.
+
+     Para localizar algo, procure pela palavra-chave (Ctrl+F):
+
+     [CONSTANTES E MODELO]   STORAGE_KEY, blankInfo, blankDoc, OPTIONS,
+                             SOURCE_CATALOG, LOCATION_SOURCES, FILE_LOCATIONS
+                             -> listas de opções (selects) e formato dos dados.
+     [VALIDAÇÃO DE FORMATO]  getSourceExamples, getPathPatterns,
+                             getObjectPatterns, checkFormat,
+                             applyFormatFeedback, refreshFormatWarnings
+                             -> avisos de "não confere com o exemplo" nos campos
+                                "Local ou caminho completo" e "Nome do Objeto
+                                Completo". NUNCA bloqueia a digitação.
+     [PERSISTÊNCIA]          checkStorage, loadStore, persistNow, scheduleSave
+                             -> localStorage, salvar automático, backup.
+     [PROJETO]               makeProject, normalizeProject, activeProject,
+                             renderProject, renderProjects, openProjectById
+     [ORIGEM / FONTE]        refreshSourceFields, onSourceSelect, updateGeneral,
+                             resetSourceValidation, fillSelect, sourceGroups
+                             -> tipo de localização, tipo de origem, status.
+     [OBJ. RELACIONADOS]     renderRelated, addRelated
+     [EXPORTAÇÃO]            generateGeneralMarkdown, buildMarkdown,
+                             buildSemanticJson, buildNormalizedCsv, csvCell,
+                             exportProject, downloadBlob
+     [IMPORTAÇÃO / CSV]      acceptCSV, runAnalysis, analyzeRows, parseCSV,
+                             detectDelimiter, classifyValue, parseDateValue,
+                             createWorker (Web Worker em string — duplica
+                             algumas funções do thread principal)
+     [UI]                    renderColumns, renderMetrics, renderIndicators,
+                             setupPanelToggles, notify, initialize (ponto de
+                             entrada: liga os eventos e carrega o estado)
+     ===================================================================== */
+  (() => {
+    "use strict";
+    const STORAGE_KEY = "csv-data-dictionary.projects.v1";
+    const FORMAT_VERSION = "1.0";
+    const DISTINCT_LIMIT = 20000;
+    const byId = id => document.getElementById(id);
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const now = () => new Date().toISOString();
+    const blankInfo = () => ({ descricao:"", nomeObjetoCompleto:"", origemTipo:"Banco de dados", origemDetalhe:"",
+      responsavel:"", observacoes:"", granularidade:"", versaoDocumentacao:"1.0",
+      statusValidacao:"Não validado", sensibilidade:"", tipoOrigem:"", formatoArquivo:"", tipoConexao:"", objetosRelacionados:[],
+      statusValidacaoOrigem:"Não validada", dataValidacaoOrigem:"", motivoFalhaValidacao:"", indicadores:[] });
+    const blankDoc = () => ({ nomeExibicao:"", tipoDocumentado:"", descricao:"", regraNegocio:"", origem:"", observacoes:"",
+      tipoSemantico:"", papelColuna:"Não definido", obrigatoriedade:"Não definido", agregacao:"", validado:false });
+    const OPTIONS = {
+      statusValidacao:["Não validado","Em validação","Validado"],
+      sensibilidade:["Público","Interno","Confidencial","Restrito"],
+      origemTipo:["Banco de dados","Arquivo local ou de rede","FTP / SFTP","Data Lake / Cloud Storage","API / Web Service","Página Web / HTTP","SharePoint / OneDrive","Streaming / Mensageria","Plataforma de dados","Outros","Não informado"],
+      tipoConexao:["OLE DB","ODBC","JDBC","ADO.NET","Conector nativo","REST / HTTP","SOAP","FTP","SFTP","SMB","WebDAV","SDK","Não aplicável","Outro","Não informado"],
+      formatoArquivo:["CSV","TXT","XLS","XLSX","JSON","XML","Parquet","Delta","ORC","Avro","ZIP","PDF","HTML","Outros","Não aplicável","Não informado"],
+      statusValidacaoOrigem:["Não validada","Validada","Inexistente","Inacessível","Sem permissão","Estrutura inválida","Dados desatualizados","Conteúdo inválido"],
+      tipoSemantico:["Identificador","Categoria","Data","Medida","Percentual","Texto","URL","Booleano"],
+      papelColuna:["Não definido","Chave primária","Chave estrangeira","Dimensão","Métrica","Atributo"],
+      obrigatoriedade:["Não definido","Obrigatório","Opcional","Condicional"],
+      agregacao:["Não agregar","Soma","Média","Contagem","Contagem distinta","Mínimo","Máximo"]
+    };
+    const nul = value => { const text = String(value ?? "").trim(); return text ? text : null; };
+    const SOURCE_CATALOG = [
+      { label:"Banco de dados", items:["SQL Server","Oracle","PostgreSQL","MySQL / MariaDB","MongoDB","Azure SQL","Outros bancos de dados"] },
+      { label:"Arquivos e armazenamento", items:["File System","SMB / Compartilhamento de rede","FTP","SFTP","Azure Blob Storage","Azure Data Lake Gen2","Amazon S3","Google Cloud Storage"] },
+      { label:"APIs e Web", items:["REST API","SOAP","GraphQL","HTTP / HTTPS","Web Scraping"] },
+      { label:"Plataformas e serviços", items:["SharePoint","OneDrive","Dataverse","Databricks","Microsoft Fabric","Snowflake","Azure Synapse","SAP","Salesforce"] },
+      { label:"Streaming e mensageria", items:["Apache Kafka","Azure Event Hubs","Azure Service Bus","RabbitMQ"] },
+      { label:"Outros", items:["Outro","Não informado"] }
+    ];
+    const LOCATION_SOURCES = {
+      "Banco de dados":["SQL Server","Oracle","PostgreSQL","MySQL / MariaDB","MongoDB","Azure SQL","Outros bancos de dados"],
+      "Arquivo local ou de rede":["File System","SMB / Compartilhamento de rede"],
+      "FTP / SFTP":["FTP","SFTP"],
+      "Data Lake / Cloud Storage":["Azure Blob Storage","Azure Data Lake Gen2","Amazon S3","Google Cloud Storage"],
+      "API / Web Service":["REST API","SOAP","GraphQL","HTTP / HTTPS"],
+      "Página Web / HTTP":["HTTP / HTTPS","Web Scraping"],
+      "SharePoint / OneDrive":["SharePoint","OneDrive"],
+      "Streaming / Mensageria":["Apache Kafka","Azure Event Hubs","Azure Service Bus","RabbitMQ"],
+      "Plataforma de dados":["Dataverse","Databricks","Microsoft Fabric","Snowflake","Azure Synapse","SAP","Salesforce"]
+    };
+    const FILE_LOCATIONS = ["Arquivo local ou de rede","FTP / SFTP","Data Lake / Cloud Storage","SharePoint / OneDrive"];
+    const NOT_VALIDATED = "Não validada", VALIDATED = "Validada";
+
+    /* =====================================================================
+       VALIDAÇÃO DE FORMATO — "Local ou caminho completo" e "Nome do Objeto Completo"
+       =====================================================================
+       Palavras-chave / sinônimos: regex, expressão regular, validar, validação
+       de formato, máscara, padrão, pattern, mismatch, "não bate com o exemplo",
+       warning, aviso, alerta, caminho, path, URL, URI, UNC, FTP, SFTP, objeto,
+       tabela, arquivo, tópico, endpoint.
+
+       COMO FUNCIONA
+       1. O "Tipo de localização" (info.origemTipo) e o "Tipo de origem"
+          (info.tipoOrigem) escolhem qual padrão (RegExp) vale para cada campo.
+       2. A cada digitação, applyFormatFeedback() compara o texto com o padrão.
+       3. Se NÃO bater: o campo ganha a classe .fmt-warn (cor de aviso) e a dica
+          abaixo mostra "⚠ ... Exemplo: ...". Se bater ou estiver vazio: volta ao normal.
+       4. É só AVISO. Nada é bloqueado, o valor é salvo e exportado normalmente.
+
+       ONDE ALTERAR
+       - Exemplos mostrados ao usuário ........ getSourceExamples()
+       - Regex do "Local ou caminho completo" . getPathPatterns()
+       - Regex do "Nome do Objeto Completo" ... getObjectPatterns()
+       - Cores/estilo do aviso ................ CSS: --warn, .fmt-warn, .hint.warn
+       REGRA DE OURO: se mudar um exemplo, ajuste a regex correspondente (e vice-versa).
+       Tipos sem exemplo (Outros, Não informado, e a maioria dos casos de
+       "Streaming" no caminho) não são validados: retornam null.
+       ===================================================================== */
+
+    // ---- Peças reutilizáveis das regex (não usar sozinhas) ----
+    // HOST: nome de servidor, domínio ou IPv4 (ex.: servidor, srv-01.empresa.com, 10.0.0.5).
+    const RX_HOST = "[A-Za-z0-9_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_])?";
+    // PORT: porta opcional (ex.: :21, :1433).
+    const RX_PORT = "(?::\\d{1,5})?";
+    // WSEG: um trecho de caminho do Windows (sem \ / : * ? " < > |).
+    const RX_WSEG = String.raw`[^\\/:*?"<>|\r\n]+`;
+    // Uma parte de identificador SQL: simples, [colchetes], "aspas" ou `crases`.
+    const RX_IDENT = String.raw`(?:\[[^\]\r\n]+\]|"[^"\r\n]+"|\x60[^\x60\r\n]+\x60|[\p{L}_#@][\p{L}\p{N}_$#@]*)`;
+
+    /**
+     * Cria um RegExp "ancorado" a partir de texto.
+     * @param {string} source corpo da regex (já com ^ e $)
+     * @param {string} [flags] "i" = ignorar maiúsculas; "u" (sempre ligado) = Unicode
+     */
+    const rx = (source, flags = "") => new RegExp(source, flags + "u");
+
+    /**
+     * EXEMPLOS exibidos no placeholder e na dica de cada campo.
+     * Palavras-chave: exemplo, placeholder, modelo esperado, sample.
+     * @param {string} loc  Tipo de localização (info.origemTipo)
+     * @param {string} src  Tipo de origem (info.tipoOrigem), pode ser ""
+     * @returns {{path:string, object:string}} "" quando não há exemplo (sem validação)
+     */
+    function getSourceExamples(loc, src) {
+      const cloudPath = {
+        "Azure Blob Storage":"https://conta.blob.core.windows.net/container/pasta/",
+        "Amazon S3":"s3://bucket/pasta/",
+        "Google Cloud Storage":"gs://bucket/pasta/"
+      }[src] || "abfss://container@conta.dfs.core.windows.net/pasta/"; // padrão: Azure Data Lake Gen2
+      const paths = {
+        "Banco de dados":"servidor\\instancia / banco / schema",
+        "Arquivo local ou de rede":src.startsWith("SMB") ? "\\\\servidor\\pasta\\arquivo.csv" : "C:\\Dados\\arquivo.csv",
+        "FTP / SFTP":src === "SFTP" ? "sftp://servidor/pasta/" : "ftp://servidor/pasta/",
+        "Data Lake / Cloud Storage":cloudPath,
+        "API / Web Service":"https://api.exemplo.com/v1/",
+        "Página Web / HTTP":"https://site.com/pagina",
+        "SharePoint / OneDrive":"https://empresa.sharepoint.com/sites/BI"
+      };
+      const objects = {
+        "Banco de dados":"database.schema.tabela", "Arquivo local ou de rede":"pasta/arquivo.csv", "FTP / SFTP":"pasta/arquivo.csv",
+        "Data Lake / Cloud Storage":"pasta/arquivo.csv", "API / Web Service":"/v1/clientes", "SharePoint / OneDrive":"Biblioteca/Pasta/Arquivo.xlsx",
+        "Streaming / Mensageria":"nome_do_topico", "Plataforma de dados":"catalog.schema.tabela"
+      };
+      return { path:paths[loc] || "", object:objects[loc] || "" };
+    }
+
+    /**
+     * Regex aceitas para "Local ou caminho completo" (campo #originLocation).
+     * Palavras-chave: validar caminho, path, URL, UNC, drive, FTP, SFTP, S3, abfss, SharePoint.
+     * @returns {RegExp[]|null} lista de padrões (basta UM bater); null = sem validação.
+     */
+    function getPathPatterns(loc, src) {
+      const url = "(?:[/?#]\\S*)?";                       // resto opcional da URL
+      const tail = "(?:/\\S*)?";                          // caminho opcional após o host
+      switch (loc) {
+        case "Banco de dados":
+          // servidor[:porta | ,porta][\instancia][ / banco [ / schema]]  — ex.: servidor\instancia / banco / schema
+          return [rx(String.raw`^${RX_HOST}(?:[:,]\d{1,5})?(?:\\[\w.$-]+)?(?:\s*/\s*[^/\\\s][^/\\\r\n]*?){0,2}\s*$`)];
+        case "Arquivo local ou de rede": {
+          // Unidade de disco: C:\Dados\arquivo.csv  (aceita \ ou /)
+          const drive = rx(String.raw`^[A-Za-z]:[\\/](?:${RX_WSEG}[\\/])*(?:${RX_WSEG})?$`);
+          // UNC (rede Windows): \\servidor\pasta\arquivo.csv  (servidor + ao menos um compartilhamento)
+          const unc = rx(String.raw`^\\\\[^\\/:*?"<>|\s]+(?:\\${RX_WSEG})+\\?$`);
+          const smbUrl = rx(`^smb://${RX_HOST}${RX_PORT}/\\S+$`, "i");
+          const posix = rx(String.raw`^/(?:[^/\r\n]+/)*[^/\r\n]*$`);          // /mnt/dados/arquivo.csv
+          const fileUrl = rx(String.raw`^file:///\S+$`, "i");                  // file:///C:/Dados/a.csv
+          return src.startsWith("SMB") ? [unc, smbUrl] : [drive, unc, posix, fileUrl];
+        }
+        case "FTP / SFTP": {
+          // ftp://servidor/pasta/  |  sftp://servidor/pasta/  (ftps:// também vale para FTP)
+          const scheme = src === "SFTP" ? "sftp" : src === "FTP" ? "ftps?" : "(?:ftps?|sftp)";
+          return [rx(`^${scheme}://${RX_HOST}${RX_PORT}${tail}$`, "i")];
+        }
+        case "Data Lake / Cloud Storage": {
+          const adls = [rx(`^abfss?://[a-z0-9-]+@[a-z0-9]+\\.dfs\\.core\\.windows\\.net${tail}$`, "i"),
+                        rx(`^https://[a-z0-9]+\\.dfs\\.core\\.windows\\.net${tail}$`, "i")];
+          const blob = [rx(`^https://[a-z0-9]+\\.blob\\.core\\.windows\\.net${tail}$`, "i"),
+                        rx(`^wasbs?://[^\\s@/]+@[a-z0-9]+\\.blob\\.core\\.windows\\.net${tail}$`, "i")];
+          const s3 = [rx(`^s3[an]?://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]${tail}$`, "i"),
+                      rx(`^https://(?:[a-z0-9.-]+\\.)?s3[a-z0-9.-]*\\.amazonaws\\.com${tail}$`, "i")];
+          const gcs = [rx(`^gs://[a-z0-9][a-z0-9._-]{1,220}${tail}$`, "i"),
+                       rx(`^https://storage\\.(?:googleapis|cloud\\.google)\\.com${tail}$`, "i")];
+          return ({ "Azure Data Lake Gen2":adls, "Azure Blob Storage":blob, "Amazon S3":s3, "Google Cloud Storage":gcs }[src])
+                 || [...adls, ...blob, ...s3, ...gcs];
+        }
+        case "API / Web Service":
+        case "Página Web / HTTP":
+          // https://api.exemplo.com/v1/  (http também aceito)
+          return [rx(`^https?://${RX_HOST}${RX_PORT}${url}$`, "i")];
+        case "SharePoint / OneDrive":
+          // https://empresa.sharepoint.com/sites/BI  (+ OneDrive: onedrive.live.com, 1drv.ms)
+          return [rx(`^https://[a-z0-9-]+\\.sharepoint\\.(?:com|us|de|cn)${tail}$`, "i"),
+                  rx(`^https://(?:onedrive\\.live\\.com|onedrive\\.com|1drv\\.ms)${tail}$`, "i")];
+        default:
+          return null; // Streaming, Plataforma de dados, Outros, Não informado: sem exemplo => sem validação
+      }
+    }
+
+    /**
+     * Regex aceitas para "Nome do Objeto Completo" (campo #objectName).
+     * Palavras-chave: validar nome do objeto, tabela, database.schema.tabela, arquivo.csv,
+     * endpoint /v1/clientes, tópico, catálogo.
+     * @returns {RegExp[]|null}
+     */
+    function getObjectPatterns(loc) {
+      // pasta/arquivo.ext — cada trecho sem caracteres proibidos, termina em arquivo com extensão.
+      const filePath = sep => rx(String.raw`^(?:${RX_WSEG}${sep})*${RX_WSEG}\.[A-Za-z0-9]{1,10}$`);
+      switch (loc) {
+        case "Banco de dados":
+        case "Plataforma de dados":
+          // 2 a 4 partes separadas por ponto: banco.schema.tabela (aceita [colchetes] e "aspas")
+          return [rx(`^${RX_IDENT}(?:\\.${RX_IDENT}){1,3}$`)];
+        case "Arquivo local ou de rede":
+          return [filePath("[\\\\/]")];            // pasta/arquivo.csv ou pasta\arquivo.csv
+        case "FTP / SFTP":
+        case "Data Lake / Cloud Storage":
+        case "SharePoint / OneDrive":
+          return [filePath("/")];                  // pasta/arquivo.csv, Biblioteca/Pasta/Arquivo.xlsx
+        case "API / Web Service":
+          // /v1/clientes  (aceita {id}, :id e ?query)
+          return [rx(String.raw`^/(?:[\w\-.~%:@!$&'()*+,;={}]+/?)*(?:\?\S*)?$`)];
+        case "Streaming / Mensageria":
+          return [rx(String.raw`^\w[\w.\-/]{0,248}$`)]; // nome_do_topico
+        default:
+          return null;
+      }
+    }
+
+    /**
+     * Compara um texto com a lista de padrões.
+     * @returns {"empty"|"none"|"ok"|"mismatch"}
+     *   empty    = campo vazio (não avisa; a obrigatoriedade é tratada em outro lugar)
+     *   none     = não há padrão para este tipo (não avisa)
+     *   ok       = bate com algum padrão
+     *   mismatch = não bate com nenhum padrão  -> mostrar aviso
+     */
+    function checkFormat(value, patterns) {
+      const text = String(value ?? "").trim();
+      if (!text) return "empty";
+      if (!patterns || !patterns.length) return "none";
+      return patterns.some(pattern => pattern.test(text)) ? "ok" : "mismatch";
+    }
+
+    /**
+     * Pinta (ou limpa) o aviso de um campo. Nunca impede a digitação nem altera o valor.
+     * Palavras-chave: aviso visual, mudar cor, warning, dica, hint, aria-live.
+     * @param {{inputId:string, hintId:string, patterns:(RegExp[]|null), example:string,
+     *          defaultHint:string, defaultPlaceholder:string}} cfg
+     */
+    function applyFormatFeedback(cfg) {
+      const input = byId(cfg.inputId), hint = byId(cfg.hintId);
+      if (!input || !hint) return;
+      const state = checkFormat(input.value, cfg.patterns);
+      const warn = state === "mismatch";
+      input.classList.toggle("fmt-warn", warn);
+      hint.classList.toggle("warn", warn);
+      input.placeholder = cfg.example ? `Ex.: ${cfg.example}` : cfg.defaultPlaceholder;
+      hint.textContent = warn
+        ? `⚠ O que foi preenchido não confere com o exemplo esperado. Exemplo: ${cfg.example}`
+        : (cfg.example ? `Exemplo: ${cfg.example}` : cfg.defaultHint);
+    }
+
+    /**
+     * Reavalia os DOIS campos (caminho e objeto) com base no tipo de localização/origem atual.
+     * Chamada por: refreshSourceFields() (troca de tipo / carregar projeto) e
+     * updateGeneral() (a cada digitação).
+     */
+    function refreshFormatWarnings() {
+      const project = activeProject(); if (!project) return;
+      const info = project.informacoesGerais, loc = info.origemTipo || "", src = info.tipoOrigem || "";
+      const example = getSourceExamples(loc, src);
+      applyFormatFeedback({
+        inputId:"originLocation", hintId:"originHint",
+        patterns:example.path ? getPathPatterns(loc, src) : null, example:example.path,
+        defaultHint:"Informe o endereço específico da origem.", defaultPlaceholder:"Informe o endereço completo da origem"
+      });
+      applyFormatFeedback({
+        inputId:"objectName", hintId:"objectHint",
+        patterns:example.object ? getObjectPatterns(loc) : null, example:example.object,
+        defaultHint:"Informe o nome completo conforme a origem.", defaultPlaceholder:"Nome completo do objeto"
+      });
+    }
+    function aiContext(doc) {
+      return `Tipo: ${doc.tipoSemantico || "Não definido"} · Papel: ${doc.papelColuna || "Não definido"} · Obrigatoriedade: ${doc.obrigatoriedade || "Não definido"} · Agregação: ${doc.agregacao || "Não definido"}`;
+    }
+    let projects = [];
+    let activeId = null;
+    let currentFile = null;
+    let saveTimer = null;
+    let storageAvailable = false;
+    let dirty = false;
+    let worker = null;
+    let analysisToken = 0;
+    let storageNoticeText = "";
+    let resumoGeralMarkdown = "";
+
+    function setSaveStatus(text, state) {
+      const el = byId("saveStatus");
+      el.textContent = text;
+      el.dataset.state = state;
+    }
+    function activeProject() { return projects.find(project => project.id === activeId) || null; }
+    function uuid() {
+      return globalThis.crypto?.randomUUID ? crypto.randomUUID() : "p-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+    }
+    function makeProject(fileName) {
+      const stamp = now();
+      return {
+        versao: FORMAT_VERSION, id: uuid(), nomeProjeto: fileName ? fileName.replace(/\.[^.]+$/, "") : "Novo projeto",
+        nomeArquivo: fileName || "", criadoEm: stamp, atualizadoEm: stamp,
+        configuracoes: { delimitador:"auto", possuiCabecalho:true, detectarCabecalho:true, formatoData:"", separadorDecimal:".", valoresNulos:["NULL","N/A","None","NaN"], codificacao:"utf-8" },
+        informacoesGerais: blankInfo(), estatisticasGerais: null, colunas: []
+      };
+    }
+    function isProject(value) {
+      return value && typeof value === "object" && Array.isArray(value.colunas);
+    }
+    function normalizeProject(value) {
+      if (!isProject(value)) throw new Error("o JSON não contém um projeto válido (faltam as colunas).");
+      const project = JSON.parse(JSON.stringify(value));
+      project.versao = FORMAT_VERSION;
+      if (typeof project.id !== "string" || !project.id) project.id = uuid();
+      project.nomeProjeto = project.nomeProjeto || "Projeto importado";
+      project.nomeArquivo = project.nomeArquivo || "";
+      project.criadoEm = project.criadoEm || now();
+      project.atualizadoEm = project.atualizadoEm || now();
+      project.configuracoes = project.configuracoes && typeof project.configuracoes === "object" ? project.configuracoes : {};
+      project.informacoesGerais = project.informacoesGerais && typeof project.informacoesGerais === "object" ? project.informacoesGerais : {};
+      project.informacoesGerais = { ...blankInfo(), ...project.informacoesGerais };
+      project.configuracoes = { delimitador:"auto", possuiCabecalho:true, detectarCabecalho:true, formatoData:"", separadorDecimal:".", valoresNulos:["NULL","N/A","None","NaN"], codificacao:"utf-8", ...project.configuracoes };
+      project.colunas = project.colunas.map((column, index) => {
+        if (!column || typeof column !== "object") throw new Error("O projeto contém uma coluna inválida.");
+        return { id:typeof column.id === "string" ? column.id : `coluna-${String(index + 1).padStart(3,"0")}`,
+          nomeOriginal:String(column.nomeOriginal ?? `Coluna ${index + 1}`), posicao:Number(column.posicao) || index + 1,
+          estatisticas:column.estatisticas && typeof column.estatisticas === "object" ? column.estatisticas : {},
+          documentacao:{ ...blankDoc(), ...(column.documentacao || {}) } };
+      });
+      return project;
+    }
+    function checkStorage() {
+      try {
+        const key = `${STORAGE_KEY}.probe`;
+        localStorage.setItem(key, "ok");
+        const works = localStorage.getItem(key) === "ok";
+        localStorage.removeItem(key);
+        return works;
+      } catch (error) {
+        storageNoticeText = `Armazenamento local indisponível (${error.name || "erro"}). A edição continua nesta sessão; exporte o projeto JSON para não perder alterações.`;
+        return false;
+      }
+    }
+    function loadStore() {
+      if (!storageAvailable) return;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const stored = JSON.parse(raw);
+        if (!stored || stored.versao !== FORMAT_VERSION || !Array.isArray(stored.projetos)) throw new Error("Formato de armazenamento inválido.");
+        projects = stored.projetos.filter(isProject).map(normalizeProject);
+        activeId = projects.some(project => project.id === stored.projetoAtivoId) ? stored.projetoAtivoId : (projects[0]?.id || null);
+      } catch (error) {
+        storageNoticeText = `Não foi possível restaurar os projetos: ${error.message}`;
+        projects = []; activeId = null;
+      }
+    }
+    function persistNow() {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      if (!storageAvailable) {
+        setSaveStatus("Não persistido — exporte um backup", "error");
+        showStorageNotice();
+        return false;
+      }
+      setSaveStatus("Salvando…", "pending");
+      try {
+        const payload = JSON.stringify({ versao:FORMAT_VERSION, projetoAtivoId:activeId, projetos:projects });
+        localStorage.setItem(STORAGE_KEY, payload);
+        if (localStorage.getItem(STORAGE_KEY) !== payload) throw new Error("A confirmação da gravação falhou.");
+        dirty = false;
+        const current = activeProject();
+        setSaveStatus(`Todas as alterações salvas${current ? " · " + new Date(current.atualizadoEm).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) : ""}`, "saved");
+        return true;
+      } catch (error) {
+        storageNoticeText = error.name === "QuotaExceededError" || error.name === "NS_ERROR_DOM_QUOTA_REACHED"
+          ? "Quota de armazenamento excedida. As alterações continuam em memória; exporte JSON ou remova projetos antigos e tente novamente."
+          : `Falha ao salvar no armazenamento local: ${error.message}. As alterações continuam em memória; exporte um backup.`;
+        setSaveStatus("Erro ao salvar — exporte um backup", "error");
+        showStorageNotice();
+        return false;
+      }
+    }
+    function scheduleSave() {
+      dirty = true;
+      const current = activeProject();
+      if (current) current.atualizadoEm = now();
+      refreshUpdatedAt();
+      if (!storageAvailable) { persistNow(); return; }
+      setSaveStatus("Alterações não salvas", "pending");
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => persistNow(), 500);
+      showStorageNotice();
+    }
+    function showStorageNotice() {
+      const node = byId("storageNotice");
+      node.hidden = !storageNoticeText;
+      node.textContent = storageNoticeText;
+      node.className = "notice " + (storageAvailable ? "warn" : "error");
+    }
+    function escapeMarkdown(value) {
+      return String(value ?? "").replace(/\|/g, "\\|").replace(/\r\n|\r|\n/g, "<br>");
+    }
+    function mdValue(value) { return String(value ?? "").trim() ? String(value).trim() : "Não informado."; }
+    function fmtStat(value) {
+      if (value === null || value === undefined || value === "") return "Não aplicável.";
+      if (typeof value === "number") return new Intl.NumberFormat("pt-BR",{maximumFractionDigits:4}).format(value);
+      return String(value);
+    }
+    function partialValue(stat, key) {
+      if (stat[`${key}Parcial`]) return `≥ ${fmtStat(stat[key])} (parcial)`;
+      return fmtStat(stat[key]);
+    }
+    function duplicateValue(stat) {
+      return stat.valoresDistintosParcial ? "Parcial — limite de cardinalidade" : fmtStat(stat.valoresDuplicados);
+    }
+    function generateGeneralMarkdown(project) {
+      if (!project) return "";
+      const general = project.informacoesGerais || blankInfo();
+      const summary = project.estatisticasGerais || {};
+      const delimiter = project.configuracoes.delimitador === "\t" ? "TAB" : (project.configuracoes.delimitador || "Auto");
+      return [
+        "## 1. Informações Gerais", "| Propriedade | Valor |", "|---|---|",
+        `| Arquivo | ${escapeMarkdown(project.nomeArquivo || "Não informado.")} |`,
+        "| Formato | CSV |", `| Registros | ${fmtStat(summary.totalRegistros)} |`,
+        `| Colunas | ${fmtStat(summary.totalColunas ?? project.colunas.length)} |`,
+        `| Delimitador | ${escapeMarkdown(delimiter)} |`, `| Codificação | ${escapeMarkdown(summary.codificacao || project.configuracoes.codificacao || "UTF-8")} |`,
+        `| Data da análise | ${summary.dataAnalise ? new Date(summary.dataAnalise).toLocaleString("pt-BR") : "Não informado."} |`,
+        ...(summary.amostragem ? [`| Amostragem | ${escapeMarkdown(summary.amostragem)} |`] : []),
+        `| Nome do Objeto Completo | ${escapeMarkdown(mdValue(general.nomeObjetoCompleto))} |`,
+        `| Origem | ${escapeMarkdown(mdValue(general.origemTipo))} |`,
+        `| Local/caminho da origem | ${escapeMarkdown(mdValue(general.origemDetalhe))} |`,
+        `| Versão da documentação | ${escapeMarkdown(mdValue(general.versaoDocumentacao))} |`,
+        `| Data de atualização | ${project.atualizadoEm ? new Date(project.atualizadoEm).toLocaleString("pt-BR") : "Não informado."} |`,
+        `| Status de validação da documentação | ${escapeMarkdown(mdValue(general.statusValidacao))} |`,
+        `| Classificação de sensibilidade | ${escapeMarkdown(mdValue(general.sensibilidade))} |`,
+        `| Tipo de origem | ${escapeMarkdown(mdValue(general.tipoOrigem))} |`,
+        `| Formato do arquivo | ${escapeMarkdown(mdValue(general.formatoArquivo))} |`,
+        `| Tipo de conexão | ${escapeMarkdown(mdValue(general.tipoConexao))} |`,
+        `| Status de validação da origem | ${escapeMarkdown(mdValue(general.statusValidacaoOrigem))} |`,
+        `| Última validação da origem | ${general.dataValidacaoOrigem ? new Date(general.dataValidacaoOrigem).toLocaleString("pt-BR") : "Não informado."} |`,
+        ...(general.motivoFalhaValidacao ? [`| Motivo da falha de validação | ${escapeMarkdown(general.motivoFalhaValidacao)} |`] : []), "",
+        "### 1.1 Descrição", mdValue(general.descricao), "",
+        "### 1.2 Responsável", mdValue(general.responsavel), "",
+        "### 1.3 Granularidade", mdValue(general.granularidade),
+        "", "### 1.4 Objetos relacionados",
+        ...(Array.isArray(general.objetosRelacionados) && general.objetosRelacionados.length ? general.objetosRelacionados.map(name => `- ${name}`) : ["Não informado."]),
+        "", "### 1.5 Indicadores",
+        ...(Array.isArray(general.indicadores) && general.indicadores.length
+          ? general.indicadores.filter(indicator => indicator.nome?.trim() || indicator.query?.trim()).flatMap(indicator => [
+              `**${escapeMarkdown(indicator.nome || "Indicador sem nome")}**`, "", "```sql", indicator.query || "", "```", ""
+            ])
+          : ["Não informado."])
+      ].join("\n");
+    }
+    function buildMarkdown(project) {
+      if (!project) return "";
+      const general = project.informacoesGerais || blankInfo();
+      const summary = project.estatisticasGerais || {};
+      const lines = [
+        `# Dicionário de Dados: ${mdValue(general.nomeObjetoCompleto || project.nomeProjeto)}`, "",
+        ...generateGeneralMarkdown(project).split("\n"), "",
+        "---", "## 2. Qualidade dos Dados", "| Indicador | Resultado |", "|---|---|",
+        `| Total de registros | ${fmtStat(summary.totalRegistros)} |`,
+        `| Total de colunas | ${fmtStat(summary.totalColunas ?? project.colunas.length)} |`,
+        `| Colunas com nulos | ${fmtStat(summary.colunasComNulos)} |`,
+        `| Registros inconsistentes | ${fmtStat(summary.registrosInconsistentes)} |`, "",
+        "---", "## 3. Dicionário de Colunas", "| Coluna | Tipo | Nulos (%) | Distintos | Descrição |", "|---|---|---:|---:|---|"
+      ];
+      for (const column of project.colunas) {
+        const stat = column.estatisticas || {};
+        const doc = column.documentacao || blankDoc();
+        lines.push(`| ${escapeMarkdown(column.nomeOriginal)} | ${escapeMarkdown(doc.tipoDocumentado || stat.tipoInferido || "Não informado.")} | ${fmtStat(stat.percentualNulos)} | ${partialValue(stat,"valoresDistintos")} | ${escapeMarkdown(mdValue(doc.descricao))} |`);
+      }
+      lines.push("", "---", "## 4. Detalhamento das Colunas");
+      project.colunas.forEach((column, index) => {
+        const stat = column.estatisticas || {};
+        const doc = column.documentacao || blankDoc();
+        lines.push(`### 4.${index + 1} ${column.nomeOriginal}`, "",
+          "**Identificação**", "", "| Propriedade | Valor |", "|---|---|",
+          `| Nome original | ${escapeMarkdown(column.nomeOriginal)} |`, `| Nome de exibição | ${escapeMarkdown(mdValue(doc.nomeExibicao))} |`,
+          `| Tipo inferido | ${escapeMarkdown(fmtStat(stat.tipoInferido))} |`, `| Tipo documentado | ${escapeMarkdown(mdValue(doc.tipoDocumentado))} |`,
+          `| Posição | ${column.posicao} |`,
+          `| Tipo semântico | ${escapeMarkdown(mdValue(doc.tipoSemantico))} |`, `| Papel da coluna | ${escapeMarkdown(mdValue(doc.papelColuna))} |`,
+          `| Obrigatoriedade | ${escapeMarkdown(mdValue(doc.obrigatoriedade))} |`, `| Regra de agregação | ${escapeMarkdown(mdValue(doc.agregacao))} |`,
+          `| Validada | ${doc.validado ? "Sim" : "Não"} |`, "", `**Contexto estruturado para IA:** ${aiContext(doc)}`, "", "**Perfil dos Dados**", "", "| Métrica | Valor |", "|---|---|",
+          `| Total | ${fmtStat(stat.totalRegistros)} |`, `| Preenchidos | ${fmtStat(stat.valoresPreenchidos)} |`,
+          `| Nulos | ${fmtStat(stat.valoresNulos)} |`, `| % nulos | ${fmtStat(stat.percentualNulos)}% |`,
+          `| Distintos | ${partialValue(stat,"valoresDistintos")} |`, `| Duplicados | ${duplicateValue(stat)} |`,
+          `| Mínimo | ${fmtStat(stat.valorMinimo)} |`, `| Máximo | ${fmtStat(stat.valorMaximo)} |`,
+          `| Comprimento mínimo | ${fmtStat(stat.comprimentoMinimo)} |`, `| Comprimento máximo | ${fmtStat(stat.comprimentoMaximo)} |`);
+        if (stat.media !== undefined) lines.push(`| Média | ${fmtStat(stat.media)} |`, `| Zeros / negativos / positivos | ${fmtStat(stat.zeros)} / ${fmtStat(stat.negativos)} / ${fmtStat(stat.positivos)} |`);
+        if (stat.datasValidas !== undefined) lines.push(`| Datas válidas / inválidas | ${fmtStat(stat.datasValidas)} / ${fmtStat(stat.datasInvalidas)} |`);
+        if (stat.vazios !== undefined) lines.push(
+          `| Valores vazios | ${fmtStat(stat.vazios)} |`,
+          `| Menor valor alfabético | ${escapeMarkdown(stat.menorAlfabetico || "Não aplicável.")} |`,
+          `| Maior valor alfabético | ${escapeMarkdown(stat.maiorAlfabetico || "Não aplicável.")} |`,
+          `| Mais frequente | ${escapeMarkdown(stat.valorMaisFrequente ?? "Não informado.")} (${fmtStat(stat.frequenciaMaisAlta)}${stat.frequenciaParcial ? ", parcial — limite de cardinalidade" : ""}) |`
+        );
+        lines.push("", "**Exemplos de Valores**", "", ...(stat.exemplos?.length ? stat.exemplos.map(value => `- ${value}`) : ["- Não informado."]), "",
+          "**Descrição**", "", mdValue(doc.descricao), "", "**Regra de Negócio**", "", mdValue(doc.regraNegocio), "",
+          "**Origem da Informação**", "", mdValue(doc.origem), "", "**Observações**", "", mdValue(doc.observacoes), "", "---");
+      });
+      lines.push("", "## 5. Observações Gerais", "", mdValue(general.observacoes), "");
+      return lines.join("\n");
+    }
+    function setValue(id, value) { const element = byId(id); if (element) element.value = value ?? ""; }
+    function buildSemanticJson(project) {
+      if (!project) return null;
+      const info = project.informacoesGerais || blankInfo(), summary = project.estatisticasGerais || {};
+      return {
+        object: { full_name: nul(info.nomeObjetoCompleto) },
+        source: {
+          type: nul(info.origemTipo), location: nul(info.origemDetalhe), connection_type: nul(info.tipoConexao),
+          validation: { status: nul(info.statusValidacaoOrigem) ?? NOT_VALIDATED, last_validated_at: nul(info.dataValidacaoOrigem), failure_reason: nul(info.motivoFalhaValidacao) }
+        },
+        granularity: nul(info.granularidade),
+        related_objects: Array.isArray(info.objetosRelacionados) ? info.objetosRelacionados : [],
+        documentation: {
+          version: nul(info.versaoDocumentacao), updated_at: project.atualizadoEm || null, responsible: nul(info.responsavel),
+          validation_status: nul(info.statusValidacao) ?? "Não validado", sensitivity: nul(info.sensibilidade),
+          description: nul(info.descricao), notes: nul(info.observacoes)
+        },
+        indicators: (Array.isArray(info.indicadores) ? info.indicadores : []).map(indicator => ({ name: nul(indicator.nome), query: nul(indicator.query) })),
+        extraction: { type: nul(info.tipoOrigem), file_format: nul(info.formatoArquivo) },
+        profile: {
+          file_name: nul(project.nomeArquivo), record_count: summary.totalRegistros ?? null, column_count: summary.totalColunas ?? project.colunas.length,
+          analyzed_at: summary.dataAnalise ?? null, inconsistent_records: summary.registrosInconsistentes ?? null
+        },
+        provenance_legend: { observed: "calculado diretamente dos dados do CSV", inferred: "sugerido automaticamente, não validado", declared: "informado manualmente na documentação" },
+        columns: project.colunas.map(column => {
+          const stat = column.estatisticas || {}, doc = column.documentacao || blankDoc();
+          const unique = stat.totalRegistros > 0 && stat.valoresNulos === 0 && !stat.valoresDistintosParcial && stat.valoresDuplicados === 0;
+          const item = {
+            name: column.nomeOriginal, position: column.posicao, display_name: nul(doc.nomeExibicao),
+            data_type: stat.tipoInferido ?? null, data_type_documented: nul(doc.tipoDocumentado),
+            null_percentage: stat.percentualNulos ?? null,
+            semantic_type: nul(doc.tipoSemantico), column_role: nul(doc.papelColuna), required: nul(doc.obrigatoriedade),
+            aggregation: nul(doc.agregacao), description: nul(doc.descricao), business_rule: nul(doc.regraNegocio),
+            candidate_primary_key: unique, ai_context: aiContext(doc),
+            validated: Boolean(doc.validado), information_source: nul(doc.origem), notes: nul(doc.observacoes),
+            observed: {
+              total_records: stat.totalRegistros ?? null, filled: stat.valoresPreenchidos ?? null, nulls: stat.valoresNulos ?? null,
+              distinct: stat.valoresDistintos ?? null, distinct_is_partial: Boolean(stat.valoresDistintosParcial),
+              min: stat.valorMinimo ?? null, max: stat.valorMaximo ?? null, examples: stat.exemplos || []
+            },
+            inferred_fields: ["data_type", "candidate_primary_key"]
+          };
+          if (doc.tipoSemantico === "Categoria" && stat.valoresObservados) item.allowed_values_observed = stat.valoresObservados;
+          return item;
+        })
+      };
+    }
+    function refreshUpdatedAt() {
+      const project = activeProject();
+      byId("updatedAt").value = project?.atualizadoEm ? new Date(project.atualizadoEm).toLocaleString("pt-BR") : "";
+    }
+    function fillOptionSelects() {
+      document.querySelectorAll("select[data-options]").forEach(select => {
+        const options = OPTIONS[select.dataset.options];
+        const empty = select.dataset.empty;
+        select.replaceChildren();
+        if (empty !== undefined) select.append(Object.assign(document.createElement("option"), { value:"", textContent:empty }));
+        options.forEach(value => select.append(Object.assign(document.createElement("option"), { value, textContent:value })));
+      });
+    }
+    function setPanelCollapsed(panel, collapsed) {
+      panel.classList.toggle("collapsed", collapsed);
+      const button = panel.querySelector(".panel-toggle");
+      if (button) {
+        button.setAttribute("aria-expanded", String(!collapsed));
+        button.setAttribute("aria-label", collapsed ? "Expandir bloco" : "Ocultar bloco");
+        button.setAttribute("title", collapsed ? "Expandir bloco" : "Ocultar bloco");
+      }
+    }
+    function setupPanelToggles() {
+      document.querySelectorAll("main > section.panel").forEach(panel => {
+        const title = panel.querySelector(".section-title");
+        if (!title || title.querySelector(".panel-toggle")) return;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "panel-toggle";
+        button.innerHTML = '<span class="arrow" aria-hidden="true">▼</span>';
+        button.setAttribute("aria-label", "Ocultar bloco");
+        button.setAttribute("aria-expanded", "true");
+        button.addEventListener("click", event => { event.stopPropagation(); setPanelCollapsed(panel, !panel.classList.contains("collapsed")); });
+        title.append(button);
+        panel.addEventListener("click", event => {
+          const target = event.target;
+          if (target.closest("button, input, select, textarea, a, label, summary, details, .metric, .indicator-row, .project-item, .notice, .upload, .empty, .stats, h2, p.hint")) return;
+          if (!(target === panel || target.matches(".section-title, .section-title > div, .form-grid, .settings, .cards, .source-block, .source-grid, .columns-tools, .column-list, .projects, .project-list, .indicators, .field, .control, .check, .toolbar, .progress, .hint, .count"))) return;
+          if (String(window.getSelection?.() || "").trim()) return;
+          setPanelCollapsed(panel, !panel.classList.contains("collapsed"));
+        });
+      });
+      byId("expandAllPanels").addEventListener("click", () => {
+        document.querySelectorAll("main > section.panel").forEach(panel => setPanelCollapsed(panel, false));
+      });
+      byId("collapseAllPanels").addEventListener("click", () => {
+        document.querySelectorAll("main > section.panel").forEach(panel => setPanelCollapsed(panel, true));
+      });
+    }
+    function updateMarkdown() {
+      const project = activeProject();
+      resumoGeralMarkdown = generateGeneralMarkdown(project);
+      byId("markdownOutput").value = buildMarkdown(project);
+      updateDocumentedCount();
+    }
+    function updateDocumentedCount() {
+      const project = activeProject();
+      if (!project) { byId("documentedCount").textContent = ""; return; }
+      const count = project.colunas.filter(column => column.documentacao?.descricao?.trim()).length;
+      byId("documentedCount").textContent = `${count} de ${project.colunas.length} colunas documentadas`;
+    }
+    function renderMetrics() {
+      const project = activeProject();
+      const summary = project?.estatisticasGerais;
+      const values = summary ? [
+        ["Registros", summary.totalRegistros], ["Colunas", summary.totalColunas],
+        ["Colunas com nulos", summary.colunasComNulos], ["Inconsistentes", summary.registrosInconsistentes],
+        ["Tamanho", summary.tamanhoArquivo]
+      ] : [["Registros","—"],["Colunas","—"],["Colunas com nulos","—"],["Inconsistentes","—"],["Tamanho","—"]];
+      const container = byId("metrics");
+      container.replaceChildren(...values.map(([label,value]) => {
+        const card = document.createElement("div"); card.className = "metric";
+        const span = document.createElement("span"); span.textContent = label;
+        const strong = document.createElement("strong"); strong.textContent = value ?? "—";
+        card.append(span,strong); return card;
+      }));
+    }
+    function renderColumns() {
+      const project = activeProject();
+      const list = byId("columnList");
+      const query = byId("columnSearch").value.trim().toLocaleLowerCase("pt-BR");
+      const type = byId("typeFilter").value;
+      const onlyNulls = byId("nullFilter").checked;
+      if (!project?.colunas.length) { list.innerHTML = '<div class="empty">Importe um CSV para analisar as colunas.</div>'; updateDocumentedCount(); return; }
+      const filtered = project.colunas.filter(column => {
+        const stat = column.estatisticas || {};
+        return column.nomeOriginal.toLocaleLowerCase("pt-BR").includes(query) &&
+          (!type || stat.tipoInferido === type) && (!onlyNulls || stat.valoresNulos > 0);
+      });
+      if (!filtered.length) { list.innerHTML = '<div class="empty">Nenhuma coluna corresponde aos filtros.</div>'; updateDocumentedCount(); return; }
+      const fragment = document.createDocumentFragment();
+      for (const column of filtered) {
+        const stat = column.estatisticas || {}, doc = column.documentacao || blankDoc();
+        const details = document.createElement("details"); details.className = "column-card";
+        const summary = document.createElement("summary");
+        const label = document.createElement("span"); label.textContent = `${String(column.posicao).padStart(2,"0")} | ${column.nomeOriginal} | ${stat.tipoInferido || "—"} | ${fmtStat(stat.percentualNulos)}% NULOS`;
+        const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = doc.descricao?.trim() ? "Documentada" : "Pendente";
+        summary.append(label,badge);
+        const content = document.createElement("div"); content.className = "column-content";
+        const automatic = document.createElement("div");
+        const autoTitle = document.createElement("h3"); autoTitle.textContent = "Análise automática";
+        const stats = document.createElement("div"); stats.className = "stats";
+        const statPairs = [
+          ["Tipo inferido",stat.tipoInferido],["Total",stat.totalRegistros],["Preenchidos",stat.valoresPreenchidos],
+          ["Nulos",stat.valoresNulos],["% nulos",`${fmtStat(stat.percentualNulos)}%`],
+          ["Distintos",partialValue(stat,"valoresDistintos")],["Duplicados",duplicateValue(stat)],
+          ["Mínimo",stat.valorMinimo],["Máximo",stat.valorMaximo],["Comprimento mínimo",stat.comprimentoMinimo],
+          ["Comprimento máximo",stat.comprimentoMaximo],["Exemplos",(stat.exemplos || []).join(", ") || "Não informado."]
+        ];
+        if (stat.media !== undefined) statPairs.push(["Média",stat.media],["Zeros / negativos / positivos",`${stat.zeros} / ${stat.negativos} / ${stat.positivos}`]);
+        if (stat.datasValidas !== undefined) statPairs.push(["Datas válidas / inválidas",`${stat.datasValidas} / ${stat.datasInvalidas}`]);
+        if (stat.vazios !== undefined) statPairs.push(
+          ["Valores vazios",stat.vazios],
+          ["Menor / maior alfabético",`${stat.menorAlfabetico || "—"} / ${stat.maiorAlfabetico || "—"}`],
+          ["Mais frequente",`${stat.valorMaisFrequente ?? "—"} (${stat.frequenciaMaisAlta ?? 0}${stat.frequenciaParcial ? ", parcial" : ""})`]
+        );
+        stats.replaceChildren(...statPairs.map(([key,value]) => {
+          const item = document.createElement("div"), b = document.createElement("b");
+          b.textContent = `${key}: `; item.append(b,document.createTextNode(fmtStat(value))); return item;
+        }));
+        automatic.append(autoTitle,stats);
+        const manual = document.createElement("div"), manualTitle = document.createElement("h3"); manualTitle.textContent = "Documentação manual";
+        const fields = document.createElement("div"); fields.className = "doc-fields";
+        const configs = [
+          ["nomeExibicao","Nome de exibição","input"],["tipoDocumentado","Tipo documentado","select",["","INTEGER","DECIMAL","BOOLEAN","DATE","DATETIME","STRING","EMPTY","MIXED"]],
+          ["tipoSemantico","Tipo semântico","select",["",...OPTIONS.tipoSemantico]],
+          ["papelColuna","Papel da coluna","select",OPTIONS.papelColuna],
+          ["obrigatoriedade","Obrigatoriedade","select",OPTIONS.obrigatoriedade],
+          ["agregacao","Regra de agregação","select",["",...OPTIONS.agregacao]],
+          ["descricao","Descrição semântica","textarea"],["regraNegocio","Regra de negócio","textarea"],
+          ["origem","Origem da informação","input"],["observacoes","Observações","textarea"]
+        ];
+        let aiBox;
+        for (const [key,labelText,kind,choices] of configs) {
+          const field = document.createElement("div"); field.className = "field";
+          const labelEl = document.createElement("label"); labelEl.textContent = labelText;
+          let input;
+          if (kind === "select") {
+            input = document.createElement("select");
+            for (const value of choices) {
+              const option = document.createElement("option"); option.value = value; option.textContent = value || "Não informado"; input.append(option);
+            }
+          } else input = document.createElement(kind);
+          input.value = doc[key] || ""; input.dataset.columnId = column.id; input.dataset.docKey = key;
+          input.addEventListener("input", updateColumnDoc);
+          if (kind === "select") input.addEventListener("change", updateColumnDoc);
+          labelEl.htmlFor = `doc-${column.id}-${key}`; input.id = labelEl.htmlFor;
+          field.append(labelEl,input); fields.append(field);
+          if (key === "agregacao") {
+            aiBox = document.createElement("div"); aiBox.className = "notice ai-context"; aiBox.dataset.aiFor = column.id;
+            const strong = document.createElement("b"); strong.textContent = "Contexto estruturado para IA";
+            const p = document.createElement("div"); p.textContent = aiContext(doc);
+            aiBox.append(strong,p); fields.append(aiBox);
+          }
+        }
+        const validField = document.createElement("div"); validField.className = "check";
+        const validInput = document.createElement("input"); validInput.type = "checkbox"; validInput.checked = Boolean(doc.validado);
+        validInput.id = `doc-${column.id}-validado`; validInput.dataset.columnId = column.id; validInput.dataset.docKey = "validado";
+        validInput.addEventListener("change", updateColumnDoc);
+        const validLabel = document.createElement("label"); validLabel.htmlFor = validInput.id; validLabel.textContent = "Documentação desta coluna validada por uma pessoa";
+        validField.append(validInput,validLabel); fields.append(validField);
+        manual.append(manualTitle,fields); content.append(automatic,manual); details.append(summary,content); fragment.append(details);
+      }
+      list.replaceChildren(fragment);
+      list.querySelectorAll("details.column-card").forEach(details => details.addEventListener("toggle", syncColumnsToggle));
+      syncColumnsToggle();
+      updateDocumentedCount();
+    }
+    function syncColumnsToggle() {
+      const details = [...document.querySelectorAll("#columnList details.column-card")];
+      const button = byId("toggleColumns");
+      if (!details.length) { button.disabled = true; button.querySelector("span").textContent = "Expandir todos"; return; }
+      button.disabled = false;
+      button.querySelector("span").textContent = details.every(detail => detail.open) ? "Ocultar todos" : "Expandir todos";
+    }
+    function renderProjects() {
+      const select = byId("projectSelect"), list = byId("projectList"), current = activeProject();
+      select.replaceChildren();
+      list.replaceChildren();
+      if (!projects.length) {
+        const option = document.createElement("option"); option.value = ""; option.textContent = "Nenhum projeto salvo"; select.append(option);
+        list.innerHTML = '<div class="empty">Os projetos salvos aparecerão aqui.</div>';
+      } else {
+        for (const project of projects) {
+          const option = document.createElement("option"); option.value = project.id; option.textContent = `${project.nomeProjeto} — ${project.nomeArquivo || "sem CSV"}`; select.append(option);
+          const item = document.createElement("div"); item.className = "project-item";
+          const text = document.createElement("div"), strong = document.createElement("strong"), small = document.createElement("small");
+          strong.textContent = project.nomeProjeto; small.textContent = `${project.nomeArquivo || "Sem arquivo"} · ${project.colunas.length} colunas · ${project.colunas.filter(col => col.documentacao?.descricao?.trim()).length} documentadas · ${new Date(project.atualizadoEm).toLocaleString("pt-BR")}`;
+          text.append(strong,small); const button = document.createElement("button"); button.type = "button"; button.className = "button"; button.textContent = "Abrir"; button.dataset.openId = project.id;
+          item.append(text,button); list.append(item);
+        }
+      }
+      select.value = current?.id || "";
+      const hasProject = Boolean(current);
+      ["openProject","duplicateProject","exportProject","deleteProject"].forEach(id => byId(id).disabled = !hasProject);
+    }
+    function renderProject() {
+      const project = activeProject();
+      renderMetrics();
+      if (!project) {
+        ["generalDescription","objectName","originLocation","owner"].forEach(id => setValue(id,""));
+        byId("markdownOutput").value = ""; renderColumns(); renderProjects(); return;
+      }
+      const info = project.informacoesGerais;
+      setValue("generalDescription",info.descricao); setValue("objectName",info.nomeObjetoCompleto);
+      setValue("originLocation",info.origemDetalhe);
+      setValue("owner",info.responsavel);
+      document.querySelectorAll("[data-general]").forEach(el => { if (el.dataset.options) el.value = info[el.dataset.general] || ""; else if (el.dataset.general) el.value = info[el.dataset.general] ?? ""; });
+      renderIndicators(); renderRelated(); updateObjectHint();
+      refreshUpdatedAt();
+      const config = project.configuracoes;
+      setValue("delimiter",config.delimitador); setValue("dateFormat",config.formatoData);
+      setValue("decimalSeparator",config.separadorDecimal); setValue("encoding",config.codificacao || "utf-8");
+      setValue("nullValues",(config.valoresNulos || []).join(","));
+      byId("hasHeader").checked = Boolean(config.possuiCabecalho);
+      byId("fileName").textContent = currentFile
+        ? project.nomeArquivo
+        : (project.nomeArquivo ? `${project.nomeArquivo} (original não armazenado)` : "Nenhum arquivo selecionado");
+      byId("reanalyzeButton").disabled = !currentFile;
+      const types = [...new Set(project.colunas.map(column => column.estatisticas?.tipoInferido).filter(Boolean))].sort();
+      const filter = byId("typeFilter"), old = filter.value;
+      filter.replaceChildren(Object.assign(document.createElement("option"),{value:"",textContent:"Todos os tipos"}));
+      for (const value of types) { const option = document.createElement("option"); option.value = value; option.textContent = value; filter.append(option); }
+      filter.value = types.includes(old) ? old : "";
+      renderColumns(); renderProjects(); updateMarkdown();
+    }
+    function fillSelect(select, groups, current, fallback) {
+      select.replaceChildren();
+      const known = new Set();
+      for (const group of groups) {
+        const parent = group.label ? Object.assign(document.createElement("optgroup"), { label:group.label }) : select;
+        for (const item of group.items) {
+          if (known.has(item)) continue;
+          known.add(item);
+          parent.append(Object.assign(document.createElement("option"), { value:item, textContent:item }));
+        }
+        if (parent !== select) select.append(parent);
+      }
+      const value = current || fallback || "";
+      // Valores já cadastrados fora da lista atual são preservados, não apagados.
+      if (value && !known.has(value)) select.insertBefore(Object.assign(document.createElement("option"), { value, textContent:`${value} (valor anterior)` }), select.firstChild);
+      select.value = value;
+    }
+    function sourceGroups(location) {
+      const items = LOCATION_SOURCES[location];
+      return items ? [{ label:null, items }, { label:"Outros", items:["Outro","Não informado"] }] : SOURCE_CATALOG;
+    }
+    function resetSourceValidation(info) {
+      if (info.statusValidacaoOrigem !== VALIDATED) return false;
+      info.statusValidacaoOrigem = NOT_VALIDATED; info.dataValidacaoOrigem = ""; info.motivoFalhaValidacao = "";
+      return true;
+    }
+    /**
+     * Redesenha todos os selects e dicas da seção "Origem": tipo de localização, tipo de origem,
+     * conexão, formato do arquivo, status de validação e avisos de formato.
+     * Palavras-chave: atualizar origem, preencher selects, fonte de dados, source fields.
+     */
+    function refreshSourceFields() {
+      const project = activeProject(); if (!project) return;
+      const info = project.informacoesGerais, flat = items => [{ label:null, items }];
+      const loc = info.origemTipo || "", src = info.tipoOrigem || "";
+      fillSelect(byId("originType"), flat(OPTIONS.origemTipo), info.origemTipo, "Não informado");
+      fillSelect(byId("sourceType"), sourceGroups(loc), info.tipoOrigem, "Não informado");
+      fillSelect(byId("connectionType"), flat(OPTIONS.tipoConexao), info.tipoConexao, "Não informado");
+      fillSelect(byId("fileFormat"), flat(OPTIONS.formatoArquivo), info.formatoArquivo, "Não informado");
+      fillSelect(byId("sourceStatus"), flat(OPTIONS.statusValidacaoOrigem), info.statusValidacaoOrigem, NOT_VALIDATED);
+      // Exemplos, placeholders, dicas e AVISO de formato: ver refreshFormatWarnings().
+      refreshFormatWarnings();
+      const isFile = FILE_LOCATIONS.includes(loc);
+      byId("fileReq").hidden = !isFile;
+      byId("fileHint").textContent = isFile ? "Obrigatório para origens baseadas em arquivos." : "Opcional para esta origem; use “Não aplicável” se couber.";
+      const status = info.statusValidacaoOrigem || NOT_VALIDATED;
+      byId("failureField").hidden = status === NOT_VALIDATED || status === VALIDATED;
+      byId("sourceStatusHint").textContent = info.dataValidacaoOrigem
+        ? `Última validação registrada em ${new Date(info.dataValidacaoOrigem).toLocaleString("pt-BR")}.`
+        : "Nenhuma verificação registrada. Marque “Validada” somente após verificar a origem.";
+    }
+    function onSourceSelect(event) {
+      const project = activeProject(); if (!project) return;
+      const info = project.informacoesGerais, key = event.currentTarget.dataset.src;
+      info[key] = event.currentTarget.value;
+      if (key === "origemTipo" || key === "tipoOrigem") resetSourceValidation(info);
+      if (key === "statusValidacaoOrigem") {
+        info.dataValidacaoOrigem = info.statusValidacaoOrigem === NOT_VALIDATED ? "" : now();
+        if (info.statusValidacaoOrigem === NOT_VALIDATED || info.statusValidacaoOrigem === VALIDATED) info.motivoFalhaValidacao = "";
+        setValue("failureReason", info.motivoFalhaValidacao);
+      }
+      refreshSourceFields(); scheduleSave(); updateMarkdown();
+    }
+    /**
+     * Handler de input/change de todo campo com data-general (Informações gerais).
+     * Grava no projeto ativo, reseta o status de validação da origem se caminho/objeto mudou,
+     * atualiza o aviso de formato, agenda o salvamento e regenera o Markdown.
+     * Palavras-chave: onInput, salvar campo, atualizar informações gerais.
+     */
+    function updateGeneral(event) {
+      const project = activeProject(); if (!project) return;
+      const target = event.currentTarget;
+      if (target.dataset.general) project.informacoesGerais[target.dataset.general] = target.value;
+      if (["origemDetalhe","nomeObjetoCompleto"].includes(target.dataset.general)) {
+        if (resetSourceValidation(project.informacoesGerais)) refreshSourceFields();
+        refreshFormatWarnings(); // aviso de formato em tempo real (não bloqueia)
+      }
+      scheduleSave(); updateMarkdown(); refreshUpdatedAt();
+    }
+    /** Atalho histórico: redesenha dicas/avisos da origem (mantido por compatibilidade). */
+    function updateObjectHint() { refreshSourceFields(); }
+    function renderRelated() {
+      const project = activeProject(); if (!project) return;
+      const info = project.informacoesGerais;
+      if (!Array.isArray(info.objetosRelacionados)) info.objetosRelacionados = [];
+      const list = byId("relatedList"); list.replaceChildren();
+      info.objetosRelacionados.forEach((name, index) => {
+        const item = document.createElement("div"); item.className = "project-item";
+        const text = document.createElement("span"); text.textContent = name; text.style.overflowWrap = "anywhere";
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "button danger"; remove.textContent = "Remover";
+        remove.addEventListener("click", () => { info.objetosRelacionados.splice(index, 1); renderRelated(); scheduleSave(); updateMarkdown(); });
+        item.append(text, remove); list.append(item);
+      });
+    }
+    function addRelated() {
+      const project = activeProject(), input = byId("relatedInput"); if (!project) return;
+      const name = input.value.trim(); if (!name) return;
+      const list = project.informacoesGerais.objetosRelacionados || (project.informacoesGerais.objetosRelacionados = []);
+      if (list.some(item => item.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"))) { notify(`“${name}” já está na lista.`, true); return; }
+      list.push(name); input.value = ""; input.focus();
+      renderRelated(); scheduleSave(); updateMarkdown();
+    }
+    function csvCell(value) {
+      let text = typeof value === "number" ? String(value).replace(".", ",") : String(value ?? "");
+      text = text.replace(/\r\n|\r|\n/g, " ");
+      return /[";]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    }
+    function buildNormalizedCsv(project) {
+      const g = project.informacoesGerais || blankInfo(), s = project.estatisticasGerais || {};
+      const generalCols = [
+        ["projeto", project.nomeProjeto], ["arquivo", project.nomeArquivo], ["nome_objeto_completo", g.nomeObjetoCompleto],
+        ["tipo_localizacao", g.origemTipo], ["local_ou_caminho", g.origemDetalhe], ["tipo_origem", g.tipoOrigem],
+        ["tipo_conexao", g.tipoConexao], ["formato_arquivo", g.formatoArquivo], ["status_validacao_origem", g.statusValidacaoOrigem],
+        ["data_validacao_origem", g.dataValidacaoOrigem], ["motivo_falha_validacao", g.motivoFalhaValidacao],
+        ["descricao_objeto", g.descricao], ["responsavel", g.responsavel], ["granularidade", g.granularidade],
+        ["status_validacao_documentacao", g.statusValidacao], ["sensibilidade", g.sensibilidade],
+        ["versao_documentacao", g.versaoDocumentacao], ["data_atualizacao", project.atualizadoEm],
+        ["objetos_relacionados", (g.objetosRelacionados || []).join(" | ")],
+        ["indicadores", (g.indicadores || []).map(i => i.nome).filter(Boolean).join(" | ")],
+        ["total_registros", s.totalRegistros], ["total_colunas", s.totalColunas ?? project.colunas.length],
+        ["observacoes_gerais", g.observacoes]
+      ];
+      const columnCols = column => {
+        const st = column.estatisticas || {}, d = column.documentacao || blankDoc();
+        return [
+          ["coluna_posicao", column.posicao], ["coluna_nome", column.nomeOriginal], ["coluna_nome_exibicao", d.nomeExibicao],
+          ["tipo_inferido", st.tipoInferido], ["tipo_documentado", d.tipoDocumentado], ["tipo_semantico", d.tipoSemantico],
+          ["papel_coluna", d.papelColuna], ["obrigatoriedade", d.obrigatoriedade], ["regra_agregacao", d.agregacao],
+          ["coluna_descricao", d.descricao], ["regra_negocio", d.regraNegocio], ["origem_informacao", d.origem],
+          ["coluna_observacoes", d.observacoes], ["coluna_validada", d.validado ? "Sim" : "Não"],
+          ["valores_preenchidos", st.valoresPreenchidos], ["valores_nulos", st.valoresNulos], ["percentual_nulos", st.percentualNulos],
+          ["valores_distintos", st.valoresDistintos], ["valores_duplicados", st.valoresDuplicados],
+          ["valor_minimo", st.valorMinimo], ["valor_maximo", st.valorMaximo],
+          ["comprimento_minimo", st.comprimentoMinimo], ["comprimento_maximo", st.comprimentoMaximo],
+          ["media", st.media], ["exemplos", (st.exemplos || []).join(" | ")]
+        ];
+      };
+      const header = [...generalCols, ...columnCols(project.colunas[0])].map(([name]) => name);
+      const rows = project.colunas.map(column => [...generalCols, ...columnCols(column)].map(([, value]) => csvCell(value)).join(";"));
+      return "\uFEFF" + [header.join(";"), ...rows].join("\r\n");
+    }
+    function renderIndicators() {
+      const project = activeProject();
+      if (!project) return;
+      if (!Array.isArray(project.informacoesGerais.indicadores)) project.informacoesGerais.indicadores = [];
+      const list = byId("indicatorsList");
+      list.replaceChildren();
+      project.informacoesGerais.indicadores.forEach((indicator, index) => {
+        const row = document.createElement("div"); row.className = "indicator-row";
+        const name = document.createElement("input"); name.placeholder = "Nome do indicador"; name.value = indicator.nome || "";
+        const query = document.createElement("textarea"); query.placeholder = "Query SQL que define o indicador"; query.value = indicator.query || "";
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "button danger"; remove.textContent = "Remover";
+        name.addEventListener("input", () => { indicator.nome = name.value; scheduleSave(); updateMarkdown(); });
+        query.addEventListener("input", () => { indicator.query = query.value; scheduleSave(); updateMarkdown(); });
+        remove.addEventListener("click", () => { project.informacoesGerais.indicadores.splice(index, 1); renderIndicators(); scheduleSave(); updateMarkdown(); });
+        row.append(name, query, remove); list.append(row);
+      });
+    }
+    function updateColumnDoc(event) {
+      const project = activeProject(); if (!project) return;
+      const column = project.colunas.find(item => item.id === event.currentTarget.dataset.columnId);
+      if (!column) return;
+      const el = event.currentTarget;
+      column.documentacao[el.dataset.docKey] = el.type === "checkbox" ? el.checked : el.value;
+      const aiNode = el.closest("details")?.querySelector(".ai-context div");
+      if (aiNode) aiNode.textContent = aiContext(column.documentacao);
+      refreshUpdatedAt();
+      const summary = event.currentTarget.closest("details")?.querySelector("summary .badge");
+      if (summary) summary.textContent = column.documentacao.descricao?.trim() ? "Documentada" : "Pendente";
+      scheduleSave(); updateMarkdown(); updateDocumentedCount();
+    }
+    function delimiterName(value) { return value === "\t" ? "TAB" : value; }
+    function detectDelimiter(text) {
+      const options = [",",";","\t","|"];
+      const counts = new Map(options.map(delim => [delim,[]]));
+      let quoted = false, rowCounts = Object.fromEntries(options.map(delim => [delim,1]));
+      for (let i=0;i<text.length && counts.get(",").length<12;i++) {
+        const char = text[i];
+        if (char === '"') { if (quoted && text[i+1] === '"') i++; else quoted = !quoted; continue; }
+        if (!quoted && (char === "\n" || char === "\r")) {
+          if (char === "\r" && text[i+1] === "\n") i++;
+          for (const delim of options) { counts.get(delim).push(rowCounts[delim]); rowCounts[delim]=1; }
+        } else if (!quoted && options.includes(char)) rowCounts[char]++;
+      }
+      for (const delim of options) if (counts.get(delim).length < 12) counts.get(delim).push(rowCounts[delim]);
+      let best = ",", score = -1;
+      for (const delim of options) {
+        const rows = counts.get(delim).filter(n => n > 1);
+        if (!rows.length) continue;
+        const freq = new Map(); rows.forEach(n => freq.set(n,(freq.get(n)||0)+1));
+        const [width, occurrences] = [...freq.entries()].sort((a,b) => b[1]-a[1] || b[0]-a[0])[0];
+        const candidate = occurrences * width + (width > 1 ? 1 : 0);
+        if (candidate > score) { score=candidate; best=delim; }
+      }
+      return best;
+    }
+    function parseCSV(text, delimiter) {
+      const rows=[]; let row=[], field="", quoted=false, quoteClosed=false, fieldStarted=false;
+      for (let i=0;i<text.length;i++) {
+        const char=text[i];
+        if (quoted) {
+          if (char === '"') {
+            if (text[i+1] === '"') { field+='"'; i++; }
+            else { quoted=false; quoteClosed=true; }
+          } else field+=char;
+          continue;
+        }
+        if (char === delimiter) { row.push(field); field=""; fieldStarted=false; quoteClosed=false; continue; }
+        if ((char === "\n" || char === "\r")) {
+          row.push(field); rows.push(row); row=[]; field=""; fieldStarted=false; quoteClosed=false;
+          if (char === "\r" && text[i+1] === "\n") i++;
+          continue;
+        }
+        if (char === '"' && !fieldStarted && !quoteClosed) { quoted=true; fieldStarted=true; continue; }
+        field+=char; fieldStarted=true;
+      }
+      if (quoted) throw new Error("CSV inválido: existe um campo entre aspas sem fechamento.");
+      if (field.length || fieldStarted || row.length) { row.push(field); rows.push(row); }
+      return rows;
+    }
+    function isHeaderRow(row) {
+      if (row.length < 1) return false;
+      const nonempty = row.map(v => v.trim()).filter(Boolean);
+      if (!nonempty.length) return false;
+      const looksLikeName = value => /[a-zA-ZÀ-ÿ_]/.test(value) && !/^\d{4}-\d\d-\d\d/.test(value);
+      return nonempty.filter(looksLikeName).length >= Math.max(1,Math.ceil(nonempty.length*.5));
+    }
+    function classifyValue(value, config) {
+      const trimmed=value.trim();
+      if (!trimmed) return {kind:"NULL"};
+      const nulls=(config.valoresNulos||[]).map(item=>String(item).trim().toLocaleLowerCase("pt-BR"));
+      if (nulls.includes(trimmed.toLocaleLowerCase("pt-BR"))) return {kind:"NULL"};
+      const lower=trimmed.toLocaleLowerCase("pt-BR");
+      if (["true","false","sim","não","nao","yes","no"].includes(lower)) return {kind:"BOOLEAN", value:["true","sim","yes"].includes(lower)};
+      if (/^[+-]?\d+(?:[.,]\d+)?$/.test(trimmed)) {
+        const sep=config.separadorDecimal || ".";
+        const decimalPattern = sep === "." ? /^[+-]?\d+\.\d+$/ : /^[+-]?\d+,\d+$/;
+        const integerPattern=/^[+-]?\d+$/;
+        if (integerPattern.test(trimmed)) {
+          if (/^[+-]?0\d+$/.test(trimmed)) return {kind:"STRING"};
+          return {kind:"INTEGER",value:Number(trimmed)};
+        }
+        if (decimalPattern.test(trimmed)) return {kind:"DECIMAL",value:Number(trimmed.replace(sep,"."))};
+      }
+      return {kind:"STRING"};
+    }
+    function parseDateValue(value, format, withTime) {
+      if (!format) return null;
+      const datePart=withTime ? value.trim().split(/[ T]/)[0] : value.trim();
+      const timePart=withTime ? value.trim().slice(datePart.length).trim() : "";
+      const sep=format.includes("/") ? "/" : "-";
+      const parts=datePart.split(sep);
+      if (parts.length!==3) return null;
+      let year,month,day;
+      if (format==="YYYY-MM-DD") [year,month,day]=parts.map(Number);
+      else if (format==="DD/MM/YYYY") [day,month,year]=parts.map(Number);
+      else if (format==="MM/DD/YYYY") [month,day,year]=parts.map(Number);
+      else return null;
+      if (!year||month<1||month>12||day<1||day>31) return null;
+      const date=new Date(Date.UTC(year,month-1,day));
+      if (date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day) return null;
+      if (withTime && !/^\d{1,2}:\d{2}(?::\d{2})?$/.test(timePart)) return null;
+      if (withTime) {
+        const t=timePart.split(":").map(Number);
+        if (t[0]>23||t[1]>59||(t[2]||0)>59) return null;
+      }
+      return date.getTime();
+    }
+    function analyzeRows(rows, file, config, delimiter) {
+      let hasHeader=config.possuiCabecalho;
+      if (config.detectarCabecalho && rows.length) hasHeader=isHeaderRow(rows[0]);
+      const header=hasHeader ? (rows.shift()||[]) : (rows[0]||[]).map((_,i)=>`Coluna ${i+1}`);
+      const width=header.length;
+      if (!width) throw new Error("O CSV não contém colunas.");
+      const columns=header.map((name,index)=>({
+        id:`coluna-${String(index+1).padStart(3,"0")}`,nomeOriginal:name.trim()||`Coluna ${index+1}`,posicao:index+1,
+        values:0,nulls:0,distinct:new Set(),distinctPartial:false,frequencies:new Map(),freqPartial:false,examples:[],
+        min:null,max:null,sum:0,zeros:0,negatives:0,positives:0,lengthMin:null,lengthMax:null,empty:0,alphaMin:null,alphaMax:null,
+        validDates:0,invalidDates:0,kinds:new Set(),allBoolean:true,booleanValues:new Set(),booleanCompatible:true,hasDecimal:false,dateMin:null,dateMax:null,sampled:false
+      }));
+      let inconsistent=0,total=0;
+      for (const row of rows) {
+        if (row.length===1 && row[0]==="" && rows.length===1) continue;
+        total++;
+        if (row.length!==width) { inconsistent++; continue; }
+        row.forEach((raw,index)=>{
+          const col=columns[index], value=String(raw), trimmed=value.trim();
+          const classified=classifyValue(value,config);
+          if (classified.kind==="NULL") { col.nulls++; if (!trimmed) col.empty++; return; }
+          col.values++;
+          if (col.examples.length<3 && !col.examples.includes(value)) col.examples.push(value);
+          if (!col.distinct.has(value)) { if (col.distinct.size<DISTINCT_LIMIT) col.distinct.add(value); else col.distinctPartial=true; }
+          if (col.frequencies.has(value)) col.frequencies.set(value,col.frequencies.get(value)+1);
+          else if (col.frequencies.size<DISTINCT_LIMIT) col.frequencies.set(value,1); else col.freqPartial=true;
+          col.lengthMin=col.lengthMin===null?value.length:Math.min(col.lengthMin,value.length);
+          col.lengthMax=col.lengthMax===null?value.length:Math.max(col.lengthMax,value.length);
+          if (col.alphaMin===null||value.localeCompare(col.alphaMin,"pt-BR")<0) col.alphaMin=value;
+          if (col.alphaMax===null||value.localeCompare(col.alphaMax,"pt-BR")>0) col.alphaMax=value;
+          let kind=classified.kind;
+          if (kind==="INTEGER"||kind==="DECIMAL") {
+            const number=classified.value; col.min=col.min===null?number:Math.min(col.min,number); col.max=col.max===null?number:Math.max(col.max,number);
+            col.sum+=number; if(number===0)col.zeros++; else if(number<0)col.negatives++; else col.positives++;
+            if (kind==="DECIMAL") col.hasDecimal=true;
+            if (kind==="INTEGER"&&(number===0||number===1)) col.booleanValues.add(number===1);
+            else col.booleanCompatible=false;
+          }
+          if (classified.kind==="BOOLEAN") col.booleanValues.add(classified.value);
+          else if (classified.kind!=="INTEGER"&&classified.kind!=="DECIMAL") col.booleanCompatible=false;
+          if (config.formatoData) {
+            const dateTime=parseDateValue(value,config.formatoData,true), date=parseDateValue(value,config.formatoData,false);
+            if (dateTime!==null) { col.validDates++; col.dateMin=col.dateMin===null?dateTime:Math.min(col.dateMin,dateTime); col.dateMax=col.dateMax===null?dateTime:Math.max(col.dateMax,dateTime); col.kinds.add("DATETIME"); }
+            else if (date!==null) { col.validDates++; col.dateMin=col.dateMin===null?date:Math.min(col.dateMin,date); col.dateMax=col.dateMax===null?date:Math.max(col.dateMax,date); col.kinds.add("DATE"); }
+            else col.invalidDates++;
+          }
+          if (kind==="INTEGER"||kind==="DECIMAL") col.kinds.add("NUMERIC");
+          else col.kinds.add(kind);
+        });
+      }
+      const outColumns=columns.map(col=>{
+        let type="EMPTY";
+        if (col.values) {
+          const kinds=[...col.kinds];
+          if (kinds.length===1&&kinds[0]==="NUMERIC") type="INTEGER";
+          else if (kinds.length===1&&kinds[0]==="DECIMAL") type="DECIMAL";
+          else if (kinds.length===1&&kinds[0]==="BOOLEAN") type="BOOLEAN";
+          else if (kinds.length===1&&kinds[0]==="STRING") type="STRING";
+          else if (kinds.length===1&&["DATE","DATETIME"].includes(kinds[0])) type=kinds[0];
+          else if (kinds.length===1&&kinds[0]==="NUMERIC") type="INTEGER";
+          else type="MIXED";
+          if (kinds.length===1&&kinds[0]==="NUMERIC") {
+            // A decimal value uses the same numeric category, so inspect original precision through non-integral extrema.
+            if (col.hasDecimal) type="DECIMAL";
+          }
+          if (col.booleanValues.size===2 && col.booleanCompatible && kinds.every(kind=>kind==="BOOLEAN"||kind==="NUMERIC")) type="BOOLEAN";
+          if (config.formatoData && col.validDates===col.values && col.invalidDates===0) {
+            type=[...col.kinds].includes("DATETIME")?"DATETIME":"DATE";
+          }
+        }
+        const duplicates=Math.max(0,col.values-col.distinct.size);
+        let most=null,frequency=0;
+        for (const [value,count] of col.frequencies) if (count>frequency) { most=value; frequency=count; }
+        const numeric=["INTEGER","DECIMAL"].includes(type);
+        const date=["DATE","DATETIME"].includes(type);
+        const text=type==="STRING";
+        const stats={
+          tipoInferido:type,totalRegistros:total,valoresPreenchidos:col.values,valoresNulos:col.nulls,
+          percentualNulos:total?Number((col.nulls/total*100).toFixed(2)):0,
+          valoresDistintos:col.distinct.size,valoresDistintosParcial:col.distinctPartial,
+          valoresDuplicados:col.distinctPartial?null:duplicates,
+          comprimentoMinimo:col.lengthMin,comprimentoMaximo:col.lengthMax,
+          exemplos:col.examples.map(v=>v.replace(/\r\n|\r|\n/g," ↵ ")),
+          valoresObservados:!col.distinctPartial&&col.distinct.size>0&&col.distinct.size<=20?[...col.distinct].sort((a,b)=>a.localeCompare(b,"pt-BR")):undefined,
+          zeros:numeric?col.zeros:undefined,negativos:numeric?col.negatives:undefined,positivos:numeric?col.positives:undefined,
+          valorMinimo:numeric?col.min:(date&&col.dateMin!==null?new Date(col.dateMin).toISOString():null),
+          valorMaximo:numeric?col.max:(date&&col.dateMax!==null?new Date(col.dateMax).toISOString():null),
+          media:numeric&&col.values?Number((col.sum/col.values).toFixed(4)):undefined,
+          vazios:text?col.empty:undefined,menorAlfabetico:text?col.alphaMin:undefined,maiorAlfabetico:text?col.alphaMax:undefined,
+          valorMaisFrequente:text?most:undefined,frequenciaMaisAlta:text?frequency:undefined,
+          datasValidas:date?col.validDates:undefined,datasInvalidas:date?col.invalidDates:undefined
+        };
+        if (col.freqPartial) stats.frequenciaParcial=true;
+        return {id:col.id,nomeOriginal:col.nomeOriginal,posicao:col.posicao,estatisticas:stats,documentacao:blankDoc()};
+      });
+      const totalRows=Math.max(0,total);
+      const nullColumns=outColumns.filter(column=>column.estatisticas.valoresNulos>0).length;
+      const bytes=file.size;
+      const size=bytes<1024?`${bytes} B`:bytes<1024*1024?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1024/1024).toFixed(2)} MB`;
+      const stats={
+        totalRegistros:totalRows,totalColunas:width,colunasComNulos:nullColumns,registrosInconsistentes:inconsistent,
+        tamanhoArquivo:size,dataAnalise:now(),codificacao:"UTF-8",delimitador:delimiterName(delimiter),amostragem:null
+      };
+      return {stats,columns:outColumns,hasHeader};
+    }
+    function mainThreadAnalysis(file, config) {
+      return file.arrayBuffer().then(buffer=>{
+        let text=new TextDecoder(config.codificacao || "utf-8").decode(buffer);
+        const bom=text.charCodeAt(0)===0xFEFF;
+        if (bom) text=text.slice(1);
+        const delimiter=config.delimitador==="auto"?detectDelimiter(text):config.delimitador;
+        const rows=parseCSV(text,delimiter);
+        const result=analyzeRows(rows,file,config,delimiter);
+        result.stats.codificacao=(config.codificacao || "utf-8").toUpperCase()+(text.includes("\uFFFD")?" (com caracteres de substituição)":"");
+        return result;
+      });
+    }
+    function createWorker() {
+      const source = String.raw`
+        self.onmessage = async event => {
+          const {file,config,token,limit}=event.data;
+          try {
+            const size=file.size, sampleSize=Math.min(size,65536), chunkSize=1024*1024;
+            const decoder=new TextDecoder(config.codificacao||"utf-8",{fatal:false});
+            const sample=decoder.decode(await file.slice(0,sampleSize).arrayBuffer(),{stream:true});
+            let hasReplacement=sample.includes("\uFFFD");
+            const candidates=[",",";","\t","|"];
+            function detectDelimiter(text) {
+              let best=",",bestScore=-1;
+              for(const delimiter of candidates) {
+                let count=1,quoted=false;
+                const widths=[];
+                for(let i=0;i<text.length&&widths.length<10;i++) {
+                  const character=text[i];
+                  if(character==='"') { if(quoted&&text[i+1]==='"')i++;else quoted=!quoted;continue; }
+                  if(!quoted&&character===delimiter)count++;
+                  else if(!quoted&&(character==="\n"||character==="\r")) {
+                    widths.push(count);count=1;
+                    if(character==="\r"&&text[i+1]==="\n")i++;
+                  }
+                }
+                if(widths.length)widths.push(count);
+                const frequency=new Map();
+                for(const width of widths)if(width>1)frequency.set(width,(frequency.get(width)||0)+1);
+                const top=[...frequency.entries()].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0];
+                if(top&&top[1]*top[0]+1>bestScore){bestScore=top[1]*top[0]+1;best=delimiter;}
+              }
+              return best;
+            }
+            const delimiter=config.delimitador==="auto"?detectDelimiter(sample):config.delimitador;
+            const nullValues=(config.valoresNulos||[]).map(value=>String(value).trim().toLocaleLowerCase("pt-BR"));
+            let columns=null,width=0,total=0,inconsistent=0,hasHeader=config.possuiCabecalho;
+            let row=[],field="",quoted=false,quoteClosed=false,fieldStarted=false,skipLF=false;
+            function initializeColumns(names) {
+              width=names.length;
+              if(!width)throw new Error("O CSV não contém colunas.");
+              columns=names.map((name,index)=>({
+                id:"coluna-"+String(index+1).padStart(3,"0"),
+                nomeOriginal:String(name).trim()||"Coluna "+(index+1),posicao:index+1,
+                values:0,nulls:0,distinct:new Set(),distinctPartial:false,frequencies:new Map(),frequencyPartial:false,
+                examples:[],min:null,max:null,sum:0,zeros:0,negative:0,positive:0,lengthMin:null,lengthMax:null,
+                empty:0,alphaMin:null,alphaMax:null,kinds:new Set(),booleanValues:new Set(),booleanCompatible:true,
+                hasDecimal:false,validDates:0,invalidDates:0,dateMin:null,dateMax:null
+              }));
+            }
+            function parseDate(value,format,withTime) {
+              if(!format)return null;
+              const trimmed=value.trim(),datePart=withTime?trimmed.split(/[ T]/)[0]:trimmed;
+              const timePart=withTime?trimmed.slice(datePart.length).trim():"";
+              const parts=datePart.split(format.includes("/")?"/":"-");
+              if(parts.length!==3)return null;
+              let year,month,day;
+              if(format==="YYYY-MM-DD")[year,month,day]=parts.map(Number);
+              else if(format==="DD/MM/YYYY")[day,month,year]=parts.map(Number);
+              else if(format==="MM/DD/YYYY")[month,day,year]=parts.map(Number);
+              else return null;
+              if(!year||month<1||month>12||day<1||day>31)return null;
+              const date=new Date(Date.UTC(year,month-1,day));
+              if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return null;
+              if(withTime) {
+                if(!/^\d{1,2}:\d{2}(?::\d{2})?$/.test(timePart))return null;
+                const time=timePart.split(":").map(Number);
+                if(time[0]>23||time[1]>59||(time[2]||0)>59)return null;
+              }
+              return date.getTime();
+            }
+            function processValue(raw,index) {
+              const column=columns[index],value=String(raw),trimmed=value.trim();
+              const lower=trimmed.toLocaleLowerCase("pt-BR");
+              if(!trimmed||nullValues.includes(lower)) { column.nulls++;if(!trimmed)column.empty++;return; }
+              column.values++;
+              if(column.examples.length<3&&!column.examples.includes(value))column.examples.push(value.replace(/[\r\n]+/g," ↵ "));
+              if(!column.distinct.has(value)) {
+                if(column.distinct.size<limit)column.distinct.add(value);else column.distinctPartial=true;
+              }
+              if(column.frequencies.has(value))column.frequencies.set(value,column.frequencies.get(value)+1);
+              else if(column.frequencies.size<limit)column.frequencies.set(value,1);else column.frequencyPartial=true;
+              column.lengthMin=column.lengthMin===null?value.length:Math.min(column.lengthMin,value.length);
+              column.lengthMax=column.lengthMax===null?value.length:Math.max(column.lengthMax,value.length);
+              if(column.alphaMin===null||value.localeCompare(column.alphaMin,"pt-BR")<0)column.alphaMin=value;
+              if(column.alphaMax===null||value.localeCompare(column.alphaMax,"pt-BR")>0)column.alphaMax=value;
+              let kind="STRING",number=null;
+              if(["true","false","sim","não","nao","yes","no"].includes(lower)) {
+                kind="BOOLEAN";column.booleanValues.add(["true","sim","yes"].includes(lower));
+              } else if(/^[+-]?\d+$/.test(trimmed)) {
+                if(!/^[+-]?0\d+$/.test(trimmed)){kind="INTEGER";number=Number(trimmed);}
+              } else {
+                const decimal=config.separadorDecimal===","?/^[+-]?\d+,\d+$/:/^[+-]?\d+\.\d+$/;
+                if(decimal.test(trimmed)){kind="DECIMAL";number=Number(trimmed.replace(config.separadorDecimal,"."));column.hasDecimal=true;}
+              }
+              if(kind==="INTEGER"||kind==="DECIMAL") {
+                column.min=column.min===null?number:Math.min(column.min,number);
+                column.max=column.max===null?number:Math.max(column.max,number);
+                column.sum+=number;
+                if(number===0)column.zeros++;else if(number<0)column.negative++;else column.positive++;
+                if(kind==="INTEGER"&&(number===0||number===1))column.booleanValues.add(number===1);else column.booleanCompatible=false;
+                column.kinds.add("NUMERIC");
+              } else {
+                column.kinds.add(kind);
+                if(kind!=="BOOLEAN")column.booleanCompatible=false;
+              }
+              if(config.formatoData) {
+                const datetime=parseDate(value,config.formatoData,true),date=parseDate(value,config.formatoData,false);
+                if(datetime!==null) {
+                  column.validDates++;column.dateMin=column.dateMin===null?datetime:Math.min(column.dateMin,datetime);
+                  column.dateMax=column.dateMax===null?datetime:Math.max(column.dateMax,datetime);column.kinds.add("DATETIME");
+                } else if(date!==null) {
+                  column.validDates++;column.dateMin=column.dateMin===null?date:Math.min(column.dateMin,date);
+                  column.dateMax=column.dateMax===null?date:Math.max(column.dateMax,date);column.kinds.add("DATE");
+                } else column.invalidDates++;
+              }
+            }
+            function processDataRecord(record) {
+              total++;
+              if(record.length!==width){inconsistent++;return;}
+              record.forEach(processValue);
+            }
+            function processRecord(record) {
+              if(!columns) {
+                if(config.detectarCabecalho) {
+                  const nonempty=record.map(value=>value.trim()).filter(Boolean);
+                  const words=nonempty.filter(value=>/[a-zA-ZÀ-ÿ_]/.test(value)&&!/^\d{4}-\d\d-\d\d/.test(value)).length;
+                  hasHeader=nonempty.length>0&&words>=Math.max(1,Math.ceil(nonempty.length*.5));
+                }
+                initializeColumns(hasHeader?record:record.map((_,index)=>"Coluna "+(index+1)));
+                if(!hasHeader)processDataRecord(record);
+              } else processDataRecord(record);
+            }
+            function finishRecord() {
+              row.push(field);processRecord(row);row=[];field="";fieldStarted=false;quoteClosed=false;
+            }
+            function feed(text) {
+              for(let i=0;i<text.length;i++) {
+                const character=text[i];
+                if(skipLF){skipLF=false;if(character==="\n")continue;}
+                if(quoted) {
+                  if(quoteClosed) {
+                    if(character==='"'){field+='"';quoteClosed=false;continue;}
+                    quoted=false;quoteClosed=false;
+                  } else {
+                    if(character==='"')quoteClosed=true;else field+=character;
+                    continue;
+                  }
+                }
+                if(character===delimiter){row.push(field);field="";fieldStarted=false;continue;}
+                if(character==="\r"||character==="\n"){finishRecord();if(character==="\r")skipLF=true;continue;}
+                if(character==='"'&&!fieldStarted){quoted=true;fieldStarted=true;continue;}
+                field+=character;fieldStarted=true;
+              }
+            }
+            feed(sample);
+            let read=sampleSize;
+            self.postMessage({token,progress:size?Math.round(read/size*90):90});
+            for(let offset=sampleSize;offset<size;offset+=chunkSize) {
+              const end=Math.min(size,offset+chunkSize);
+              const chunk=decoder.decode(await file.slice(offset,end).arrayBuffer(),{stream:end<size});
+              hasReplacement=hasReplacement||chunk.includes("\uFFFD");feed(chunk);read=end;
+              self.postMessage({token,progress:size?Math.round(read/size*90):90});
+            }
+            const tail=decoder.decode();
+            hasReplacement=hasReplacement||tail.includes("\uFFFD");feed(tail);
+            if(quoted&&!quoteClosed)throw new Error("CSV inválido: existe um campo entre aspas sem fechamento.");
+            if(field.length||fieldStarted||row.length)finishRecord();
+            if(!columns)throw new Error("O arquivo está vazio.");
+            const output=columns.map(column=>{
+              const kinds=[...column.kinds],date=column.validDates>0&&(kinds.includes("DATE")||kinds.includes("DATETIME"));
+              let type="EMPTY";
+              if(column.values) {
+                if(kinds.length===1&&kinds[0]==="NUMERIC")type=column.hasDecimal?"DECIMAL":"INTEGER";
+                else if(kinds.length===1&&["BOOLEAN","STRING","DATE","DATETIME"].includes(kinds[0]))type=kinds[0];
+                else type="MIXED";
+                if(column.booleanValues.size===2&&column.booleanCompatible&&kinds.every(kind=>kind==="BOOLEAN"||kind==="NUMERIC"))type="BOOLEAN";
+                if(config.formatoData&&column.validDates===column.values&&column.invalidDates===0)
+                  type=kinds.includes("DATETIME")?"DATETIME":"DATE";
+              }
+              let mostFrequent=null,frequency=0;
+              for(const [value,count] of column.frequencies)if(count>frequency){mostFrequent=value;frequency=count;}
+              const numeric=type==="INTEGER"||type==="DECIMAL",isDate=type==="DATE"||type==="DATETIME",isText=type==="STRING";
+              const stats={
+                tipoInferido:type,totalRegistros:total,valoresPreenchidos:column.values,valoresNulos:column.nulls,
+                percentualNulos:total?Number((column.nulls/total*100).toFixed(2)):0,
+                valoresDistintos:column.distinct.size,valoresDistintosParcial:column.distinctPartial,
+                valoresDuplicados:column.distinctPartial?null:Math.max(0,column.values-column.distinct.size),
+                comprimentoMinimo:column.lengthMin,comprimentoMaximo:column.lengthMax,exemplos:column.examples,
+                valoresObservados:!column.distinctPartial&&column.distinct.size>0&&column.distinct.size<=20?[...column.distinct].sort((a,b)=>a.localeCompare(b,"pt-BR")):undefined,
+                valorMinimo:numeric?column.min:(isDate&&column.dateMin!==null?new Date(column.dateMin).toISOString():null),
+                valorMaximo:numeric?column.max:(isDate&&column.dateMax!==null?new Date(column.dateMax).toISOString():null),
+                zeros:numeric?column.zeros:undefined,negativos:numeric?column.negative:undefined,positivos:numeric?column.positive:undefined,
+                media:numeric&&column.values?Number((column.sum/column.values).toFixed(4)):undefined,
+                vazios:isText?column.empty:undefined,menorAlfabetico:isText?column.alphaMin:undefined,
+                maiorAlfabetico:isText?column.alphaMax:undefined,valorMaisFrequente:isText?mostFrequent:undefined,
+                frequenciaMaisAlta:isText?frequency:undefined,datasValidas:isDate?column.validDates:undefined,
+                datasInvalidas:isDate?column.invalidDates:undefined
+              };
+              if(column.frequencyPartial)stats.frequenciaParcial=true;
+              return {id:column.id,nomeOriginal:column.nomeOriginal,posicao:column.posicao,estatisticas:stats,
+                documentacao:{nomeExibicao:"",tipoDocumentado:"",descricao:"",regraNegocio:"",origem:"",observacoes:""}};
+            });
+            const nullColumns=output.filter(column=>column.estatisticas.valoresNulos>0).length,bytes=file.size;
+            const fileSize=bytes<1024?bytes+" B":bytes<1048576?(bytes/1024).toFixed(1)+" KB":(bytes/1048576).toFixed(2)+" MB";
+            const encoding=(config.codificacao||"utf-8").toUpperCase();
+            self.postMessage({token,progress:100,result:{hasHeader,columns:output,stats:{
+              totalRegistros:total,totalColunas:width,colunasComNulos:nullColumns,registrosInconsistentes:inconsistent,
+              tamanhoArquivo:fileSize,dataAnalise:new Date().toISOString(),
+              codificacao:encoding+(hasReplacement?" (com caracteres de substituição)":""),delimitador:delimiter==="\t"?"TAB":delimiter,amostragem:null
+            }}});
+          } catch(error) {
+            self.postMessage({token,error:error.message||String(error)});
+          }
+        };
+      `;
+      const url = URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+      try { worker = new Worker(url); } finally { URL.revokeObjectURL(url); }
+      return worker;
+    }
+    async function runAnalysis(file) {
+      const project=activeProject();
+      if(!project)return;
+      currentFile=file;project.nomeArquivo=file.name;byId("fileName").textContent=file.name;
+      byId("reanalyzeButton").disabled=false;
+      project.configuracoes.delimitador=byId("delimiter").value;
+      project.configuracoes.possuiCabecalho=byId("hasHeader").checked;
+      project.configuracoes.formatoData=byId("dateFormat").value;
+      project.configuracoes.separadorDecimal=byId("decimalSeparator").value;
+      project.configuracoes.codificacao=byId("encoding").value;
+      project.configuracoes.valoresNulos=byId("nullValues").value.split(",").map(value=>value.trim()).filter(Boolean);
+      const config={...project.configuracoes};
+      const token=++analysisToken;
+      byId("analysisMessage").hidden=false;byId("analysisMessage").className="notice";byId("analysisMessage").textContent="Analisando arquivo…";
+      byId("progressBar").style.width="0%";byId("reanalyzeButton").disabled=true;
+      if(worker){worker.terminate();worker=null;}
+      try{
+        let result;
+        try{
+          const activeWorker=createWorker();
+          result=await new Promise((resolve,reject)=>{
+            activeWorker.onmessage=event=>{
+              if(event.data.token!==token)return;
+              if(event.data.progress!==undefined)byId("progressBar").style.width=`${event.data.progress}%`;
+              if(event.data.error)reject(new Error(event.data.error));
+              if(event.data.result)resolve(event.data.result);
+            };
+            activeWorker.onerror=event=>reject(new Error(event.message||"Falha no Web Worker."));
+            activeWorker.postMessage({file,config,token,limit:DISTINCT_LIMIT});
+          });
+        }catch(workerError){
+          if(token!==analysisToken) return;
+          byId("analysisMessage").textContent="Worker indisponível; usando análise alternativa na página…";
+          result=await mainThreadAnalysis(file,config);
+        }
+        if(token!==analysisToken)return;
+        project.estatisticasGerais=result.stats;
+        const docs=new Map(project.colunas.map(column=>[column.id,column.documentacao]));
+        project.colunas=result.columns.map(column=>({...column,documentacao:docs.get(column.id)||blankDoc()}));
+        project.configuracoes.delimitador=result.stats.delimitador==="TAB"?"\t":(config.delimitador==="auto"?result.stats.delimitador:config.delimitador);
+        project.configuracoes.possuiCabecalho=result.hasHeader;
+        byId("hasHeader").checked=result.hasHeader;
+        project.atualizadoEm=now();
+        byId("analysisMessage").className=result.stats.registrosInconsistentes?"notice warn":"notice";
+        byId("analysisMessage").textContent=`Análise concluída: ${result.stats.totalRegistros} registros, ${result.stats.totalColunas} colunas${result.stats.registrosInconsistentes?`, ${result.stats.registrosInconsistentes} registros inconsistentes foram ignorados nas estatísticas`:""}.`;
+        byId("progressBar").style.width="100%";renderProject();scheduleSave();
+      }catch(error){
+        if(token!==analysisToken)return;
+        byId("analysisMessage").className="notice error";byId("analysisMessage").textContent=`Não foi possível analisar o CSV: ${error.message}`;
+      }finally{
+        if(worker){worker.terminate();worker=null;}
+        byId("reanalyzeButton").disabled=!currentFile;
+      }
+    }
+    function setUpNewProject(file) {
+      const project=makeProject(file.name);
+      projects.unshift(project);activeId=project.id;currentFile=file;renderProject();runAnalysis(file);
+    }
+    function openProjectById(id) {
+      if(dirty) persistNow();
+      activeId=id;currentFile=null;analysisToken++;
+      if(worker){worker.terminate();worker=null;}
+      renderProject();scheduleSave();
+    }
+    let toastTimer=null;
+    function notify(text,isError){
+      const el=byId("toast");el.textContent=text;el.className="toast"+(isError?" error":"");el.hidden=false;
+      clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true;},isError?9000:4000);
+      const box=byId("analysisMessage");box.hidden=false;box.className="notice"+(isError?" error":"");box.textContent=text;
+    }
+    function downloadBlob(name,contents,type) {
+      try{
+        const blob=new Blob([contents],{type});
+        const url=URL.createObjectURL(blob);
+        const anchor=document.createElement("a");
+        anchor.href=url;anchor.download=name;anchor.rel="noopener";anchor.style.display="none";
+        document.body.append(anchor);
+        anchor.click();
+        setTimeout(()=>{anchor.remove();URL.revokeObjectURL(url);},60000);
+        return true;
+      }catch(error){
+        notify(`Não foi possível baixar "${name}": ${error.message}. Use "Copiar" no bloco Markdown ou abra a página fora de um quadro incorporado.`,true);
+        return false;
+      }
+    }
+    function pickFile(accept,onFile){
+      const input=document.createElement("input");
+      input.type="file";if(accept)input.accept=accept;
+      input.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.append(input);
+      input.addEventListener("change",()=>{const file=input.files&&input.files[0];input.remove();if(file)onFile(file);},{once:true});
+      input.addEventListener("cancel",()=>input.remove(),{once:true});
+      input.click();
+    }
+    function readFileText(file){
+      if(typeof file.text==="function")return file.text();
+      return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(r.error||new Error("Falha ao ler o arquivo."));r.readAsText(file);});
+    }
+    function safeFileName(name) { return String(name||"DICIONARIO").replace(/\.[^.]+$/,"").replace(/[<>:"/\\|?*\x00-\x1f]/g,"_").trim()||"DICIONARIO"; }
+    function exportProject(project) {
+      if(!project)return;
+      downloadBlob(`${safeFileName(project.nomeProjeto)}_PROJETO.json`,JSON.stringify(project,null,2),"application/json;charset=utf-8");
+    }
+    async function importJsonFile(file) {
+      try{
+        let text=await readFileText(file);
+        if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+        let data;
+        try{data=JSON.parse(text);}catch{throw new Error("o arquivo não é um JSON válido.");}
+        const list=Array.isArray(data)?data:(Array.isArray(data?.projetos)?data.projetos:[data]);
+        if(!list.length)throw new Error("o arquivo não contém projetos.");
+        const normalized=list.map(normalizeProject);
+        const existing=new Set(projects.map(project=>project.id));
+        // remove o projeto inicial vazio, se ainda intocado
+        const untouched=projects.length===1&&!projects[0].nomeArquivo&&!projects[0].colunas.length&&!projects[0].informacoesGerais.descricao;
+        if(untouched){projects=[];existing.clear();}
+        for(const project of normalized){
+          if(existing.has(project.id))project.id=uuid();
+          existing.add(project.id);projects.unshift(project);
+        }
+        activeId=normalized[0].id;currentFile=null;
+        renderProject();
+        if(!persistNow())notify(`${normalized.length} projeto(s) importado(s), mas não foi possível salvar no navegador.`,true);
+        else notify(`Importação concluída: ${normalized.length} projeto(s). Selecione o CSV original se quiser reanalisar.`);
+      }catch(error){notify(`Falha ao importar: ${error.message}`,true);}
+    }
+    function acceptCSV(file) {
+      if(!file)return;
+      if(!/\.csv$/i.test(file.name)&&file.type!=="text/csv"){byId("analysisMessage").hidden=false;byId("analysisMessage").className="notice error";byId("analysisMessage").textContent="Selecione um arquivo CSV.";return;}
+      if(file.size===0){byId("analysisMessage").hidden=false;byId("analysisMessage").className="notice error";byId("analysisMessage").textContent="O arquivo selecionado está vazio.";return;}
+      setUpNewProject(file);
+    }
+    function onConfigChange() {
+      const project=activeProject();if(!project)return;
+      project.configuracoes.delimitador=byId("delimiter").value;
+      project.configuracoes.possuiCabecalho=byId("hasHeader").checked;
+      project.configuracoes.detectarCabecalho=false;
+      project.configuracoes.formatoData=byId("dateFormat").value;
+      project.configuracoes.separadorDecimal=byId("decimalSeparator").value;
+      project.configuracoes.codificacao=byId("encoding").value;
+      project.configuracoes.valoresNulos=byId("nullValues").value.split(",").map(v=>v.trim()).filter(Boolean);
+      scheduleSave();
+      if(currentFile)runAnalysis(currentFile);
+    }
+    function initialize() {
+      setupPanelToggles();
+      fillOptionSelects();
+      storageAvailable=checkStorage();loadStore();
+      if(!storageAvailable){
+        if(!storageNoticeText)storageNoticeText="O armazenamento local está indisponível. Você pode editar e exportar o projeto JSON, mas os dados não serão restaurados automaticamente.";
+        setSaveStatus("Somente memória — exporte um backup","error");
+      }
+      showStorageNotice();
+      if(!projects.length){const project=makeProject(""),hasProject=false;projects.push(project);activeId=project.id;void hasProject;}
+      renderProject();
+      if(storageAvailable)setSaveStatus("Todas as alterações salvas","saved");
+      document.querySelectorAll("[data-general]").forEach(input=>{input.addEventListener("input",updateGeneral);input.addEventListener("change",updateGeneral);});
+      byId("addRelated").addEventListener("click", addRelated);
+      byId("relatedInput").addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); addRelated(); } });
+      byId("downloadCsv").addEventListener("click", () => {
+        const project = activeProject(); if (!project) return;
+        if (!project.colunas.length) { notify("Importe um CSV para gerar as linhas por coluna.", true); return; }
+        downloadBlob(`${safeFileName(project.nomeArquivo || project.nomeProjeto)}_DICIONARIO_NORMALIZADO.csv`, buildNormalizedCsv(project), "text/csv;charset=utf-8");
+      });
+      document.querySelectorAll("[data-src]").forEach(select=>select.addEventListener("change",onSourceSelect));
+      byId("toggleColumns").addEventListener("click",()=>{
+        const details=[...document.querySelectorAll("#columnList details.column-card")];
+        if(!details.length)return;
+        const expand=!details.every(detail=>detail.open);
+        details.forEach(detail=>detail.open=expand);
+        syncColumnsToggle();
+      });
+      byId("addIndicator").addEventListener("click",()=>{
+        const project=activeProject();if(!project)return;
+        if(!Array.isArray(project.informacoesGerais.indicadores))project.informacoesGerais.indicadores=[];
+        project.informacoesGerais.indicadores.push({nome:"",query:""});
+        renderIndicators();scheduleSave();updateMarkdown();
+      });
+      for(const id of ["columnSearch","typeFilter","nullFilter"])byId(id).addEventListener(id==="columnSearch"?"input":"change",renderColumns);
+      for(const id of ["delimiter","dateFormat","decimalSeparator","encoding","hasHeader"])byId(id).addEventListener("change",onConfigChange);
+      byId("nullValues").addEventListener("change",onConfigChange);
+      byId("selectFile").addEventListener("click",()=>byId("csvFile").click());
+      byId("csvFile").addEventListener("change",event=>{acceptCSV(event.target.files[0]);event.target.value="";});
+      byId("reanalyzeButton").addEventListener("click",()=>currentFile&&runAnalysis(currentFile));
+      const zone=byId("dropZone");
+      zone.addEventListener("dragover",event=>{event.preventDefault();zone.classList.add("drag");});
+      zone.addEventListener("dragleave",()=>zone.classList.remove("drag"));
+      zone.addEventListener("drop",event=>{event.preventDefault();zone.classList.remove("drag");acceptCSV(event.dataTransfer.files[0]);});
+      zone.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();byId("csvFile").click();}});
+      byId("copyMarkdown").addEventListener("click",async()=>{
+        const text=byId("markdownOutput").value;
+        try{await navigator.clipboard.writeText(text);byId("copyMarkdown").querySelector("span").textContent="Copiado!";setTimeout(()=>byId("copyMarkdown").querySelector("span").textContent="Copiar",1400);}
+        catch{
+          const textarea=byId("markdownOutput");textarea.focus();textarea.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          byId("copyMarkdown").querySelector("span").textContent=copied?"Copiado!":"Selecione e copie o texto";
+          setTimeout(()=>byId("copyMarkdown").querySelector("span").textContent="Copiar",1800);
+        }
+      });
+      byId("downloadMarkdown").addEventListener("click",()=>downloadBlob(`${safeFileName(activeProject()?.nomeArquivo||activeProject()?.nomeProjeto)}_DICIONARIO_DADOS.md`,byId("markdownOutput").value,"text/markdown;charset=utf-8"));
+      byId("downloadSemantic").addEventListener("click",()=>{
+        const project=activeProject(); if(!project)return;
+        downloadBlob(`${safeFileName(project.nomeArquivo||project.nomeProjeto)}.semantic.json`,JSON.stringify(buildSemanticJson(project),null,2),"application/json;charset=utf-8");
+      });
+      byId("backupButton").addEventListener("click",()=>{
+        if(dirty)persistNow();
+        if(downloadBlob(`${safeFileName(activeProject()?.nomeArquivo||activeProject()?.nomeProjeto||"backup_projetos_dados")}_BACKUP.json`,JSON.stringify({versao:FORMAT_VERSION,projetos:projects},null,2),"application/json;charset=utf-8"))
+          notify(`Backup exportado com ${projects.length} projeto(s). Verifique sua pasta de Downloads.`);
+      });
+      byId("exportProject").addEventListener("click",()=>{
+        const project=activeProject();if(!project)return;
+        if(downloadBlob(`${safeFileName(project.nomeProjeto)}_PROJETO.json`,JSON.stringify(project,null,2),"application/json;charset=utf-8"))
+          notify(`Projeto "${project.nomeProjeto}" exportado.`);
+      });
+      byId("restoreButton").addEventListener("click",()=>pickFile("",importJsonFile));
+      byId("openProject").addEventListener("click",()=>openProjectById(byId("projectSelect").value));
+      byId("projectList").addEventListener("click",event=>{const button=event.target.closest("[data-open-id]");if(button)openProjectById(button.dataset.openId);});
+      byId("duplicateProject").addEventListener("click",()=>{
+        const project=activeProject();if(!project)return;
+        const duplicate=normalizeProject({...project,id:uuid(),nomeProjeto:`${project.nomeProjeto} (cópia)`,criadoEm:now(),atualizadoEm:now()});
+        projects.unshift(duplicate);activeId=duplicate.id;currentFile=null;renderProject();scheduleSave();
+      });
+      byId("deleteProject").addEventListener("click",()=>{
+        const project=activeProject();if(!project||!confirm(`Excluir o projeto “${project.nomeProjeto}”? Esta ação não pode ser desfeita.`))return;
+        projects=projects.filter(item=>item.id!==project.id);activeId=projects[0]?.id||null;
+        if(!activeId){const replacement=makeProject("");projects.push(replacement);activeId=replacement.id;}
+        currentFile=null;renderProject();scheduleSave();
+      });
+      byId("themeButton").addEventListener("click",()=>{
+        const root=document.documentElement,next=root.dataset.theme==="dark"?"light":"dark";
+        root.dataset.theme=next;try{localStorage.setItem("csv-data-dictionary.theme",next);}catch{}
+      });
+      try{const theme=localStorage.getItem("csv-data-dictionary.theme");if(theme==="dark")document.documentElement.dataset.theme="dark";}
+      catch{}
+      window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue="";}});
+      if(storageAvailable&&!localStorage.getItem(STORAGE_KEY))persistNow();
+    }
+    initialize();
+  })();
+  </script>
+</body>
+</html>
