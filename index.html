@@ -430,7 +430,7 @@
         </table>
         <p class="hint">Seleção de CSV continua exigindo interação do navegador por segurança.</p>
         <h2 style="margin-top:18px">Exemplo</h2>
-        <div class="config-example">index.html?nomeProjeto=Pedidos&amp;descricao=Pedidos%20di%C3%A1rios&amp;nomeObjetoCompleto=banco.schema.pedidos&amp;origemTipo=Banco%20de%20dados</div>
+        <div class="config-example">index.html?nomeProjeto=Pedidos&amp;descricao=Pedidos%20di%C3%A1rios&amp;nomeObjetoCompleto=Vendas.dbo.Pedidos&amp;origemDetalhe=servidor01%2C1433%20%2F%20Vendas%20%2F%20dbo&amp;responsavel=Equipe%20de%20Dados&amp;datasetId=pedidos_diarios&amp;granularidade=Um%20registro%20por%20pedido%20di%C3%A1rio&amp;camada=trusted&amp;sla=di%C3%A1rio%20%C3%A0s%2006%3A00&amp;statusValidacao=Validado&amp;sensibilidade=Confidencial&amp;revisorHumano=Ana%20Silva&amp;dataAprovacao=2026-12-28&amp;versaoDocumentacao=1.0&amp;origemTipo=Banco%20de%20dados&amp;tipoOrigem=SQL%20Server&amp;tipoConexao=JDBC&amp;formatoArquivo=N%C3%A3o%20aplic%C3%A1vel&amp;statusValidacaoOrigem=Validada</div>
       </section>
     </div>
   </main>
@@ -2243,7 +2243,7 @@ Use parâmetros de consulta para preencher o projeto ativo.
 - \`statusValidacaoOrigem\`: Não validada | Validada | Inexistente | Inacessível | Sem permissão | Estrutura inválida | Dados desatualizados | Conteúdo inválido
 
 ## Exemplo
-\`index.html?nomeProjeto=Pedidos&descricao=Pedidos%20di%C3%A1rios&nomeObjetoCompleto=banco.schema.pedidos&origemTipo=Banco%20de%20dados\`
+\`index.html?nomeProjeto=Pedidos&descricao=Pedidos%20di%C3%A1rios&nomeObjetoCompleto=Vendas.dbo.Pedidos&origemDetalhe=servidor01%2C1433%20%2F%20Vendas%20%2F%20dbo&responsavel=Equipe%20de%20Dados&datasetId=pedidos_diarios&granularidade=Um%20registro%20por%20pedido%20di%C3%A1rio&camada=trusted&sla=di%C3%A1rio%20%C3%A0s%2006%3A00&statusValidacao=Validado&sensibilidade=Confidencial&revisorHumano=Ana%20Silva&dataAprovacao=2026-12-28&versaoDocumentacao=1.0&origemTipo=Banco%20de%20dados&tipoOrigem=SQL%20Server&tipoConexao=JDBC&formatoArquivo=N%C3%A3o%20aplic%C3%A1vel&statusValidacaoOrigem=Validada\`
 
 Codifique os valores para URL. Campos de lista devem usar opções válidas da interface. A seleção de CSV requer interação do navegador.
 `;
