@@ -146,7 +146,14 @@
     .panel-toggle .arrow{font-size:1.15rem;font-weight:700;line-height:1;transform:none!important}
     /* Cabeçalho e hierarquia de ações */
     .toprow{gap:20px}
-    .brand{flex:0 0 auto}
+    .brand{flex:0 0 auto;display:flex;align-items:center;text-decoration:none;color:var(--text);border-radius:8px}
+    .brand:hover h1{color:var(--accent)}
+    .brand:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:4px}
+    .brand-mark{overflow:hidden}
+    .brand-mark svg{width:21px;height:21px;stroke-width:1.8}
+    .brand h1,.brand p{transition:color .15s}
+    .ico{stroke-width:2.35}
+    .top-actions .ico{width:19px;height:19px}
     .top-actions{margin-left:auto;gap:6px;flex-wrap:nowrap}
     .top-actions .save-status{white-space:nowrap}
     .top-actions .button{
@@ -156,7 +163,22 @@
       line-height:20px;
       white-space:nowrap;
     }
-    .top-actions .button .ico{width:1em;height:1em;margin-right:.35em}
+    .top-actions .button .ico{width:19px;height:19px;margin-right:.35em;stroke-width:2.35}
+    .top-actions .button#themeButton,
+    .top-actions .button#configButton,
+    .top-actions .button#expandAllPanels,
+    .top-actions .button#collapseAllPanels{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center
+    }
+    .top-actions .button#themeButton .ico,
+    .top-actions .button#configButton .ico,
+    .top-actions .button#expandAllPanels .ico,
+    .top-actions .button#collapseAllPanels .ico{
+      display:block;
+      margin:0
+    }
     #themeButton{width:36px;padding:7px}
     #themeButton span{display:none}
     #configButton{width:36px;padding:7px}
@@ -292,14 +314,18 @@
     .config-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px}
     .config-card code{overflow-wrap:anywhere}.config-example{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.82rem}
     .config-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.config-card table{width:100%;border-collapse:collapse;font-size:.88rem}.config-card th,.config-card td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-    .config-card .button.full{width:100%}
+    .config-card .button.full{width:100%;margin-top:18px}
+    .config-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+    .config-section-heading h2{margin:0!important}
+    .config-section-heading .button.full{width:auto;margin:0;white-space:nowrap}
     @media(max-width:760px){.config-actions{grid-template-columns:1fr}}
+    @media(max-width:540px){.config-section-heading{align-items:flex-start}.config-section-heading .button.full{white-space:normal}}
   </style>
 </head>
 <body>
   <header class="topbar"><div class="wrap toprow">
-    <div class="brand"><div class="brand-mark" aria-hidden="true">CT</div><div><h1>Contract Tables</h1><p>Dicionário de dados local e privado</p></div></div>
-    <div class="top-actions"><span id="saveStatus" class="save-status" data-state="saved" role="status">Verificando armazenamento…</span><button class="button" id="themeButton" type="button" aria-label="Alternar tema" title="Alternar tema"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button><button class="button" id="configButton" type="button" aria-label="Abrir guia de configuração" title="Guia de configuração"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a2 2 0 0 0 .4 2.2l.1.1-2.8 2.8-.1-.1a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.2 1.8v.2h-4v-.2A2 2 0 0 0 8.4 19a2 2 0 0 0-2.2.4l-.1.1-2.8-2.8.1-.1A2 2 0 0 0 3.8 15a2 2 0 0 0-1.8-1.2h-.2v-4H2a2 2 0 0 0 1.8-1.2 2 2 0 0 0-.4-2.2l-.1-.1L6.1 3.5l.1.1A2 2 0 0 0 8.4 4a2 2 0 0 0 1.2-1.8v-.2h4v.2A2 2 0 0 0 14.8 4a2 2 0 0 0 2.2-.4l.1-.1 2.8 2.8-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.2v4h-.2A2 2 0 0 0 19.4 15z"/></svg></button><button class="button" id="backupButton" type="button" hidden><span>Exportar backup</span></button><button class="button" id="restoreButton" type="button" hidden><span>Importar backup</span></button><button class="button" id="expandAllPanels" type="button" aria-label="Expandir todos os blocos" title="Expandir todos os blocos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Expandir todos os blocos</span></button><button class="button" id="collapseAllPanels" type="button" aria-label="Ocultar todos os blocos" title="Ocultar todos os blocos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span>Ocultar todos os blocos</span></button></div>
+    <a class="brand" href="./index.html" aria-label="Voltar à página inicial"><div class="brand-mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M16 9v11"/></svg></div><div><h1>Contract Tables</h1><p>Dicionário de dados local e privado</p></div></a>
+    <div class="top-actions"><span id="saveStatus" class="save-status" data-state="saved" role="status">Verificando armazenamento…</span><button class="button" id="themeButton" type="button" aria-label="Alternar tema" title="Alternar tema"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button><button class="button" id="configButton" type="button" aria-label="Abrir guia de configuração" title="Guia de configuração"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button class="button" id="backupButton" type="button" hidden><span>Exportar backup</span></button><button class="button" id="restoreButton" type="button" hidden><span>Importar backup ou contrato</span></button><button class="button" id="expandAllPanels" type="button" aria-label="Expandir todos os blocos" title="Expandir todos os blocos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Expandir todos os blocos</span></button><button class="button" id="collapseAllPanels" type="button" aria-label="Ocultar todos os blocos" title="Ocultar todos os blocos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span>Ocultar todos os blocos</span></button></div>
   </div></header>
   <main class="wrap grid app-view" id="mainApp">
     <section class="panel" aria-labelledby="importTitle">
@@ -329,13 +355,13 @@
           <h3>Fonte do objeto</h3>
           <div class="source-grid">
             <div class="field"><label for="originType">Tipo de localização<span class="req" aria-hidden="true">*</span></label><select id="originType" data-src="origemTipo" aria-required="true"></select><span class="hint">Escolha onde o objeto ou arquivo está armazenado.</span></div>
+            <div class="field"><label for="sourceType">Tipo de origem<span class="req" aria-hidden="true">*</span></label><select id="sourceType" data-src="tipoOrigem" aria-required="true"></select><span class="hint">As opções variam conforme o tipo de localização.</span></div>
             <div class="field"><label for="originLocation">Local ou caminho completo<span class="req" aria-hidden="true">*</span></label><input id="originLocation" data-general="origemDetalhe" aria-required="true" aria-describedby="originHint" placeholder="Informe o endereço completo da origem"><span id="originHint" class="hint" aria-live="polite"></span></div>
             <div class="field"><label for="objectName">Nome do Objeto Completo<span class="req" aria-hidden="true">*</span></label><input id="objectName" data-general="nomeObjetoCompleto" aria-required="true" aria-describedby="objectHint" placeholder="Nome completo do objeto"><span id="objectHint" class="hint" aria-live="polite"></span></div>
-            <div class="field"><label for="sourceType">Tipo de origem<span class="req" aria-hidden="true">*</span></label><select id="sourceType" data-src="tipoOrigem" aria-required="true"></select><span class="hint">As opções variam conforme o tipo de localização.</span></div>
-            <div class="field"><label for="connectionType">Tipo de conexão</label><select id="connectionType" data-src="tipoConexao"></select><span class="hint">Tecnologia de acesso, independente da origem (ex.: SQL Server via OLE DB ou JDBC).</span></div>
             <div class="field"><label for="fileFormat">Formato do arquivo<span id="fileReq" class="req" aria-hidden="true">*</span></label><select id="fileFormat" data-src="formatoArquivo"></select><span id="fileHint" class="hint"></span></div>
             <div class="field"><label for="sourceStatus">Status de validação da origem<span class="req" aria-hidden="true">*</span></label><select id="sourceStatus" data-src="statusValidacaoOrigem" aria-required="true"></select><span id="sourceStatusHint" class="hint"></span></div>
             <div class="field" id="failureField" hidden><label for="failureReason">Motivo da falha de validação</label><input id="failureReason" data-general="motivoFalhaValidacao" placeholder="Descreva o motivo, se conhecido"></div>
+            <div class="field"><label for="connectionType">Tipo de conexão</label><select id="connectionType" data-src="tipoConexao"></select><span class="hint">Tecnologia de acesso, independente da origem (ex.: SQL Server via OLE DB ou JDBC).</span></div>
             <div class="field"><label for="dataLayer">Camada</label><select id="dataLayer" data-general="camada"><option value="">Não informado</option><option value="raw">raw</option><option value="trusted">trusted</option><option value="analytics">analytics</option></select></div>
             <div class="field"><label for="slaSchedule">Frequência / SLA</label><input id="slaSchedule" data-general="sla" placeholder="ex.: diário 06:00 BRT"></div>
           </div>
@@ -362,7 +388,7 @@
       <div id="columnList" class="column-list"><div class="empty">Importe um CSV para analisar as colunas.</div></div>
     </section>
     <section class="panel markdown" aria-labelledby="markdownTitle">
-      <div class="section-title"><div><h2 id="markdownTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>Dicionário em Markdown</h2><p>Atualizado automaticamente. Texto selecionável para revisão.</p></div><div class="toolbar"><button class="button" id="copyMarkdown" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></button><div class="download-picker"><button class="button primary" id="downloadMenuButton" type="button" aria-haspopup="menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar arquivos</span></button><div class="download-menu" id="downloadMenu" role="menu" hidden><button type="button" role="menuitem" data-download-target="downloadMarkdown"><span>Markdown</span><small>.md</small></button><button type="button" role="menuitem" data-download-target="downloadCsv"><span>CSV normalizado</span><small>.csv</small></button><button type="button" role="menuitem" data-download-target="downloadSemantic"><span>Dataset semântico</span><small>.json</small></button><button type="button" role="menuitem" data-download-target="downloadCatalogYaml"><span>Catalog</span><small>.yml</small></button><button type="button" role="menuitem" data-download-target="downloadAgentsMd"><span>AGENTS</span><small>.md</small></button></div></div><button class="button primary download-source" id="downloadMarkdown" type="button"><span>Baixar Markdown</span></button><button class="button primary download-source" id="downloadCsv" type="button"><span>Baixar CSV normalizado</span></button><button class="button primary download-source" id="downloadSemantic" type="button"><span>Baixar JSON</span></button><button class="button primary download-source" id="downloadCatalogYaml" type="button"><span>Baixar catalog.yml</span></button><button class="button primary download-source" id="downloadAgentsMd" type="button"><span>Baixar AGENTS.md</span></button></div></div>
+      <div class="section-title"><div><h2 id="markdownTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>Dicionário em Markdown</h2><p>Atualizado automaticamente. Texto selecionável para revisão.</p></div><div class="toolbar"><button class="button" id="copyMarkdown" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></button><div class="download-picker"><button class="button primary" id="downloadMenuButton" type="button" aria-haspopup="menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar arquivos</span></button><div class="download-menu" id="downloadMenu" role="menu" hidden><button type="button" role="menuitem" data-download-target="downloadMarkdown"><span>Markdown</span><small>.md</small></button><button type="button" role="menuitem" data-download-target="downloadCsv"><span>CSV achatado</span><small>.csv</small></button><button type="button" role="menuitem" data-download-target="downloadSemantic"><span>Dataset semântico</span><small>.json</small></button><button type="button" role="menuitem" data-download-target="downloadCatalogYaml"><span>Catalog</span><small>.yml</small></button><button type="button" role="menuitem" data-download-target="downloadAgentsMd"><span>AGENTS</span><small>.md</small></button></div></div><button class="button primary download-source" id="downloadMarkdown" type="button"><span>Baixar Markdown</span></button><button class="button primary download-source" id="downloadCsv" type="button"><span>Baixar CSV achatado</span></button><button class="button primary download-source" id="downloadSemantic" type="button"><span>Baixar JSON</span></button><button class="button primary download-source" id="downloadCatalogYaml" type="button"><span>Baixar catalog.yml</span></button><button class="button primary download-source" id="downloadAgentsMd" type="button"><span>Baixar AGENTS.md</span></button></div></div>
       <textarea id="markdownOutput" aria-label="Visualização Markdown" spellcheck="false"></textarea>
     </section>
     <section class="panel" aria-labelledby="projectsTitle">
@@ -380,23 +406,31 @@
         <p class="hint">Exporte todos os projetos ou importe um backup JSON.</p>
         <div class="config-actions">
           <button class="button primary" id="configExportBackup" type="button">Exportar backup</button>
-          <button class="button" id="configImportBackup" type="button">Importar backup</button>
+          <button class="button" id="configImportBackup" type="button">Importar backup ou contrato</button>
         </div>
-        <button class="button full" id="configExportGuide" type="button">Exportar guia em Markdown</button>
       </aside>
       <section class="config-card">
-        <h2>Preenchimento por URL</h2>
+        <div class="config-section-heading">
+          <h2>Preenchimento por URL</h2>
+          <button class="button full" id="configExportGuide" type="button">Exportar guia em Markdown</button>
+        </div>
         <p>Use <code>?chave=valor</code> para preencher o projeto ativo. Codifique os valores para URL.</p>
         <h2 style="margin-top:18px">Campos disponíveis</h2>
         <table>
-          <tr><th>Grupo</th><th>Parâmetros</th></tr>
-          <tr><td>Gerais</td><td><code>nomeProjeto, descricao, nomeObjetoCompleto, origemDetalhe, responsavel, datasetId, granularidade, camada, sla, statusValidacao, sensibilidade, revisorHumano, dataAprovacao, versaoDocumentacao</code></td></tr>
-          <tr><td>Origem</td><td><code>origemTipo, tipoOrigem, tipoConexao, formatoArquivo, statusValidacaoOrigem</code></td></tr>
-          <tr><td>Análise</td><td><code>delimitador, formatoData, separadorDecimal, codificacao, valoresNulos, possuiCabecalho</code></td></tr>
+          <tr><th>Campo</th><th>Parâmetro</th><th>Valores possíveis</th></tr>
+          <tr><td>Status da documentação</td><td><code>statusValidacao</code></td><td><code>Não validado</code>; <code>Em validação</code>; <code>Validado</code></td></tr>
+          <tr><td>Sensibilidade</td><td><code>sensibilidade</code></td><td><code>Público</code>; <code>Interno</code>; <code>Confidencial</code>; <code>Restrito</code></td></tr>
+          <tr><td>Camada</td><td><code>camada</code></td><td><code>raw</code>; <code>trusted</code>; <code>analytics</code></td></tr>
+          <tr><td>Tipo de localização</td><td><code>origemTipo</code></td><td><code>Banco de dados</code>; <code>Arquivo local ou de rede</code>; <code>FTP / SFTP</code>; <code>Data Lake / Cloud Storage</code>; <code>API / Web Service</code>; <code>Página Web / HTTP</code>; <code>SharePoint / OneDrive</code>; <code>Streaming / Mensageria</code>; <code>Plataforma de dados</code>; <code>Outros</code>; <code>Não informado</code></td></tr>
+          <tr><td>Tipo de origem</td><td><code>tipoOrigem</code></td><td><code>SQL Server</code>; <code>Oracle</code>; <code>PostgreSQL</code>; <code>MySQL / MariaDB</code>; <code>MongoDB</code>; <code>Azure SQL</code>; <code>Outros bancos de dados</code>; <code>File System</code>; <code>SMB / Compartilhamento de rede</code>; <code>FTP</code>; <code>SFTP</code>; <code>Azure Blob Storage</code>; <code>Azure Data Lake Gen2</code>; <code>Amazon S3</code>; <code>Google Cloud Storage</code>; <code>REST API</code>; <code>SOAP</code>; <code>GraphQL</code>; <code>HTTP / HTTPS</code>; <code>Web Scraping</code>; <code>SharePoint</code>; <code>OneDrive</code>; <code>Dataverse</code>; <code>Databricks</code>; <code>Microsoft Fabric</code>; <code>Snowflake</code>; <code>Azure Synapse</code>; <code>SAP</code>; <code>Salesforce</code>; <code>Apache Kafka</code>; <code>Azure Event Hubs</code>; <code>Azure Service Bus</code>; <code>RabbitMQ</code>; <code>Outro</code>; <code>Não informado</code></td></tr>
+          <tr><td>Tipo de conexão</td><td><code>tipoConexao</code></td><td><code>OLE DB</code>; <code>ODBC</code>; <code>JDBC</code>; <code>ADO.NET</code>; <code>Conector nativo</code>; <code>REST / HTTP</code>; <code>SOAP</code>; <code>FTP</code>; <code>SFTP</code>; <code>SMB</code>; <code>WebDAV</code>; <code>SDK</code>; <code>Não aplicável</code>; <code>Outro</code>; <code>Não informado</code></td></tr>
+          <tr><td>Formato do arquivo</td><td><code>formatoArquivo</code></td><td><code>CSV</code>; <code>TXT</code>; <code>XLS</code>; <code>XLSX</code>; <code>JSON</code>; <code>XML</code>; <code>Parquet</code>; <code>Delta</code>; <code>ORC</code>; <code>Avro</code>; <code>ZIP</code>; <code>PDF</code>; <code>HTML</code>; <code>Outros</code>; <code>Não aplicável</code>; <code>Não informado</code></td></tr>
+          <tr><td>Status da origem</td><td><code>statusValidacaoOrigem</code></td><td><code>Não validada</code>; <code>Validada</code>; <code>Inexistente</code>; <code>Inacessível</code>; <code>Sem permissão</code>; <code>Estrutura inválida</code>; <code>Dados desatualizados</code>; <code>Conteúdo inválido</code></td></tr>
+          <tr><td>Texto livre</td><td><code>nomeProjeto, descricao, nomeObjetoCompleto, origemDetalhe, responsavel, datasetId, granularidade, sla, revisorHumano, dataAprovacao, versaoDocumentacao</code></td><td>Qualquer texto; use URL encoding para caracteres especiais.</td></tr>
         </table>
         <p class="hint">Seleção de CSV continua exigindo interação do navegador por segurança.</p>
         <h2 style="margin-top:18px">Exemplo</h2>
-        <div class="config-example">index.html?nomeProjeto=Pedidos&amp;descricao=Pedidos%20di%C3%A1rios&amp;nomeObjetoCompleto=banco.schema.pedidos&amp;possuiCabecalho=true</div>
+        <div class="config-example">index.html?nomeProjeto=Pedidos&amp;descricao=Pedidos%20di%C3%A1rios&amp;nomeObjetoCompleto=banco.schema.pedidos&amp;origemTipo=Banco%20de%20dados</div>
       </section>
     </div>
   </main>
@@ -432,8 +466,8 @@
      [EXPORTAÇÃO]            generateGeneralMarkdown, buildMarkdown,
                              buildSemanticJson, buildNormalizedCsv, csvCell,
                              exportProject, downloadBlob
-     [IMPORTAÇÃO / CSV]      acceptCSV, runAnalysis, analyzeRows, parseCSV,
-                             detectDelimiter, classifyValue, parseDateValue,
+     [IMPORTAÇÃO / CSV]      acceptCSV, runAnalysis, ENGINE_SOURCE,
+                             mainThreadAnalysis,
                              createWorker (Web Worker em string — duplica
                              algumas funções do thread principal)
      [UI]                    renderColumns, renderMetrics, renderIndicators,
@@ -464,7 +498,7 @@
       formatoArquivo:["CSV","TXT","XLS","XLSX","JSON","XML","Parquet","Delta","ORC","Avro","ZIP","PDF","HTML","Outros","Não aplicável","Não informado"],
       statusValidacaoOrigem:["Não validada","Validada","Inexistente","Inacessível","Sem permissão","Estrutura inválida","Dados desatualizados","Conteúdo inválido"],
       tipoSemantico:["Identificador","Categoria","Data","Medida","Percentual","Texto","URL","Booleano"],
-      papelColuna:["Não definido","Chave primária","Chave estrangeira","Dimensão","Métrica","Atributo"],
+      papelColuna:["Não definido","Chave estrangeira","Dimensão","Métrica","Atributo"],
       obrigatoriedade:["Não definido","Obrigatório","Opcional","Condicional"],
       agregacao:["Não agregar","Soma","Média","Contagem","Contagem distinta","Mínimo","Máximo"]
     };
@@ -750,6 +784,7 @@
       project.configuracoes = { delimitador:"auto", possuiCabecalho:true, detectarCabecalho:true, formatoData:"", separadorDecimal:".", valoresNulos:["NULL","N/A","None","NaN"], codificacao:"utf-8", ...project.configuracoes };
       project.colunas = project.colunas.map((column, index) => {
         if (!column || typeof column !== "object") throw new Error("O projeto contém uma coluna inválida.");
+        if(column.documentacao?.papelColuna==="Chave primária")column.documentacao={...column.documentacao,chavePrimaria:true,papelColuna:"Não definido"};
         return { id:typeof column.id === "string" ? column.id : `coluna-${String(index + 1).padStart(3,"0")}`,
           nomeOriginal:String(column.nomeOriginal ?? `Coluna ${index + 1}`), posicao:Number(column.posicao) || index + 1,
           estatisticas:column.estatisticas && typeof column.estatisticas === "object" ? column.estatisticas : {},
@@ -842,6 +877,16 @@
     function duplicateValue(stat) {
       return stat.valoresDistintosParcial ? "Parcial — limite de cardinalidade" : fmtStat(stat.valoresDuplicados);
     }
+    function redact(project) {
+      if (!project || !["Confidencial","Restrito"].includes(project.informacoesGerais?.sensibilidade)) return project;
+      const hidden=["exemplos","valoresObservados","valorMinimo","valorMaximo","valorMaisFrequente","menorAlfabetico","maiorAlfabetico","media"];
+      return {...project,colunas:project.colunas.map(c=>{const e={...c.estatisticas};hidden.forEach(k=>delete e[k]);return {...c,estatisticas:e};})};
+    }
+    function prune(v) {
+      if (Array.isArray(v)) return v.map(prune);
+      if (!v || typeof v!=="object") return v;
+      return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,prune(x)]).filter(([,x])=>x!==null&&x!==undefined&&x!==""&&!(Array.isArray(x)&&!x.length)));
+    }
     function generateGeneralMarkdown(project) {
       if (!project) return "";
       const general = project.informacoesGerais || blankInfo();
@@ -850,7 +895,7 @@
       return [
         "## 1. Informações Gerais", "| Propriedade | Valor |", "|---|---|",
         `| Arquivo | ${escapeMarkdown(project.nomeArquivo || "Não informado.")} |`,
-        "| Formato | CSV |", `| Registros | ${fmtStat(summary.totalRegistros)} |`,
+        "| Formato da amostra | CSV |", `| Registros | ${fmtStat(summary.totalRegistros)} |`,
         `| Colunas | ${fmtStat(summary.totalColunas ?? project.colunas.length)} |`,
         `| Delimitador | ${escapeMarkdown(delimiter)} |`, `| Codificação | ${escapeMarkdown(summary.codificacao || project.configuracoes.codificacao || "UTF-8")} |`,
         `| Data da análise | ${summary.dataAnalise ? new Date(summary.dataAnalise).toLocaleString("pt-BR") : "Não informado."} |`,
@@ -882,6 +927,7 @@
       ].join("\n");
     }
     function buildMarkdown(project) {
+      project = redact(project);
       if (!project) return "";
       const general = project.informacoesGerais || blankInfo();
       const summary = project.estatisticasGerais || {};
@@ -889,16 +935,14 @@
         `# Dicionário de Dados: ${mdValue(general.nomeObjetoCompleto || project.nomeProjeto)}`, "",
         ...generateGeneralMarkdown(project).split("\n"), "",
         "---", "## 2. Qualidade dos Dados", "| Indicador | Resultado |", "|---|---|",
-        `| Total de registros | ${fmtStat(summary.totalRegistros)} |`,
-        `| Total de colunas | ${fmtStat(summary.totalColunas ?? project.colunas.length)} |`,
         `| Colunas com nulos | ${fmtStat(summary.colunasComNulos)} |`,
         `| Registros inconsistentes | ${fmtStat(summary.registrosInconsistentes)} |`, "",
-        "---", "## 3. Dicionário de Colunas", "| Coluna | Tipo | Nulos (%) | Distintos | Descrição |", "|---|---|---:|---:|---|"
+        "---", "## 3. Dicionário de Colunas", "| Coluna | Tipo | Descrição |", "|---|---|---|"
       ];
       for (const column of project.colunas) {
         const stat = column.estatisticas || {};
         const doc = column.documentacao || blankDoc();
-        lines.push(`| ${escapeMarkdown(column.nomeOriginal)} | ${escapeMarkdown(doc.tipoDocumentado || stat.tipoInferido || "Não informado.")} | ${fmtStat(stat.percentualNulos)} | ${partialValue(stat,"valoresDistintos")} | ${escapeMarkdown(mdValue(doc.descricao))} |`);
+        lines.push(`| ${escapeMarkdown(column.nomeOriginal)} | ${escapeMarkdown(doc.tipoDocumentado || stat.tipoInferido || "Não informado.")} | ${escapeMarkdown(mdValue(doc.descricao))} |`);
       }
       lines.push("", "---", "## 4. Detalhamento das Colunas");
       project.colunas.forEach((column, index) => {
@@ -906,37 +950,37 @@
         const doc = column.documentacao || blankDoc();
         lines.push(`### 4.${index + 1} ${column.nomeOriginal}`, "",
           "**Identificação**", "", "| Propriedade | Valor |", "|---|---|",
-          `| Nome original | ${escapeMarkdown(column.nomeOriginal)} |`, `| Nome de exibição | ${escapeMarkdown(mdValue(doc.nomeExibicao))} |`,
+          `| Nome de exibição | ${escapeMarkdown(mdValue(doc.nomeExibicao))} |`,
           `| Tipo inferido | ${escapeMarkdown(fmtStat(stat.tipoInferido))} |`, `| Tipo documentado | ${escapeMarkdown(mdValue(doc.tipoDocumentado))} |`,
           `| Posição | ${column.posicao} |`,
           `| Tipo semântico | ${escapeMarkdown(mdValue(doc.tipoSemantico))} |`, `| Papel da coluna | ${escapeMarkdown(mdValue(doc.papelColuna))} |`,
           `| Obrigatoriedade | ${escapeMarkdown(mdValue(doc.obrigatoriedade))} |`, `| Regra de agregação | ${escapeMarkdown(mdValue(doc.agregacao))} |`,
-          `| Validada | ${doc.validado ? "Sim" : "Não"} |`, "", `**Contexto estruturado para IA:** ${aiContext(doc)}`, "", "**Perfil dos Dados**", "", "| Métrica | Valor |", "|---|---|",
+          `| Validada | ${doc.validado ? "Sim" : "Não"} |`, "", "**Perfil dos Dados**", "", "| Métrica | Valor |", "|---|---|",
           `| Total | ${fmtStat(stat.totalRegistros)} |`, `| Preenchidos | ${fmtStat(stat.valoresPreenchidos)} |`,
           `| Nulos | ${fmtStat(stat.valoresNulos)} |`, `| % nulos | ${fmtStat(stat.percentualNulos)}% |`,
           `| Distintos | ${partialValue(stat,"valoresDistintos")} |`, `| Duplicados | ${duplicateValue(stat)} |`,
           `| Mínimo | ${fmtStat(stat.valorMinimo)} |`, `| Máximo | ${fmtStat(stat.valorMaximo)} |`,
           `| Comprimento mínimo | ${fmtStat(stat.comprimentoMinimo)} |`, `| Comprimento máximo | ${fmtStat(stat.comprimentoMaximo)} |`);
-        if (stat.media !== undefined) lines.push(`| Média | ${fmtStat(stat.media)} |`, `| Zeros / negativos / positivos | ${fmtStat(stat.zeros)} / ${fmtStat(stat.negativos)} / ${fmtStat(stat.positivos)} |`);
+        if (stat.media !== undefined && doc.tipoSemantico !== "Identificador") lines.push(`| Média | ${fmtStat(stat.media)} |`, `| Zeros / negativos / positivos | ${fmtStat(stat.zeros)} / ${fmtStat(stat.negativos)} / ${fmtStat(stat.positivos)} |`);
         if (stat.datasValidas !== undefined) lines.push(`| Datas válidas / inválidas | ${fmtStat(stat.datasValidas)} / ${fmtStat(stat.datasInvalidas)} |`);
         if (stat.vazios !== undefined) lines.push(
           `| Valores vazios | ${fmtStat(stat.vazios)} |`,
-          `| Menor valor alfabético | ${escapeMarkdown(stat.menorAlfabetico || "Não aplicável.")} |`,
-          `| Maior valor alfabético | ${escapeMarkdown(stat.maiorAlfabetico || "Não aplicável.")} |`,
           `| Mais frequente | ${escapeMarkdown(stat.valorMaisFrequente ?? "Não informado.")} (${fmtStat(stat.frequenciaMaisAlta)}${stat.frequenciaParcial ? ", parcial — limite de cardinalidade" : ""}) |`
         );
         lines.push("", "**Exemplos de Valores**", "", ...(stat.exemplos?.length ? stat.exemplos.map(value => `- ${value}`) : ["- Não informado."]), "",
-          "**Descrição**", "", mdValue(doc.descricao), "", "**Regra de Negócio**", "", mdValue(doc.regraNegocio), "",
-          "**Origem da Informação**", "", mdValue(doc.origem), "", "**Observações**", "", mdValue(doc.observacoes), "", "---");
+          ...[["Descrição",doc.descricao],["Regra de Negócio",doc.regraNegocio],["Origem da Informação",doc.origem],["Observações",doc.observacoes]]
+            .filter(([,v])=>String(v||"").trim()).flatMap(([t,v])=>[`**${t}**`,"",v.trim(),""]), "---");
       });
       lines.push("", "## 5. Observações Gerais", "", mdValue(general.observacoes), "");
-      return lines.join("\n");
+      const detail = lines.indexOf("## 4. Detalhamento das Colunas");
+      return lines.filter((l,i) => i < detail || !/^\|.*\| (Não informado\.|Não aplicável\.%?) \|$/.test(l)).join("\n");
     }
     function setValue(id, value) { const element = byId(id); if (element) element.value = value ?? ""; }
     function buildSemanticJson(project) {
+      project = redact(project);
       if (!project) return null;
       const info = project.informacoesGerais || blankInfo(), summary = project.estatisticasGerais || {};
-      return {
+      return prune({
         object: { full_name: nul(info.nomeObjetoCompleto), dataset_id: nul(info.datasetId), layer: nul(info.camada) },
         source: {
           type: nul(info.origemTipo), location: nul(info.origemDetalhe), connection_type: nul(info.tipoConexao),
@@ -945,7 +989,7 @@
         granularity: nul(info.granularidade),
         related_objects: Array.isArray(info.objetosRelacionados) ? info.objetosRelacionados : [],
         documentation: {
-          version: nul(info.versaoDocumentacao), updated_at: project.atualizadoEm || null, responsible: nul(info.responsavel),
+          version: nul(info.versaoDocumentacao), updated_at: project.atualizadoEm || null, 
           validation_status: nul(info.statusValidacao) ?? "Não validado", sensitivity: nul(info.sensibilidade),
           description: nul(info.descricao), notes: nul(info.observacoes), owner: nul(info.responsavel),
           sla: nul(info.sla), reviewed_by: nul(info.revisorHumano), approval_date: nul(info.dataAprovacao),
@@ -958,6 +1002,7 @@
           analyzed_at: summary.dataAnalise ?? null, inconsistent_records: summary.registrosInconsistentes ?? null
         },
         provenance_legend: { observed: "calculado diretamente dos dados do CSV", inferred: "sugerido automaticamente, não validado", declared: "informado manualmente na documentação" },
+        inferred_fields: ["data_type", "candidate_primary_key"],
         columns: project.colunas.map(column => {
           const stat = column.estatisticas || {}, doc = column.documentacao || blankDoc();
           const unique = stat.totalRegistros > 0 && stat.valoresNulos === 0 && !stat.valoresDistintosParcial && stat.valoresDuplicados === 0;
@@ -969,19 +1014,18 @@
             aggregation: nul(doc.agregacao), description: nul(doc.descricao), business_rule: nul(doc.regraNegocio),
             checks: String(doc.regrasCheck || "").split(",").map(value => value.trim()).filter(Boolean),
             primary_key: Boolean(doc.chavePrimaria),
-            candidate_primary_key: unique, ai_context: aiContext(doc),
+            candidate_primary_key: unique,
             validated: Boolean(doc.validado), information_source: nul(doc.origem), notes: nul(doc.observacoes),
             observed: {
               total_records: stat.totalRegistros ?? null, filled: stat.valoresPreenchidos ?? null, nulls: stat.valoresNulos ?? null,
               distinct: stat.valoresDistintos ?? null, distinct_is_partial: Boolean(stat.valoresDistintosParcial),
               min: stat.valorMinimo ?? null, max: stat.valorMaximo ?? null, examples: stat.exemplos || []
-            },
-            inferred_fields: ["data_type", "candidate_primary_key"]
+            }
           };
           if (doc.tipoSemantico === "Categoria" && stat.valoresObservados) item.allowed_values_observed = stat.valoresObservados;
           return item;
         })
-      };
+      });
     }
     function refreshUpdatedAt() {
       const project = activeProject();
@@ -1262,6 +1306,7 @@
       refreshFormatWarnings();
       const isFile = FILE_LOCATIONS.includes(loc);
       byId("fileReq").hidden = !isFile;
+      byId("fileFormat").closest(".field").hidden = !isFile && !info.formatoArquivo;
       byId("fileHint").textContent = isFile ? "Obrigatório para origens baseadas em arquivos." : "Opcional para esta origem; use “Não aplicável” se couber.";
       const status = info.statusValidacaoOrigem || NOT_VALIDATED;
       byId("failureField").hidden = status === NOT_VALIDATED || status === VALIDATED;
@@ -1336,6 +1381,7 @@
       return /[";]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
     }
     function buildNormalizedCsv(project) {
+      project = redact(project);
       const g = project.informacoesGerais || blankInfo(), s = project.estatisticasGerais || {};
       const generalCols = [
         ["projeto", project.nomeProjeto], ["arquivo", project.nomeArquivo], ["nome_objeto_completo", g.nomeObjetoCompleto],
@@ -1400,221 +1446,15 @@
       scheduleSave(); updateMarkdown(); updateDocumentedCount();
     }
     function delimiterName(value) { return value === "\t" ? "TAB" : value; }
-    function detectDelimiter(text) {
-      const options = [",",";","\t","|"];
-      const counts = new Map(options.map(delim => [delim,[]]));
-      let quoted = false, rowCounts = Object.fromEntries(options.map(delim => [delim,1]));
-      for (let i=0;i<text.length && counts.get(",").length<12;i++) {
-        const char = text[i];
-        if (char === '"') { if (quoted && text[i+1] === '"') i++; else quoted = !quoted; continue; }
-        if (!quoted && (char === "\n" || char === "\r")) {
-          if (char === "\r" && text[i+1] === "\n") i++;
-          for (const delim of options) { counts.get(delim).push(rowCounts[delim]); rowCounts[delim]=1; }
-        } else if (!quoted && options.includes(char)) rowCounts[char]++;
-      }
-      for (const delim of options) if (counts.get(delim).length < 12) counts.get(delim).push(rowCounts[delim]);
-      let best = ",", score = -1;
-      for (const delim of options) {
-        const rows = counts.get(delim).filter(n => n > 1);
-        if (!rows.length) continue;
-        const freq = new Map(); rows.forEach(n => freq.set(n,(freq.get(n)||0)+1));
-        const [width, occurrences] = [...freq.entries()].sort((a,b) => b[1]-a[1] || b[0]-a[0])[0];
-        const candidate = occurrences * width + (width > 1 ? 1 : 0);
-        if (candidate > score) { score=candidate; best=delim; }
-      }
-      return best;
-    }
-    function parseCSV(text, delimiter) {
-      const rows=[]; let row=[], field="", quoted=false, quoteClosed=false, fieldStarted=false;
-      for (let i=0;i<text.length;i++) {
-        const char=text[i];
-        if (quoted) {
-          if (char === '"') {
-            if (text[i+1] === '"') { field+='"'; i++; }
-            else { quoted=false; quoteClosed=true; }
-          } else field+=char;
-          continue;
-        }
-        if (char === delimiter) { row.push(field); field=""; fieldStarted=false; quoteClosed=false; continue; }
-        if ((char === "\n" || char === "\r")) {
-          row.push(field); rows.push(row); row=[]; field=""; fieldStarted=false; quoteClosed=false;
-          if (char === "\r" && text[i+1] === "\n") i++;
-          continue;
-        }
-        if (char === '"' && !fieldStarted && !quoteClosed) { quoted=true; fieldStarted=true; continue; }
-        field+=char; fieldStarted=true;
-      }
-      if (quoted) throw new Error("CSV inválido: existe um campo entre aspas sem fechamento.");
-      if (field.length || fieldStarted || row.length) { row.push(field); rows.push(row); }
-      return rows;
-    }
-    function isHeaderRow(row) {
-      if (row.length < 1) return false;
-      const nonempty = row.map(v => v.trim()).filter(Boolean);
-      if (!nonempty.length) return false;
-      const looksLikeName = value => /[a-zA-ZÀ-ÿ_]/.test(value) && !/^\d{4}-\d\d-\d\d/.test(value);
-      return nonempty.filter(looksLikeName).length >= Math.max(1,Math.ceil(nonempty.length*.5));
-    }
-    function classifyValue(value, config) {
-      const trimmed=value.trim();
-      if (!trimmed) return {kind:"NULL"};
-      const nulls=(config.valoresNulos||[]).map(item=>String(item).trim().toLocaleLowerCase("pt-BR"));
-      if (nulls.includes(trimmed.toLocaleLowerCase("pt-BR"))) return {kind:"NULL"};
-      const lower=trimmed.toLocaleLowerCase("pt-BR");
-      if (["true","false","sim","não","nao","yes","no"].includes(lower)) return {kind:"BOOLEAN", value:["true","sim","yes"].includes(lower)};
-      if (/^[+-]?\d+(?:[.,]\d+)?$/.test(trimmed)) {
-        const sep=config.separadorDecimal || ".";
-        const decimalPattern = sep === "." ? /^[+-]?\d+\.\d+$/ : /^[+-]?\d+,\d+$/;
-        const integerPattern=/^[+-]?\d+$/;
-        if (integerPattern.test(trimmed)) {
-          if (/^[+-]?0\d+$/.test(trimmed)) return {kind:"STRING"};
-          return {kind:"INTEGER",value:Number(trimmed)};
-        }
-        if (decimalPattern.test(trimmed)) return {kind:"DECIMAL",value:Number(trimmed.replace(sep,"."))};
-      }
-      return {kind:"STRING"};
-    }
-    function parseDateValue(value, format, withTime) {
-      if (!format) return null;
-      const datePart=withTime ? value.trim().split(/[ T]/)[0] : value.trim();
-      const timePart=withTime ? value.trim().slice(datePart.length).trim() : "";
-      const sep=format.includes("/") ? "/" : "-";
-      const parts=datePart.split(sep);
-      if (parts.length!==3) return null;
-      let year,month,day;
-      if (format==="YYYY-MM-DD") [year,month,day]=parts.map(Number);
-      else if (format==="DD/MM/YYYY") [day,month,year]=parts.map(Number);
-      else if (format==="MM/DD/YYYY") [month,day,year]=parts.map(Number);
-      else return null;
-      if (!year||month<1||month>12||day<1||day>31) return null;
-      const date=new Date(Date.UTC(year,month-1,day));
-      if (date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day) return null;
-      if (withTime && !/^\d{1,2}:\d{2}(?::\d{2})?$/.test(timePart)) return null;
-      if (withTime) {
-        const t=timePart.split(":").map(Number);
-        if (t[0]>23||t[1]>59||(t[2]||0)>59) return null;
-      }
-      return date.getTime();
-    }
-    function analyzeRows(rows, file, config, delimiter) {
-      let hasHeader=config.possuiCabecalho;
-      if (config.detectarCabecalho && rows.length) hasHeader=isHeaderRow(rows[0]);
-      const header=hasHeader ? (rows.shift()||[]) : (rows[0]||[]).map((_,i)=>`Coluna ${i+1}`);
-      const width=header.length;
-      if (!width) throw new Error("O CSV não contém colunas.");
-      const columns=header.map((name,index)=>({
-        id:`coluna-${String(index+1).padStart(3,"0")}`,nomeOriginal:name.trim()||`Coluna ${index+1}`,posicao:index+1,
-        values:0,nulls:0,distinct:new Set(),distinctPartial:false,frequencies:new Map(),freqPartial:false,examples:[],
-        min:null,max:null,sum:0,zeros:0,negatives:0,positives:0,lengthMin:null,lengthMax:null,empty:0,alphaMin:null,alphaMax:null,
-        validDates:0,invalidDates:0,kinds:new Set(),allBoolean:true,booleanValues:new Set(),booleanCompatible:true,hasDecimal:false,dateMin:null,dateMax:null,sampled:false
-      }));
-      let inconsistent=0,total=0;
-      for (const row of rows) {
-        if (row.length===1 && row[0]==="" && rows.length===1) continue;
-        total++;
-        if (row.length!==width) { inconsistent++; continue; }
-        row.forEach((raw,index)=>{
-          const col=columns[index], value=String(raw), trimmed=value.trim();
-          const classified=classifyValue(value,config);
-          if (classified.kind==="NULL") { col.nulls++; if (!trimmed) col.empty++; return; }
-          col.values++;
-          if (col.examples.length<3 && !col.examples.includes(value)) col.examples.push(value);
-          if (!col.distinct.has(value)) { if (col.distinct.size<DISTINCT_LIMIT) col.distinct.add(value); else col.distinctPartial=true; }
-          if (col.frequencies.has(value)) col.frequencies.set(value,col.frequencies.get(value)+1);
-          else if (col.frequencies.size<DISTINCT_LIMIT) col.frequencies.set(value,1); else col.freqPartial=true;
-          col.lengthMin=col.lengthMin===null?value.length:Math.min(col.lengthMin,value.length);
-          col.lengthMax=col.lengthMax===null?value.length:Math.max(col.lengthMax,value.length);
-          if (col.alphaMin===null||value.localeCompare(col.alphaMin,"pt-BR")<0) col.alphaMin=value;
-          if (col.alphaMax===null||value.localeCompare(col.alphaMax,"pt-BR")>0) col.alphaMax=value;
-          let kind=classified.kind;
-          if (kind==="INTEGER"||kind==="DECIMAL") {
-            const number=classified.value; col.min=col.min===null?number:Math.min(col.min,number); col.max=col.max===null?number:Math.max(col.max,number);
-            col.sum+=number; if(number===0)col.zeros++; else if(number<0)col.negatives++; else col.positives++;
-            if (kind==="DECIMAL") col.hasDecimal=true;
-            if (kind==="INTEGER"&&(number===0||number===1)) col.booleanValues.add(number===1);
-            else col.booleanCompatible=false;
-          }
-          if (classified.kind==="BOOLEAN") col.booleanValues.add(classified.value);
-          else if (classified.kind!=="INTEGER"&&classified.kind!=="DECIMAL") col.booleanCompatible=false;
-          if (config.formatoData) {
-            const dateTime=parseDateValue(value,config.formatoData,true), date=parseDateValue(value,config.formatoData,false);
-            if (dateTime!==null) { col.validDates++; col.dateMin=col.dateMin===null?dateTime:Math.min(col.dateMin,dateTime); col.dateMax=col.dateMax===null?dateTime:Math.max(col.dateMax,dateTime); col.kinds.add("DATETIME"); }
-            else if (date!==null) { col.validDates++; col.dateMin=col.dateMin===null?date:Math.min(col.dateMin,date); col.dateMax=col.dateMax===null?date:Math.max(col.dateMax,date); col.kinds.add("DATE"); }
-            else col.invalidDates++;
-          }
-          if (kind==="INTEGER"||kind==="DECIMAL") col.kinds.add("NUMERIC");
-          else col.kinds.add(kind);
-        });
-      }
-      const outColumns=columns.map(col=>{
-        let type="EMPTY";
-        if (col.values) {
-          const kinds=[...col.kinds];
-          if (kinds.length===1&&kinds[0]==="NUMERIC") type="INTEGER";
-          else if (kinds.length===1&&kinds[0]==="DECIMAL") type="DECIMAL";
-          else if (kinds.length===1&&kinds[0]==="BOOLEAN") type="BOOLEAN";
-          else if (kinds.length===1&&kinds[0]==="STRING") type="STRING";
-          else if (kinds.length===1&&["DATE","DATETIME"].includes(kinds[0])) type=kinds[0];
-          else if (kinds.length===1&&kinds[0]==="NUMERIC") type="INTEGER";
-          else type="MIXED";
-          if (kinds.length===1&&kinds[0]==="NUMERIC") {
-            // A decimal value uses the same numeric category, so inspect original precision through non-integral extrema.
-            if (col.hasDecimal) type="DECIMAL";
-          }
-          if (col.booleanValues.size===2 && col.booleanCompatible && kinds.every(kind=>kind==="BOOLEAN"||kind==="NUMERIC")) type="BOOLEAN";
-          if (config.formatoData && col.validDates===col.values && col.invalidDates===0) {
-            type=[...col.kinds].includes("DATETIME")?"DATETIME":"DATE";
-          }
-        }
-        const duplicates=Math.max(0,col.values-col.distinct.size);
-        let most=null,frequency=0;
-        for (const [value,count] of col.frequencies) if (count>frequency) { most=value; frequency=count; }
-        const numeric=["INTEGER","DECIMAL"].includes(type);
-        const date=["DATE","DATETIME"].includes(type);
-        const text=type==="STRING";
-        const stats={
-          tipoInferido:type,totalRegistros:total,valoresPreenchidos:col.values,valoresNulos:col.nulls,
-          percentualNulos:total?Number((col.nulls/total*100).toFixed(2)):0,
-          valoresDistintos:col.distinct.size,valoresDistintosParcial:col.distinctPartial,
-          valoresDuplicados:col.distinctPartial?null:duplicates,
-          comprimentoMinimo:col.lengthMin,comprimentoMaximo:col.lengthMax,
-          exemplos:col.examples.map(v=>v.replace(/\r\n|\r|\n/g," ↵ ")),
-          valoresObservados:!col.distinctPartial&&col.distinct.size>0&&col.distinct.size<=20?[...col.distinct].sort((a,b)=>a.localeCompare(b,"pt-BR")):undefined,
-          zeros:numeric?col.zeros:undefined,negativos:numeric?col.negatives:undefined,positivos:numeric?col.positives:undefined,
-          valorMinimo:numeric?col.min:(date&&col.dateMin!==null?new Date(col.dateMin).toISOString():null),
-          valorMaximo:numeric?col.max:(date&&col.dateMax!==null?new Date(col.dateMax).toISOString():null),
-          media:numeric&&col.values?Number((col.sum/col.values).toFixed(4)):undefined,
-          vazios:text?col.empty:undefined,menorAlfabetico:text?col.alphaMin:undefined,maiorAlfabetico:text?col.alphaMax:undefined,
-          valorMaisFrequente:text?most:undefined,frequenciaMaisAlta:text?frequency:undefined,
-          datasValidas:date?col.validDates:undefined,datasInvalidas:date?col.invalidDates:undefined
-        };
-        if (col.freqPartial) stats.frequenciaParcial=true;
-        return {id:col.id,nomeOriginal:col.nomeOriginal,posicao:col.posicao,estatisticas:stats,documentacao:blankDoc()};
-      });
-      const totalRows=Math.max(0,total);
-      const nullColumns=outColumns.filter(column=>column.estatisticas.valoresNulos>0).length;
-      const bytes=file.size;
-      const size=bytes<1024?`${bytes} B`:bytes<1024*1024?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1024/1024).toFixed(2)} MB`;
-      const stats={
-        totalRegistros:totalRows,totalColunas:width,colunasComNulos:nullColumns,registrosInconsistentes:inconsistent,
-        tamanhoArquivo:size,dataAnalise:now(),codificacao:"UTF-8",delimitador:delimiterName(delimiter),amostragem:null
-      };
-      return {stats,columns:outColumns,hasHeader};
-    }
+    // Sem Worker: executa o MESMO motor na própria página.
     function mainThreadAnalysis(file, config) {
-      return file.arrayBuffer().then(buffer=>{
-        let text=new TextDecoder(config.codificacao || "utf-8").decode(buffer);
-        const bom=text.charCodeAt(0)===0xFEFF;
-        if (bom) text=text.slice(1);
-        const delimiter=config.delimitador==="auto"?detectDelimiter(text):config.delimitador;
-        const rows=parseCSV(text,delimiter);
-        const result=analyzeRows(rows,file,config,delimiter);
-        result.stats.codificacao=(config.codificacao || "utf-8").toUpperCase()+(text.includes("\uFFFD")?" (com caracteres de substituição)":"");
-        return result;
+      return new Promise((resolve,reject)=>{
+        const scope={postMessage:m=>{if(m.result)resolve(m.result);else if(m.error)reject(new Error(m.error));}};
+        new Function("self",ENGINE_SOURCE)(scope);
+        scope.onmessage({data:{file,config,token:0,limit:DISTINCT_LIMIT}});
       });
     }
-    function createWorker() {
-      const source = String.raw`
+    const ENGINE_SOURCE = String.raw`
         self.onmessage = async event => {
           const {file,config,token,limit}=event.data;
           try {
@@ -1827,7 +1667,8 @@
           }
         };
       `;
-      const url = URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+    function createWorker() {
+      const url = URL.createObjectURL(new Blob([ENGINE_SOURCE],{type:"text/javascript"}));
       try { worker = new Worker(url); } finally { URL.revokeObjectURL(url); }
       return worker;
     }
@@ -1868,14 +1709,20 @@
         }
         if(token!==analysisToken)return;
         project.estatisticasGerais=result.stats;
-        const docs=new Map(project.colunas.map(column=>[column.id,column.documentacao]));
-        project.colunas=result.columns.map(column=>({...column,documentacao:docs.get(column.id)||blankDoc()}));
+        const keys=list=>{const seen={};return list.map(c=>JSON.stringify([c.nomeOriginal,seen[c.nomeOriginal]=(seen[c.nomeOriginal]||0)+1]));};
+        const oldKeys=keys(project.colunas),newKeys=keys(result.columns);
+        const docs=new Map(Object.entries(project.docsArquivados||{}));
+        project.colunas.forEach((column,i)=>docs.set(oldKeys[i],column.documentacao));
+        const added=oldKeys.length?newKeys.filter(k=>!oldKeys.includes(k)).length:0,removed=oldKeys.filter(k=>!newKeys.includes(k)).length;
+        project.colunas=result.columns.map((column,i)=>({...column,documentacao:docs.get(newKeys[i])||blankDoc()}));
+        newKeys.forEach(k=>docs.delete(k));project.docsArquivados=Object.fromEntries(docs);
         project.configuracoes.delimitador=result.stats.delimitador==="TAB"?"\t":(config.delimitador==="auto"?result.stats.delimitador:config.delimitador);
         project.configuracoes.possuiCabecalho=result.hasHeader;
         byId("hasHeader").checked=result.hasHeader;
         project.atualizadoEm=now();
+        const schemaNote=added||removed?` Schema mudou: ${added} coluna(s) nova(s), ${removed} ausente(s) (documentação arquivada).`:"";
         byId("analysisMessage").className=result.stats.registrosInconsistentes?"notice warn":"notice";
-        byId("analysisMessage").textContent=`Análise concluída: ${result.stats.totalRegistros} registros, ${result.stats.totalColunas} colunas${result.stats.registrosInconsistentes?`, ${result.stats.registrosInconsistentes} registros inconsistentes foram ignorados nas estatísticas`:""}.`;
+        byId("analysisMessage").textContent=`Análise concluída: ${result.stats.totalRegistros} registros, ${result.stats.totalColunas} colunas${result.stats.registrosInconsistentes?`, ${result.stats.registrosInconsistentes} registros inconsistentes foram ignorados nas estatísticas`:""}.${schemaNote}`;
         byId("progressBar").style.width="100%";renderProject();scheduleSave();
       }catch(error){
         if(token!==analysisToken)return;
@@ -1938,17 +1785,26 @@
       if (!primaryKeyNames(project).length) issues.push("Chave(s) primária(s) não informada(s).");
       const missingDesc = (project?.colunas || []).filter(column => !String(column.documentacao?.descricao || "").trim()).map(column => column.nomeOriginal);
       if (missingDesc.length) issues.push(`Colunas sem descrição (${missingDesc.length}): ${missingDesc.slice(0,5).join(", ")}${missingDesc.length > 5 ? "…" : ""}`);
-      const longSql = (info.indicadores || []).filter(indicator => String(indicator.query || "").split(/\r?\n/).some(line => line.length > 120));
-      if (longSql.length) issues.push(`Indicador com linha SQL > 120 chars: ${longSql.map(indicator => indicator.nome || "sem nome").join(", ")}`);
       return issues;
     }
+    // Campos do catalog.yml usados tanto na exportação quanto na importação: [chave YAML, campo interno].
+    const CATALOG_EXTRA = [["location_type","origemTipo"],["source_type","tipoOrigem"],["connection_type","tipoConexao"],
+      ["source_validation_status","statusValidacaoOrigem"],["source_validated_at","dataValidacaoOrigem"],["source_failure_reason","motivoFalhaValidacao"],
+      ["notes","observacoes"],["documentation_version","versaoDocumentacao"]];
+    const CATALOG_COLUMN_EXTRA = [["display_name","nomeExibicao"],["semantic_type","tipoSemantico"],["column_role","papelColuna"],
+      ["aggregation","agregacao"],["information_source","origem"],["notes","observacoes"]];
     function buildCatalogYaml(project) {
       const info = project.informacoesGerais || blankInfo();
       const key = (info.datasetId || project.nomeProjeto || "dataset").trim().toLowerCase().replace(/[^a-z0-9_]+/g, "_");
       const pks = primaryKeyNames(project);
-      const lines = ["datasets:", `  ${key}:`, `    layer: ${yamlEsc(info.camada || "raw")}`, `    format: ${yamlEsc(info.formatoArquivo || "CSV")}`,
-        `    uri: ${yamlEsc(info.origemDetalhe || project.nomeArquivo || "")}`, `    object_name: ${yamlEsc(info.nomeObjetoCompleto || "")}`,
-        `    owner: ${yamlEsc(info.responsavel || "")}`, `    sla: ${yamlEsc(info.sla || "")}`, "    contract:",
+      const lines = ["datasets:", `  ${key}:`, `    layer: ${yamlEsc(info.camada)}`, `    format: ${yamlEsc(info.formatoArquivo)}`,
+        `    uri: ${yamlEsc(info.origemDetalhe)}`, `    object_name: ${yamlEsc(info.nomeObjetoCompleto || "")}`,
+        `    owner: ${yamlEsc(info.responsavel || "")}`, `    description: ${yamlEsc(info.descricao || "")}`, `    granularity: ${yamlEsc(info.granularidade || "")}`, `    sensitivity: ${yamlEsc(info.sensibilidade || "")}`, `    sla: ${yamlEsc(info.sla || "")}`,
+        `    dataset_id: ${yamlEsc(info.datasetId)}`,
+        ...CATALOG_EXTRA.map(([yaml, field]) => `    ${yaml}: ${yamlEsc(info[field])}`),
+        `    related_objects: ${JSON.stringify(info.objetosRelacionados || [])}`,
+        `    indicators: ${JSON.stringify((info.indicadores || []).map(i => ({ name: i.nome || "", query: i.query || "" })))}`,
+        "    contract:",
         `      status: ${yamlEsc(info.statusValidacao || "Não validado")}`, `      reviewed_by: ${yamlEsc(info.revisorHumano || "")}`,
         `      approved_at: ${yamlEsc(info.dataAprovacao || "")}`, `      updated_at: ${yamlEsc(project.atualizadoEm || "")}`,
         `      primary_key: [${pks.map(yamlEsc).join(", ")}]`, "      columns:"];
@@ -1957,8 +1813,9 @@
         const checks = String(doc.regrasCheck || "").split(",").map(value => value.trim()).filter(Boolean);
         lines.push(`        - name: ${yamlEsc(column.nomeOriginal)}`, `          inferred_type: ${yamlEsc(stat.tipoInferido || "")}`,
           `          documented_type: ${yamlEsc(doc.tipoDocumentado || "")}`, `          required: ${yamlEsc(doc.obrigatoriedade || "Não definido")}`,
-          `          nullable: ${Boolean(stat.valoresNulos > 0)}`, `          validated: ${Boolean(doc.validado)}`,
-          `          description: ${yamlEsc(doc.descricao || "")}`, `          checks: [${checks.map(yamlEsc).join(", ")}]`);
+          `          observed_nullable: ${Boolean(stat.valoresNulos > 0)}`, `          validated: ${Boolean(doc.validado)}`,
+          `          description: ${yamlEsc(doc.descricao || "")}`, `          business_rule: ${yamlEsc(doc.regraNegocio || "")}`, `          checks: [${checks.map(yamlEsc).join(", ")}]`,
+          ...CATALOG_COLUMN_EXTRA.map(([yaml, field]) => `          ${yaml}: ${yamlEsc(doc[field])}`));
       }
       return lines.join("\n") + "\n";
     }
@@ -1968,15 +1825,13 @@
       const primaryKeys = primaryKeyNames(project).join(", ") || "Não informada";
       const cols = project.colunas.map(column => {
         const doc = column.documentacao || blankDoc(), stat = column.estatisticas || {};
-        return `- \`${column.nomeOriginal}\` (${doc.tipoDocumentado || stat.tipoInferido || "?"} | ${doc.papelColuna || "Não definido"}): ${doc.descricao || "PENDENTE"}${doc.regrasCheck ? ` [checks: ${doc.regrasCheck}]` : ""}`;
+        return `- \`${column.nomeOriginal}\` (${doc.tipoDocumentado || stat.tipoInferido || "?"} | ${doc.papelColuna || "Não definido"}): ${doc.descricao || "PENDENTE"}${doc.regraNegocio ? ` Regra: ${doc.regraNegocio}` : ""}${doc.regrasCheck ? ` [checks: ${doc.regrasCheck}]` : ""}`;
       });
       return ["# AGENTS.md — Contrato do Dataset `" + key + "`",
         `- **Owner:** ${info.responsavel || "Não informado"} | **Camada:** ${info.camada || "Não informado"} | **Status:** ${info.statusValidacao || "Não validado"}`,
         `- **PK:** ${primaryKeys} | **SLA:** ${info.sla || "Não informado"} | **Aprovado por:** ${info.revisorHumano || "Não informado"} | **Data:** ${info.dataAprovacao || "Não informada"}`,
-        `- **Origem:** ${info.origemDetalhe || project.nomeArquivo || "Não informada"}`, "", "## Colunas e regras",
-        ...(cols.length ? cols : ["- Nenhuma coluna carregada."]), "", "## Restrições de CI",
-        "- Não alterar schemas sem atualizar o contrato e os testes com fixtures.",
-        "- Manter expressões de filtro/SQL dentro do limite de 120 caracteres por linha."].join("\n");
+        `- **Origem:** ${info.origemDetalhe || project.nomeArquivo || "Não informada"}`, `- **Descrição:** ${info.descricao || "PENDENTE"}`, `- **Granularidade:** ${info.granularidade || "PENDENTE"} | **Sensibilidade:** ${info.sensibilidade || "Não classificada"}`, "", "## Colunas e regras",
+        ...(cols.length ? cols : ["- Nenhuma coluna carregada."])].join("\n");
     }
     function parseYamlScalar(text) {
       text = text.trim();
@@ -2011,8 +1866,13 @@
         const field = line.match(/^\s{4}([a-z_]+):\s*(.*)$/);
         if (!field) continue;
         const key = field[1], value = parseYamlScalar(field[2]);
-        if (["layer","format","uri","object_name","owner","sla"].includes(key)) {
-          const map = {layer:"camada",format:"formatoArquivo",uri:"origemDetalhe",object_name:"nomeObjetoCompleto",owner:"responsavel",sla:"sla"};
+        const extra = CATALOG_EXTRA.find(([yaml]) => yaml === key);
+        if (extra) result.informacoesGerais[extra[1]] = String(value);
+        if (key === "dataset_id") result.datasetId = String(value);
+        if (key === "related_objects" && Array.isArray(value)) result.informacoesGerais.objetosRelacionados = value;
+        if (key === "indicators" && Array.isArray(value)) result.informacoesGerais.indicadores = value.map(i => ({ nome:i.name || "", query:i.query || "" }));
+        if (["layer","format","uri","object_name","owner","sla","description","granularity","sensitivity"].includes(key)) {
+          const map = {layer:"camada",format:"formatoArquivo",uri:"origemDetalhe",object_name:"nomeObjetoCompleto",owner:"responsavel",sla:"sla",description:"descricao",granularity:"granularidade",sensitivity:"sensibilidade"};
           result.informacoesGerais[map[key]] = value;
         }
       }
@@ -2040,7 +1900,7 @@
         const field = line.match(/^\s{10}([a-z_]+):\s*(.*)$/);
         if (field && currentColumn) {
           let value = parseYamlScalar(field[2]);
-          const map = {description:"descricao",documented_type:"tipoDocumentado",required:"obrigatoriedade",validated:"validado",checks:"regrasCheck"};
+          const map = {description:"descricao",documented_type:"tipoDocumentado",required:"obrigatoriedade",validated:"validado",checks:"regrasCheck",business_rule:"regraNegocio",...Object.fromEntries(CATALOG_COLUMN_EXTRA)};
           if (field[1] === "checks" && Array.isArray(value)) value = value.join(", ");
           if (map[field[1]]) currentColumn.documentacao[map[field[1]]] = value;
         }
@@ -2048,7 +1908,24 @@
       if (currentColumn) result.colunas.push(currentColumn);
       return result;
     }
+    // Diferenças que indicam contrato de outro dataset. Lista vazia = compatível.
+    function contractMismatches(project, data) {
+      const found = [], info = project.informacoesGerais, incoming = data.informacoesGerais || {};
+      const same = (a, b) => !String(a || "").trim() || !String(b || "").trim() || String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+      if (!same(info.nomeObjetoCompleto, incoming.nomeObjetoCompleto))
+        found.push(`Nome do objeto: projeto "${info.nomeObjetoCompleto}", arquivo "${incoming.nomeObjetoCompleto}".`);
+      const mine = project.colunas.map(column => column.nomeOriginal);
+      const theirs = (Array.isArray(data.colunas) ? data.colunas : []).map(column => column.name ?? column.nomeOriginal);
+      if (mine.length && theirs.length) {
+        const unknown = theirs.filter(name => !mine.includes(name)), absent = mine.filter(name => !theirs.includes(name));
+        const list = names => names.slice(0,5).join(", ") + (names.length > 5 ? "…" : "");
+        if (unknown.length) found.push(`${unknown.length} de ${theirs.length} coluna(s) do arquivo não existem no projeto e serão ignoradas: ${list(unknown)}.`);
+        if (absent.length) found.push(`${absent.length} coluna(s) do projeto não estão no arquivo: ${list(absent)}.`);
+      }
+      return found;
+    }
     function mergeContractData(project, data) {
+      data = prune(data);
       if (data.informacoesGerais && typeof data.informacoesGerais === "object") Object.assign(project.informacoesGerais, data.informacoesGerais);
       if (data.datasetId) project.informacoesGerais.datasetId = data.datasetId;
       const importedPrimaryKeys = String(data.informacoesGerais?.chavesPrimarias || "").split(",").map(value => value.trim()).filter(Boolean);
@@ -2072,6 +1949,10 @@
       try{
         let text=await readFileText(file);
         if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+        // catalog.yml e .semantic.json são aplicados ao projeto ativo
+        if(/\.ya?ml$/i.test(file.name)) return importContractFile(file);
+        let probe=null;try{probe=JSON.parse(text);}catch{}
+        if(probe&&(probe.datasets||(probe.object&&probe.columns))) return importContractFile(file);
         let data;
         try{data=JSON.parse(text);}catch{throw new Error("o arquivo não é um JSON válido.");}
         const list=Array.isArray(data)?data:(Array.isArray(data?.projetos)?data.projetos:[data]);
@@ -2112,20 +1993,33 @@
             }}))};
           } else if (parsed.object || parsed.documentation || parsed.columns) {
             const info = parsed.documentation || {}, object = parsed.object || {};
+            const src=parsed.source||{}, check=src.validation||{}, extraction=parsed.extraction||{};
             data = {datasetId:object.dataset_id, informacoesGerais:{
               datasetId:object.dataset_id, camada:object.layer, nomeObjetoCompleto:object.full_name,
-              responsavel:info.responsible || info.owner, sla:info.sla, revisorHumano:info.reviewed_by,
-              dataAprovacao:info.approved_at || info.approvedAt || info.appearance_date || info.appearanceDate || info.approval_date,
-              chavesPrimarias:Array.isArray(info.primary_key)?info.primary_key.join(", "):info.primary_key,
-              statusValidacao:info.validation_status
-            }, colunas:(parsed.columns || []).map(column => ({nomeOriginal:column.name, documentacao:{
-              tipoDocumentado:column.data_type_documented, obrigatoriedade:column.required, descricao:column.description,
-              validado:column.validated, regrasCheck:Array.isArray(column.checks)?column.checks.join(", "):column.checks
+              origemTipo:src.type, origemDetalhe:src.location, tipoConexao:src.connection_type,
+              statusValidacaoOrigem:check.status, dataValidacaoOrigem:check.last_validated_at, motivoFalhaValidacao:check.failure_reason,
+              tipoOrigem:extraction.type, formatoArquivo:extraction.file_format,
+              granularidade:parsed.granularity, objetosRelacionados:parsed.related_objects,
+              indicadores:(parsed.indicators||[]).map(i=>({nome:i.name||"",query:i.query||""})),
+              descricao:info.description, observacoes:info.notes, sensibilidade:info.sensitivity, versaoDocumentacao:info.version,
+              responsavel:info.owner||info.responsible, sla:info.sla, revisorHumano:info.reviewed_by,
+              dataAprovacao:info.approval_date||info.approved_at, statusValidacao:info.validation_status,
+              chavesPrimarias:(info.primary_key||[]).join(",")
+            }, colunas:(parsed.columns||[]).map(c=>({name:c.name, documentacao:{
+              nomeExibicao:c.display_name, tipoDocumentado:c.data_type_documented, tipoSemantico:c.semantic_type,
+              papelColuna:c.column_role, obrigatoriedade:c.required, agregacao:c.aggregation, descricao:c.description,
+              regraNegocio:c.business_rule, origem:c.information_source, observacoes:c.notes, validado:c.validated,
+              chavePrimaria:c.primary_key, regrasCheck:(c.checks||[]).join(", ")
             }}))};
           } else data = parsed;
         }
         const project = activeProject();
         if (!project) throw new Error("Nenhum projeto ativo.");
+        const mismatches = contractMismatches(project, data);
+        if (mismatches.length && !confirm(`Este arquivo parece ser de outro dataset:\n\n• ${mismatches.join("\n• ")}\n\nMesclar mesmo assim no projeto “${project.nomeProjeto}”? Os campos preenchidos no arquivo substituirão os atuais.`)) {
+          notify("Importação cancelada. O projeto não foi alterado.");
+          return;
+        }
         mergeContractData(project, data);
         project.atualizadoEm = now();
         renderProject();
@@ -2178,23 +2072,18 @@
         applied++;
       }
 
-      const config = project.configuracoes;
-      if (params.has("delimitador")) { config.delimitador=params.get("delimitador"); setValue("delimiter",config.delimitador); applied++; }
-      if (params.has("formatoData")) { config.formatoData=params.get("formatoData"); setValue("dateFormat",config.formatoData); applied++; }
-      if (params.has("separadorDecimal")) { config.separadorDecimal=params.get("separadorDecimal"); setValue("decimalSeparator",config.separadorDecimal); applied++; }
-      if (params.has("codificacao")) { config.codificacao=params.get("codificacao"); setValue("encoding",config.codificacao); applied++; }
-      if (params.has("valoresNulos")) { config.valoresNulos=params.get("valoresNulos").split(",").map(v=>v.trim()).filter(Boolean); setValue("nullValues",config.valoresNulos.join(",")); applied++; }
-      if (params.has("possuiCabecalho")) {
-        config.possuiCabecalho=["1","true","sim","yes","s"].includes(params.get("possuiCabecalho").toLowerCase());
-        byId("hasHeader").checked=config.possuiCabecalho;
-        applied++;
-      }
       refreshSourceFields();
       refreshFormatWarnings();
       renderProjects();
       updateMarkdown();
       scheduleSave();
       if (applied) notify(`${applied} parâmetro(s) de URL aplicados ao projeto.`);
+    }
+    function updateThemeIcon() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      byId("themeButton").querySelector("svg").innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>'
+        : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
     }
     function initialize() {
       setupPanelToggles();
@@ -2320,6 +2209,7 @@
       byId("themeButton").addEventListener("click",()=>{
         const root=document.documentElement,next=root.dataset.theme==="dark"?"light":"dark";
         root.dataset.theme=next;try{localStorage.setItem("csv-data-dictionary.theme",next);}catch{}
+        updateThemeIcon();
       });
       const showConfig=(open)=>{
         byId("mainApp").hidden=open;
@@ -2341,11 +2231,18 @@ Use parâmetros de consulta para preencher o projeto ativo.
 ## Origem
 \`origemTipo, tipoOrigem, tipoConexao, formatoArquivo, statusValidacaoOrigem\`
 
-## Configuração de análise
-\`delimitador, formatoData, separadorDecimal, codificacao, valoresNulos, possuiCabecalho\`
+## Valores possíveis
+- \`statusValidacao\`: Não validado | Em validação | Validado
+- \`sensibilidade\`: Público | Interno | Confidencial | Restrito
+- \`camada\`: raw | trusted | analytics
+- \`origemTipo\`: Banco de dados | Arquivo local ou de rede | FTP / SFTP | Data Lake / Cloud Storage | API / Web Service | Página Web / HTTP | SharePoint / OneDrive | Streaming / Mensageria | Plataforma de dados | Outros | Não informado
+- \`tipoOrigem\`: SQL Server | Oracle | PostgreSQL | MySQL / MariaDB | MongoDB | Azure SQL | Outros bancos de dados | File System | SMB / Compartilhamento de rede | FTP | SFTP | Azure Blob Storage | Azure Data Lake Gen2 | Amazon S3 | Google Cloud Storage | REST API | SOAP | GraphQL | HTTP / HTTPS | Web Scraping | SharePoint | OneDrive | Dataverse | Databricks | Microsoft Fabric | Snowflake | Azure Synapse | SAP | Salesforce | Apache Kafka | Azure Event Hubs | Azure Service Bus | RabbitMQ | Outro | Não informado
+- \`tipoConexao\`: OLE DB | ODBC | JDBC | ADO.NET | Conector nativo | REST / HTTP | SOAP | FTP | SFTP | SMB | WebDAV | SDK | Não aplicável | Outro | Não informado
+- \`formatoArquivo\`: CSV | TXT | XLS | XLSX | JSON | XML | Parquet | Delta | ORC | Avro | ZIP | PDF | HTML | Outros | Não aplicável | Não informado
+- \`statusValidacaoOrigem\`: Não validada | Validada | Inexistente | Inacessível | Sem permissão | Estrutura inválida | Dados desatualizados | Conteúdo inválido
 
 ## Exemplo
-\`index.html?nomeProjeto=Pedidos&descricao=Pedidos%20di%C3%A1rios&nomeObjetoCompleto=banco.schema.pedidos&possuiCabecalho=true\`
+\`index.html?nomeProjeto=Pedidos&descricao=Pedidos%20di%C3%A1rios&nomeObjetoCompleto=banco.schema.pedidos&origemTipo=Banco%20de%20dados\`
 
 Codifique os valores para URL. Campos de lista devem usar opções válidas da interface. A seleção de CSV requer interação do navegador.
 `;
@@ -2353,6 +2250,7 @@ Codifique os valores para URL. Campos de lista devem usar opções válidas da i
       });
       try{const theme=localStorage.getItem("csv-data-dictionary.theme");if(theme==="dark")document.documentElement.dataset.theme="dark";}
       catch{}
+      updateThemeIcon();
       window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue="";}});
       if(storageAvailable&&!localStorage.getItem(STORAGE_KEY))persistNow();
     }
