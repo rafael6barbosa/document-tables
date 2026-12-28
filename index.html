@@ -143,7 +143,8 @@
     .notice{border-radius:8px}.notice.warn{border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line))}.notice.error{border:1px solid color-mix(in srgb,var(--danger) 55%,var(--line))}
     :where(button,input,select,textarea,[tabindex="0"]):focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 78%,#fff);outline-offset:2px}
     .panel-toggle{width:32px!important;height:32px!important;padding:0!important}
-    .panel-toggle .arrow{font-size:1.15rem;font-weight:700;line-height:1;transform:none!important}
+    .panel-toggle{display:grid!important;place-items:center!important;text-align:center}
+    .panel-toggle .arrow{position:relative!important;top:-2px;display:grid!important;place-items:center!important;width:100%;height:100%;font-size:1.15rem;font-weight:700;line-height:1;text-align:center;transform:none!important}
     /* Cabeçalho e hierarquia de ações */
     .toprow{gap:20px}
     .brand{flex:0 0 auto;display:flex;align-items:center;text-decoration:none;color:var(--text);border-radius:8px}
