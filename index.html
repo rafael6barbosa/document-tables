@@ -307,13 +307,13 @@
       .download-menu{left:0;right:auto;width:100%}
     }
     .app-view[hidden]{display:none!important}
-    .config-view{max-width:960px;margin:0 auto}
+    .config-view{width:100%;max-width:1440px;margin:0 auto}
     .config-view .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
     .config-view h1{font-size:1.55rem;margin:0}.config-view h2{font-size:1.05rem;margin:0 0 8px}
-    .config-grid{display:grid;grid-template-columns:1fr;gap:16px}
-    .config-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px}
+    .config-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+    .config-card{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px}
     .config-card code{overflow-wrap:anywhere}.config-example{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.82rem}
-    .config-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.config-card table{width:100%;border-collapse:collapse;font-size:.88rem}.config-card th,.config-card td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+    .config-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.config-card table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.88rem}.config-card th,.config-card td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.config-card th:nth-child(1),.config-card td:nth-child(1){width:24%}.config-card th:nth-child(2),.config-card td:nth-child(2){width:26%}.config-card th:nth-child(3),.config-card td:nth-child(3){width:50%}
     .config-card .button.full{width:100%;margin-top:18px}
     .config-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
     .config-section-heading h2{margin:0!important}
