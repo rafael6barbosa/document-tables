@@ -6,7 +6,7 @@
   <meta name="description" content="Aplicação offline para análise de CSV e documentação de dicionários de dados.">
   <meta name="theme-color" content="#1769d2">
   <meta name="color-scheme" content="light dark">
-  <title>Document Tables — Dicionário de Dados</title>
+  <title>Contract Tables — Dicionário de Dados</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;--bg:#edf2f8;--panel:#fff;--panel-block:#f8fbff;--panel-block-alt:#eef5fc;--text:#172338;--muted:#62718a;--line:#ccd9e8;--accent:#1769d2;--accent-soft:#eaf3ff;--danger:#a42d36;--warn:#9a5a00;--ok:#16734b;--shadow:0 10px 30px #233a5918}
     :root[data-theme="dark"]{color-scheme:dark;--bg:#101722;--panel:#182332;--panel-block:#1b2a3d;--panel-block-alt:#22344b;--text:#e9f0fa;--muted:#a3b2c8;--line:#405570;--accent:#79b2ff;--accent-soft:#203854;--danger:#ff8c91;--warn:#ffc15e;--ok:#70d5a5;--shadow:0 10px 30px #0004}
@@ -16,7 +16,8 @@
     .section-title > .panel-toggle{margin-left:auto;flex:0 0 auto;align-self:flex-start}.global-panel-tools{display:flex;justify-content:flex-end;gap:8px}.upload{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;transition:.15s}.upload.drag{border-color:var(--accent);background:var(--accent-soft)}.upload strong{display:block;font-size:1.05rem}.upload p{margin:5px 0 14px;color:var(--muted);font-size:.92rem}.toolbar,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:center}.control{display:grid;gap:6px;min-width:145px}.control label,.field label{font-size:.9rem;color:var(--muted);font-weight:650}.control select,.control input,.field input,.field textarea,.field select,.search,.projects select{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px}.field textarea{min-height:82px;resize:vertical}.settings{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:16px}.check{display:flex;align-items:center;gap:7px;min-height:40px}.check label{font-size:.92rem}.hint{font-size:.82rem;color:var(--muted)}.notice{padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:var(--text);font-size:.88rem;margin-top:12px}.notice.warn{background:color-mix(in srgb,#d59115 16%,var(--panel));}.notice.error{background:color-mix(in srgb,#cf3e49 15%,var(--panel));color:var(--danger)}
     .cards{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:12px;padding:14px;background:color-mix(in srgb,var(--panel) 92%,var(--accent-soft))}.metric span{display:block;font-size:.86rem;color:var(--muted)}.metric strong{display:block;font-size:1.35rem;margin-top:4px;overflow-wrap:anywhere}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.field{display:grid;align-content:start;gap:7px}.field.full{grid-column:1/-1}.field input,.field textarea,.field select{min-width:0;font-size:1rem}.field label{font-size:.92rem}.hint{font-size:.84rem;color:var(--muted)}.source-block{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:16px;background:color-mix(in srgb,var(--accent-soft) 35%,var(--panel))}    .source-block h3{margin:0 0 12px;font-size:1rem}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.columns-tools{display:grid;grid-template-columns:minmax(180px,1fr) 190px auto auto;gap:10px;align-items:center;margin-bottom:12px}.count{font-size:.86rem;color:var(--muted)}.column-list{display:grid;gap:9px}.column-card{border:1px solid var(--line);border-radius:10px;overflow:hidden}.column-card summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:650;display:flex;align-items:center;gap:9px}.column-card summary::-webkit-details-marker{display:none}.column-card summary:before{content:"＋";color:var(--accent);font-weight:800}.column-card[open] summary:before{content:"−"}.column-card summary span{min-width:0;overflow-wrap:anywhere}.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:2px 7px;border-radius:999px;font-size:.72rem;white-space:nowrap}.column-content{border-top:1px solid var(--line);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.column-content h3{margin:0 0 8px;font-size:.95rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:.86rem}.stats div{border-bottom:1px dashed var(--line);padding:4px 0}.stats b{font-weight:650}.doc-fields{display:grid;gap:9px}.doc-fields .field textarea{min-height:68px}.indicator-row{display:grid;grid-template-columns:minmax(140px,.7fr) 1fr auto;gap:8px;align-items:start;border:1px solid var(--line);border-radius:9px;padding:10px}.indicator-row input,.indicator-row textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.indicator-row textarea{min-height:70px;resize:vertical}.indicators{display:grid;gap:8px}.button{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 13px;font-weight:650}.button:hover{border-color:var(--accent);color:var(--accent)}.button.primary{background:var(--accent);border-color:var(--accent);color:#fff}.button.danger{color:var(--danger)}.button:disabled{opacity:.55;cursor:not-allowed}.markdown textarea{width:100%;min-height:420px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:14px;background:var(--bg);font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.projects{display:grid;grid-template-columns:minmax(200px,1fr) repeat(4,auto);gap:8px;align-items:center}.project-list{display:grid;gap:8px}.project-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:9px;padding:10px}.project-item small{display:block;color:var(--muted)}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:9px}.progress{height:5px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:12px}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:850px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.column-content{grid-template-columns:1fr}.columns-tools{grid-template-columns:1fr 1fr}.count{grid-column:1/-1}.source-grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr 1fr}.projects select{grid-column:1/-1}.toprow{align-items:flex-start;padding:12px 0}.top-actions{justify-content:flex-end}}
-    @media(max-width:540px){.wrap{width:min(100% - 20px,1440px)}.panel{padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.field.full,.source-block{grid-column:auto}.source-grid{grid-template-columns:1fr}.columns-tools{grid-template-columns:1fr}.count{grid-column:auto}.toprow{display:grid}.top-actions{justify-content:flex-start}.project-item{align-items:flex-start;flex-direction:column}}
+    @media(max-width:540px){.wrap{width:min(100% - 20px,1440px)}.panel{padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.field.full,.source-block{grid-column:auto}.source-grid{grid-template-columns:1fr}.columns-tools{grid-template-columns:1fr}.count{grid-column:auto}.toprow{display:grid}.top-actions{width:100%;justify-content:flex-start}.top-actions .button{flex:1 1 160px}.section-title{flex-wrap:wrap}.section-title>div{flex:1 1 100%}.section-title>.hint{flex:1 1 100%;padding-top:2px}.project-item{align-items:flex-start;flex-direction:column}}
+    :where(button,input,select,textarea,[tabindex="0"]):focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 72%,transparent);outline-offset:2px}
     main > section.panel{background:var(--panel-block)}
     main > section.panel:nth-of-type(even){background:var(--panel-block-alt)}
     .panel-toggle{background:#1769d2!important;border-color:#1769d2!important;color:#fff!important;box-shadow:0 3px 10px #1769d24a}
@@ -38,6 +39,32 @@
     main > section.panel:nth-of-type(3) .panel-toggle:hover,
     main > section.panel:nth-of-type(4) .panel-toggle:hover,
     main > section.panel:nth-of-type(5) .panel-toggle:hover{filter:brightness(.96)}
+    /* Refinamento operacional: mais hierarquia e menos competição visual. */
+    main{padding-top:24px}.grid{gap:16px}.toprow{min-height:64px}.top-actions{gap:6px}
+    .top-actions .button{padding:8px 10px;font-size:.88rem}
+    .top-actions .button .ico{margin-right:.28em}
+    .section-title{margin-bottom:14px}.section-title h2{line-height:1.25}
+    .upload{padding:18px}.settings{margin-top:12px;gap:10px}.notice{border:1px solid transparent}
+    .notice.warn{border-color:color-mix(in srgb,var(--warn) 58%,var(--line))}
+    .notice.error{border-color:color-mix(in srgb,var(--danger) 58%,var(--line))}
+    main > section.panel:nth-of-type(1) .panel-toggle,
+    main > section.panel:nth-of-type(2) .panel-toggle,
+    main > section.panel:nth-of-type(3) .panel-toggle,
+    main > section.panel:nth-of-type(4) .panel-toggle,
+    main > section.panel:nth-of-type(5) .panel-toggle{background:var(--accent-soft)!important;border-color:color-mix(in srgb,var(--accent) 30%,var(--line))!important;color:var(--accent)!important;box-shadow:none}
+    main > section.panel:nth-of-type(1) .panel-toggle:hover,
+    main > section.panel:nth-of-type(2) .panel-toggle:hover,
+    main > section.panel:nth-of-type(3) .panel-toggle:hover,
+    main > section.panel:nth-of-type(4) .panel-toggle:hover,
+    main > section.panel:nth-of-type(5) .panel-toggle:hover{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;filter:none}
+    main > section.panel:nth-of-type(1) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(2) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(3) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(4) .panel-toggle .arrow,
+    main > section.panel:nth-of-type(5) .panel-toggle .arrow{color:inherit!important;text-shadow:none}
+    @media(min-width:541px){.panel{padding:20px 22px}.metric{padding:12px}.cards{gap:10px}.brand{gap:24px}}
+    @media(max-width:850px){.top-actions .button{padding:8px}.top-actions .button span{font-size:.82rem}}
+    @media(max-width:540px){main{padding-top:16px}.top-actions .button{flex:1 1 140px}.top-actions .button span{font-size:.78rem}.section-title{gap:10px}.section-title h2{font-size:1.16rem}.upload{padding:16px 12px}.settings{align-items:stretch}.settings .control{width:100%}}
       .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100% - 32px));padding:12px 18px;border-radius:10px;background:var(--text);color:var(--bg);box-shadow:var(--shadow);font-size:.92rem}
     .toast.error{background:var(--danger);color:#fff}.toast[hidden]{display:none}
     .button .ico{width:1.05em;height:1.05em;flex:0 0 auto;vertical-align:-0.18em;margin-right:.4em}
@@ -51,14 +78,230 @@
        Classe .hint.warn é colocada/retirada no <span class="hint"> logo abaixo do campo. */
     .field input.fmt-warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--panel));box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
     .hint.warn{color:var(--warn);font-weight:650}
+
+    /* Identidade moderna neutra: hierarquia de ação e tema escuro legível. */
+    :root{--bg:#f3f5f8;--panel:#fff;--panel-block:#fff;--panel-block-alt:#f8fafc;--text:#172033;--muted:#64748b;--line:#dce3ec;--accent:#2563eb;--accent-soft:#edf4ff;--danger:#c23b43;--warn:#b45309;--ok:#16794a;--action:#2563eb;--shadow:0 8px 24px #1d293914}
+    :root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--panel:#151b2a;--panel-block:#151b2a;--panel-block-alt:#192131;--text:#eef2f8;--muted:#aab5c5;--line:#30394a;--accent:#78a9ff;--accent-soft:#213452;--danger:#ff8f96;--warn:#f5ad66;--ok:#74d5a4;--action:#78a9ff;--shadow:0 12px 30px #0006}
+    body{background-image:none}
+    .topbar{background:color-mix(in srgb,var(--panel) 97%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 1px 0 #00000008}
+    .toprow{min-height:68px}.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:#fff;font-size:.82rem}.brand h1{font-size:1.08rem}.brand p{color:var(--muted)}
+    .top-actions{gap:7px}.top-actions .save-status{margin-right:4px}.top-actions .button{height:38px;padding:7px 10px;border-radius:8px;background:var(--panel);color:var(--text);box-shadow:none}.top-actions .button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+    #themeButton{width:38px;padding:7px}.top-actions #backupButton{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+    main{padding-top:24px}.grid{gap:16px}.panel{border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+    main > section.panel{background:var(--panel)!important}.section-title{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}.section-title h2{font-size:1.28rem;letter-spacing:-.018em}.section-title p{color:var(--muted)}
+    .block-ico{color:var(--accent)}.upload{border:1.5px dashed var(--line);border-radius:12px;background:var(--panel-block-alt);padding:18px}.upload.drag{border-color:var(--accent);background:var(--accent-soft)}
+    .button{border-radius:8px}.button.primary{background:var(--accent);border-color:var(--accent);color:#fff}.button.primary:hover{background:color-mix(in srgb,var(--accent) 88%,#000);color:#fff}
+    .control select,.control input,.field input,.field textarea,.field select,.search,.projects select{border-radius:8px}
+    .cards{gap:10px}.metric{border-radius:10px;padding:13px;background:var(--panel-block-alt);border-color:var(--line)}.metric span{font-size:.78rem;font-weight:650}.metric strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.45rem;line-height:1.15;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    :root[data-theme="dark"] .metric{background:#1d2535}:root[data-theme="dark"] .metric strong{color:#fff}
+    .panel-toggle{width:36px!important;height:36px!important;border-radius:9px!important;background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;box-shadow:none!important}
+    main > section.panel:nth-of-type(n) .panel-toggle{background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;box-shadow:none!important}
+    main > section.panel:nth-of-type(n) .panel-toggle:hover{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+    main > section.panel:nth-of-type(n) .panel-toggle .arrow{color:inherit!important}
+    .notice{border-radius:8px}.notice.warn{border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line))}.notice.error{border:1px solid color-mix(in srgb,var(--danger) 55%,var(--line))}
+    .column-card{border-radius:10px}.column-card summary{border-left:0}.column-card[open] summary{background:var(--panel-block-alt)}
+    :where(button,input,select,textarea,[tabindex="0"]):focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+    @media(max-width:1200px){.top-actions .save-status{display:none}.top-actions #expandAllPanels span,.top-actions #collapseAllPanels span{display:none}.top-actions #expandAllPanels,.top-actions #collapseAllPanels{width:38px;padding:7px}}
+    @media(max-width:850px){.toprow{align-items:center}.top-actions{justify-content:flex-end}}
+    @media(max-width:540px){.topbar{position:sticky}.toprow{display:grid;gap:10px}.top-actions{width:100%;justify-content:flex-start}.top-actions .button{flex:0 1 auto}.top-actions #themeButton{flex:0 0 38px}.top-actions #backupButton{flex:1}.top-actions #restoreButton{flex:1}.top-actions #expandAllPanels,.top-actions #collapseAllPanels{flex:0 0 38px}.panel{padding:14px}.section-title h2{font-size:1.18rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:1.28rem}}
+    /* Contornos secos e precisos: menos arredondamento ornamental. */
+    .brand-mark{border-radius:5px}.panel{border-radius:5px}.upload{border-radius:4px}
+    .top-actions .button,.button,.control select,.control input,.field input,.field textarea,.field select,.search,.projects select{border-radius:4px}
+    .metric,.column-card,.notice,.project-item,.indicator-row{border-radius:4px}
+    .panel-toggle{border-radius:4px!important}.badge{border-radius:3px}
+    /* Referência visual: Chakra Sadhana, aplicada sem alterar estrutura ou conteúdo. */
+    :root{
+      --bg:#f4f5fb;--panel:#ffffff;--panel-block:#ffffff;--panel-block-alt:#f1f2fa;
+      --text:#1a2033;--muted:#6b7690;--line:rgba(15,23,42,.12);
+      --accent:#6a48f5;--accent-soft:rgba(106,72,245,.12);--danger:#dc2626;--warn:#d97706;--ok:#16a34a;
+      --shadow:0 10px 28px rgba(15,23,42,.10)
+    }
+    :root[data-theme="dark"]{
+      --bg:#0d111b;--panel:#151b2b;--panel-block:#151b2b;--panel-block-alt:#1c2438;
+      --text:#f4f6fb;--muted:#a5b0c7;--line:rgba(255,255,255,.10);
+      --accent:#7c5cff;--accent-soft:rgba(124,92,255,.16);--danger:#ef4444;--warn:#f59e0b;--ok:#22c55e;
+      --shadow:0 14px 34px rgba(0,0,0,.38)
+    }
+    body{background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    .topbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);box-shadow:none;backdrop-filter:blur(12px)}
+    .toprow{min-height:68px}.brand-mark{width:38px;height:38px;border-radius:8px;background:var(--accent);color:#fff;box-shadow:none}.brand h1{font-size:1.08rem;letter-spacing:.01em}.brand p{color:var(--muted)}
+    .top-actions{gap:7px}.top-actions .save-status{color:var(--muted)}.top-actions .button{height:38px;border-radius:8px;border-color:var(--line);background:var(--panel);color:var(--text);box-shadow:none}
+    .top-actions .button:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+    #themeButton{width:38px;padding:7px}.top-actions #backupButton{border-color:var(--accent);background:var(--accent);color:#fff}
+    main{padding-top:24px}.grid{gap:16px}.panel{border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow)}
+    main > section.panel{background:var(--panel)!important}.section-title{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+    .section-title h2{font-size:1.28rem;letter-spacing:-.012em}.section-title p{color:var(--muted)}
+    .block-ico{color:var(--accent)}
+    .upload{border:1.5px dashed var(--line);border-radius:8px;background:var(--panel-block-alt);padding:18px}.upload.drag{border-color:var(--accent);background:var(--accent-soft)}
+    .button{border-radius:8px}.button.primary{background:var(--accent);border-color:var(--accent);color:#fff}.button.primary:hover{background:color-mix(in srgb,var(--accent) 88%,#000);color:#fff}
+    .control select,.control input,.field input,.field textarea,.field select,.search,.projects select{border-radius:8px;border-color:var(--line);background:var(--panel)}
+    .cards{gap:10px}.metric{border-radius:8px;background:var(--panel-block-alt);border-color:var(--line);padding:13px}.metric span{color:var(--muted);font-weight:650}.metric strong{color:var(--text);font-variant-numeric:tabular-nums}
+    .panel-toggle{width:32px!important;height:32px!important;border-radius:8px!important;background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;box-shadow:none!important}
+    main > section.panel:nth-of-type(n) .panel-toggle{background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important}
+    main > section.panel:nth-of-type(n) .panel-toggle:hover{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+    .column-card{border-radius:8px}.column-card[open] summary{background:var(--panel-block-alt)}
+    .notice{border-radius:8px}.notice.warn{border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line))}.notice.error{border:1px solid color-mix(in srgb,var(--danger) 55%,var(--line))}
+    :where(button,input,select,textarea,[tabindex="0"]):focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 78%,#fff);outline-offset:2px}
+    .panel-toggle{width:32px!important;height:32px!important;padding:0!important}
+    .panel-toggle .arrow{font-size:1.15rem;font-weight:700;line-height:1;transform:none!important}
+    /* Cabeçalho e hierarquia de ações */
+    .toprow{gap:20px}
+    .brand{flex:0 0 auto}
+    .top-actions{margin-left:auto;gap:6px;flex-wrap:nowrap}
+    .top-actions .save-status{white-space:nowrap}
+    .top-actions .button{
+      height:36px;
+      min-height:36px;
+      padding:7px 11px;
+      line-height:20px;
+      white-space:nowrap;
+    }
+    .top-actions .button .ico{width:1em;height:1em;margin-right:.35em}
+    #themeButton{width:36px;padding:7px}
+    #themeButton span{display:none}
+    #configButton{width:36px;padding:7px}
+    #expandAllPanels,#collapseAllPanels{width:36px;padding:7px;border-color:transparent;background:transparent}
+    #expandAllPanels span,#collapseAllPanels span{display:none}
+    #expandAllPanels:hover,#collapseAllPanels:hover{border-color:var(--line);background:var(--panel-block-alt)}
+    .top-actions #backupButton{background:var(--accent);border-color:var(--accent);color:#fff}
+    .top-actions #backupButton:hover{background:color-mix(in srgb,var(--accent) 88%,#000);border-color:color-mix(in srgb,var(--accent) 88%,#000);color:#fff}
+    .top-actions #restoreButton{background:transparent}
+    :root[data-theme="dark"] .top-actions #backupButton{color:#fff}
+    :root[data-theme="dark"] .top-actions #themeButton,
+    :root[data-theme="dark"] #expandAllPanels,
+    :root[data-theme="dark"] #collapseAllPanels{background:var(--panel)}
+    .button,.top-actions .button{vertical-align:middle}
+    .toolbar{justify-content:center}
+    .toolbar .button{min-height:38px}
+    @media(max-width:1200px){
+      .top-actions .save-status{display:none}
+      .toprow{gap:12px}
+    }
+    @media(max-width:850px){
+      .toprow{align-items:flex-start}
+      .top-actions{flex-wrap:wrap;justify-content:flex-end}
+    }
+    @media(max-width:540px){
+      .toprow{display:grid;gap:10px}
+      .top-actions{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 36px 36px;gap:6px}
+      .top-actions .button{width:auto;min-width:0;height:36px;padding:7px 6px}
+      #themeButton,#expandAllPanels,#collapseAllPanels{width:36px}
+      #backupButton,#restoreButton{font-size:.72rem}
+      #backupButton .ico,#restoreButton .ico{margin-right:.18em}
+    }
+    /* Exportações: grade uniforme e ações alinhadas. */
+    .markdown .section-title{align-items:flex-start}
+    .markdown .section-title > .toolbar{
+      width:100%;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+      justify-content:initial;
+    }
+    .markdown .section-title > .toolbar .button{
+      width:100%;
+      min-height:40px;
+      height:auto;
+      justify-content:center;
+      padding:9px 12px;
+    }
+    .markdown .section-title > .toolbar #copyMarkdown,
+    .markdown .section-title > .toolbar #downloadMarkdown{
+      grid-column:auto;
+    }
+    @media(min-width:851px){
+      .markdown .section-title{
+        display:grid;
+        grid-template-columns:minmax(280px,1fr) minmax(520px,680px) 36px;
+        column-gap:16px;
+        align-items:start;
+      }
+      .markdown .section-title > div:first-child{grid-column:1;grid-row:1}
+      .markdown .section-title > .toolbar{grid-column:2;grid-row:1}
+      .markdown .section-title > .panel-toggle{grid-column:3;grid-row:1;justify-self:end;align-self:start;margin:0}
+      .markdown .section-title > .toolbar{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        align-self:start;
+      }
+    }
+    @media(max-width:850px){
+      .markdown .section-title{display:grid;grid-template-columns:minmax(0,1fr) 36px;column-gap:10px}
+      .markdown .section-title > div:first-child{grid-column:1;grid-row:1}
+      .markdown .section-title > .panel-toggle{grid-column:2;grid-row:1;justify-self:end;align-self:start;margin:0}
+      .markdown .section-title > .toolbar{grid-column:1/-1;grid-row:2;gap:6px}
+    }
+    .markdown #downloadSemantic{width:max-content;justify-self:start;padding-inline:14px}
+    @media(max-width:850px){.markdown #downloadSemantic{width:max-content;justify-self:start}}
+    @media(max-width:540px){.markdown #downloadSemantic{width:100%;justify-self:stretch}}
+    /* Download único com seletor flutuante de formatos */
+    .markdown .section-title > .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .download-picker{position:relative;width:100%}
+    #downloadMenuButton{width:100%}
+    .download-menu{
+      position:absolute;
+      top:calc(100% + 8px);
+      right:0;
+      z-index:20;
+      width:min(260px,calc(100vw - 32px));
+      padding:6px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:var(--panel);
+      box-shadow:0 16px 40px rgba(15,23,42,.22);
+    }
+    .download-menu[hidden]{display:none}
+    .download-menu button{
+      width:100%;
+      border:0;
+      border-radius:7px;
+      background:transparent;
+      color:var(--text);
+      padding:9px 10px;
+      text-align:left;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .download-menu button:hover,.download-menu button:focus-visible{background:var(--accent-soft);color:var(--accent)}
+    .download-menu small{color:var(--muted)}
+    .download-source{display:none!important}
+    .config-guide-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:16px}
+    .config-guide-card{border:1px solid var(--line);border-radius:8px;background:var(--panel-block-alt);padding:16px}
+    .config-guide-card h3{margin:0 0 8px;font-size:1rem}
+    .config-guide-card p{margin:6px 0}
+    .config-guide-card details{margin:10px 0}
+    .config-guide-card summary{cursor:pointer;font-weight:650}
+    .guide-content{padding-top:8px}
+    .guide-example{overflow-wrap:anywhere;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:.82rem}
+    .guide-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+    #guideExportUrlMd{width:100%}
+    @media(max-width:850px){.config-guide-grid{grid-template-columns:1fr}.guide-actions{grid-template-columns:1fr}}
+    @media(min-width:851px){
+      .markdown .section-title > .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:540px){
+      .markdown .section-title > .toolbar{grid-template-columns:1fr}
+      .download-menu{left:0;right:auto;width:100%}
+    }
+    .app-view[hidden]{display:none!important}
+    .config-view{max-width:960px;margin:0 auto}
+    .config-view .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .config-view h1{font-size:1.55rem;margin:0}.config-view h2{font-size:1.05rem;margin:0 0 8px}
+    .config-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .config-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px}
+    .config-card code{overflow-wrap:anywhere}.config-example{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.82rem}
+    .config-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.config-card table{width:100%;border-collapse:collapse;font-size:.88rem}.config-card th,.config-card td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+    .config-card .button.full{width:100%}
+    @media(max-width:760px){.config-actions{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header class="topbar"><div class="wrap toprow">
-    <div class="brand"><div class="brand-mark" aria-hidden="true">DT</div><div><h1>Document Tables</h1><p>Dicionário de dados local e privado</p></div></div>
-    <div class="top-actions"><span id="saveStatus" class="save-status" data-state="saved" role="status">Verificando armazenamento…</span><button class="button" id="themeButton" type="button" aria-label="Alternar tema"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button><button class="button" id="backupButton" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Exportar backup</span></button><button class="button" id="restoreButton" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg><span>Importar backup</span></button><button class="button" id="expandAllPanels" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Expandir todos os blocos</span></button><button class="button" id="collapseAllPanels" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span>Ocultar todos os blocos</span></button></div>
+    <div class="brand"><div class="brand-mark" aria-hidden="true">CT</div><div><h1>Contract Tables</h1><p>Dicionário de dados local e privado</p></div></div>
+    <div class="top-actions"><span id="saveStatus" class="save-status" data-state="saved" role="status">Verificando armazenamento…</span><button class="button" id="themeButton" type="button" aria-label="Alternar tema" title="Alternar tema"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button><button class="button" id="configButton" type="button" aria-label="Abrir guia de configuração" title="Guia de configuração"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a2 2 0 0 0 .4 2.2l.1.1-2.8 2.8-.1-.1a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.2 1.8v.2h-4v-.2A2 2 0 0 0 8.4 19a2 2 0 0 0-2.2.4l-.1.1-2.8-2.8.1-.1A2 2 0 0 0 3.8 15a2 2 0 0 0-1.8-1.2h-.2v-4H2a2 2 0 0 0 1.8-1.2 2 2 0 0 0-.4-2.2l-.1-.1L6.1 3.5l.1.1A2 2 0 0 0 8.4 4a2 2 0 0 0 1.2-1.8v-.2h4v.2A2 2 0 0 0 14.8 4a2 2 0 0 0 2.2-.4l.1-.1 2.8 2.8-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.2v4h-.2A2 2 0 0 0 19.4 15z"/></svg></button><button class="button" id="backupButton" type="button" hidden><span>Exportar backup</span></button><button class="button" id="restoreButton" type="button" hidden><span>Importar backup</span></button><button class="button" id="expandAllPanels" type="button" aria-label="Expandir todos os blocos" title="Expandir todos os blocos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Expandir todos os blocos</span></button><button class="button" id="collapseAllPanels" type="button" aria-label="Ocultar todos os blocos" title="Ocultar todos os blocos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span>Ocultar todos os blocos</span></button></div>
   </div></header>
-  <main class="wrap grid">
+  <main class="wrap grid app-view" id="mainApp">
     <section class="panel" aria-labelledby="importTitle">
       <div class="section-title"><div><h2 id="importTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>Importar amostra dos dados</h2><p>O arquivo é analisado neste navegador e não é enviado a nenhum servidor.</p></div><span id="fileName" class="hint">Nenhum arquivo selecionado</span></div>
       <div id="dropZone" class="upload" tabindex="0" role="button" aria-label="Solte um CSV ou selecione um arquivo">
@@ -93,12 +336,17 @@
             <div class="field"><label for="fileFormat">Formato do arquivo<span id="fileReq" class="req" aria-hidden="true">*</span></label><select id="fileFormat" data-src="formatoArquivo"></select><span id="fileHint" class="hint"></span></div>
             <div class="field"><label for="sourceStatus">Status de validação da origem<span class="req" aria-hidden="true">*</span></label><select id="sourceStatus" data-src="statusValidacaoOrigem" aria-required="true"></select><span id="sourceStatusHint" class="hint"></span></div>
             <div class="field" id="failureField" hidden><label for="failureReason">Motivo da falha de validação</label><input id="failureReason" data-general="motivoFalhaValidacao" placeholder="Descreva o motivo, se conhecido"></div>
+            <div class="field"><label for="dataLayer">Camada</label><select id="dataLayer" data-general="camada"><option value="">Não informado</option><option value="raw">raw</option><option value="trusted">trusted</option><option value="analytics">analytics</option></select></div>
+            <div class="field"><label for="slaSchedule">Frequência / SLA</label><input id="slaSchedule" data-general="sla" placeholder="ex.: diário 06:00 BRT"></div>
           </div>
         </div>
-        <div class="field full"><label for="owner">Responsável</label><input id="owner" data-general="responsavel"></div>
+        <div class="field"><label for="datasetId">ID do dataset (catalog key)</label><input id="datasetId" data-general="datasetId" placeholder="ex.: agg_daily_fares"></div>
+        <div class="field"><label for="owner">Responsável</label><input id="owner" data-general="responsavel"></div>
         <div class="field full"><label for="granularity">Granularidade da tabela</label><textarea id="granularity" data-general="granularidade" placeholder="O que representa cada registro?"></textarea></div>
         <div class="field"><label for="validationStatus">Status de validação da documentação</label><select id="validationStatus" data-general="statusValidacao" data-options="statusValidacao"></select></div>
         <div class="field"><label for="sensitivity">Classificação de sensibilidade</label><select id="sensitivity" data-general="sensibilidade" data-options="sensibilidade" data-empty="Não informado"></select></div>
+        <div class="field"><label for="reviewedBy">Aprovado por (revisor)</label><input id="reviewedBy" data-general="revisorHumano" placeholder="Nome do responsável"></div>
+        <div class="field"><label for="approvalDate">Data de aprovação</label><input id="approvalDate" data-general="dataAprovacao" type="date"></div>
         <div class="field"><label for="docVersion">Versão da documentação</label><input id="docVersion" data-general="versaoDocumentacao"></div>
         <div class="field"><label for="updatedAt">Data de atualização</label><input id="updatedAt" readonly aria-describedby="updatedHint"><span id="updatedHint" class="hint">Atualizada automaticamente a cada alteração.</span></div>
         <div class="field full"><label for="relatedInput">Objetos relacionados</label>
@@ -114,7 +362,7 @@
       <div id="columnList" class="column-list"><div class="empty">Importe um CSV para analisar as colunas.</div></div>
     </section>
     <section class="panel markdown" aria-labelledby="markdownTitle">
-      <div class="section-title"><div><h2 id="markdownTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>Dicionário em Markdown</h2><p>Atualizado automaticamente. Texto selecionável para revisão.</p></div><div class="toolbar"><button class="button" id="copyMarkdown" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></button><button class="button primary" id="downloadMarkdown" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar Markdown</span></button><button class="button primary" id="downloadCsv" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Baixar CSV normalizado</span></button><button class="button primary" id="downloadSemantic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg><span>Baixar dataset.semantic.json</span></button></div></div>
+      <div class="section-title"><div><h2 id="markdownTitle"><svg class="ico block-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>Dicionário em Markdown</h2><p>Atualizado automaticamente. Texto selecionável para revisão.</p></div><div class="toolbar"><button class="button" id="copyMarkdown" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar</span></button><div class="download-picker"><button class="button primary" id="downloadMenuButton" type="button" aria-haspopup="menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar arquivos</span></button><div class="download-menu" id="downloadMenu" role="menu" hidden><button type="button" role="menuitem" data-download-target="downloadMarkdown"><span>Markdown</span><small>.md</small></button><button type="button" role="menuitem" data-download-target="downloadCsv"><span>CSV normalizado</span><small>.csv</small></button><button type="button" role="menuitem" data-download-target="downloadSemantic"><span>Dataset semântico</span><small>.json</small></button><button type="button" role="menuitem" data-download-target="downloadCatalogYaml"><span>Catalog</span><small>.yml</small></button><button type="button" role="menuitem" data-download-target="downloadAgentsMd"><span>AGENTS</span><small>.md</small></button></div></div><button class="button primary download-source" id="downloadMarkdown" type="button"><span>Baixar Markdown</span></button><button class="button primary download-source" id="downloadCsv" type="button"><span>Baixar CSV normalizado</span></button><button class="button primary download-source" id="downloadSemantic" type="button"><span>Baixar JSON</span></button><button class="button primary download-source" id="downloadCatalogYaml" type="button"><span>Baixar catalog.yml</span></button><button class="button primary download-source" id="downloadAgentsMd" type="button"><span>Baixar AGENTS.md</span></button></div></div>
       <textarea id="markdownOutput" aria-label="Visualização Markdown" spellcheck="false"></textarea>
     </section>
     <section class="panel" aria-labelledby="projectsTitle">
@@ -123,6 +371,34 @@
       <div id="projectList" class="project-list" style="margin-top:12px"></div>
     </section>
     <p class="hint">A persistência do navegador não é um backup permanente. O navegador pode limpar os dados, e o armazenamento de páginas abertas como arquivo pode variar.</p>
+  </main>
+  <main class="wrap app-view config-view" id="configView" hidden>
+    <div class="top"><div><h1>Guia de configuração</h1><p class="hint">Preenchimento por URL e gerenciamento de backups.</p></div><button class="button" id="closeConfig" type="button">Voltar</button></div>
+    <div class="config-grid">
+      <aside class="config-card">
+        <h2>Backups</h2>
+        <p class="hint">Exporte todos os projetos ou importe um backup JSON.</p>
+        <div class="config-actions">
+          <button class="button primary" id="configExportBackup" type="button">Exportar backup</button>
+          <button class="button" id="configImportBackup" type="button">Importar backup</button>
+        </div>
+        <button class="button full" id="configExportGuide" type="button">Exportar guia em Markdown</button>
+      </aside>
+      <section class="config-card">
+        <h2>Preenchimento por URL</h2>
+        <p>Use <code>?chave=valor</code> para preencher o projeto ativo. Codifique os valores para URL.</p>
+        <h2 style="margin-top:18px">Campos disponíveis</h2>
+        <table>
+          <tr><th>Grupo</th><th>Parâmetros</th></tr>
+          <tr><td>Gerais</td><td><code>nomeProjeto, descricao, nomeObjetoCompleto, origemDetalhe, responsavel, datasetId, granularidade, camada, sla, statusValidacao, sensibilidade, revisorHumano, dataAprovacao, versaoDocumentacao</code></td></tr>
+          <tr><td>Origem</td><td><code>origemTipo, tipoOrigem, tipoConexao, formatoArquivo, statusValidacaoOrigem</code></td></tr>
+          <tr><td>Análise</td><td><code>delimitador, formatoData, separadorDecimal, codificacao, valoresNulos, possuiCabecalho</code></td></tr>
+        </table>
+        <p class="hint">Seleção de CSV continua exigindo interação do navegador por segurança.</p>
+        <h2 style="margin-top:18px">Exemplo</h2>
+        <div class="config-example">index.html?nomeProjeto=Pedidos&amp;descricao=Pedidos%20di%C3%A1rios&amp;nomeObjetoCompleto=banco.schema.pedidos&amp;possuiCabecalho=true</div>
+      </section>
+    </div>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
   <script>
@@ -172,12 +448,14 @@
     const byId = id => document.getElementById(id);
     const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     const now = () => new Date().toISOString();
-    const blankInfo = () => ({ descricao:"", nomeObjetoCompleto:"", origemTipo:"Banco de dados", origemDetalhe:"",
+    const blankInfo = () => ({ descricao:"", nomeObjetoCompleto:"", datasetId:"", camada:"", sla:"", revisorHumano:"", dataAprovacao:"",
+      origemTipo:"Banco de dados", origemDetalhe:"",
       responsavel:"", observacoes:"", granularidade:"", versaoDocumentacao:"1.0",
       statusValidacao:"Não validado", sensibilidade:"", tipoOrigem:"", formatoArquivo:"", tipoConexao:"", objetosRelacionados:[],
       statusValidacaoOrigem:"Não validada", dataValidacaoOrigem:"", motivoFalhaValidacao:"", indicadores:[] });
     const blankDoc = () => ({ nomeExibicao:"", tipoDocumentado:"", descricao:"", regraNegocio:"", origem:"", observacoes:"",
-      tipoSemantico:"", papelColuna:"Não definido", obrigatoriedade:"Não definido", agregacao:"", validado:false });
+      tipoSemantico:"", papelColuna:"Não definido", obrigatoriedade:"Não definido", agregacao:"", regrasCheck:"", chavePrimaria:false, validado:false });
+    const primaryKeyNames = project => (project?.colunas || []).filter(column => Boolean(column.documentacao?.chavePrimaria)).map(column => column.nomeOriginal);
     const OPTIONS = {
       statusValidacao:["Não validado","Em validação","Validado"],
       sensibilidade:["Público","Interno","Confidencial","Restrito"],
@@ -659,7 +937,7 @@
       if (!project) return null;
       const info = project.informacoesGerais || blankInfo(), summary = project.estatisticasGerais || {};
       return {
-        object: { full_name: nul(info.nomeObjetoCompleto) },
+        object: { full_name: nul(info.nomeObjetoCompleto), dataset_id: nul(info.datasetId), layer: nul(info.camada) },
         source: {
           type: nul(info.origemTipo), location: nul(info.origemDetalhe), connection_type: nul(info.tipoConexao),
           validation: { status: nul(info.statusValidacaoOrigem) ?? NOT_VALIDATED, last_validated_at: nul(info.dataValidacaoOrigem), failure_reason: nul(info.motivoFalhaValidacao) }
@@ -669,7 +947,9 @@
         documentation: {
           version: nul(info.versaoDocumentacao), updated_at: project.atualizadoEm || null, responsible: nul(info.responsavel),
           validation_status: nul(info.statusValidacao) ?? "Não validado", sensitivity: nul(info.sensibilidade),
-          description: nul(info.descricao), notes: nul(info.observacoes)
+          description: nul(info.descricao), notes: nul(info.observacoes), owner: nul(info.responsavel),
+          sla: nul(info.sla), reviewed_by: nul(info.revisorHumano), approval_date: nul(info.dataAprovacao),
+          primary_key: primaryKeyNames(project)
         },
         indicators: (Array.isArray(info.indicadores) ? info.indicadores : []).map(indicator => ({ name: nul(indicator.nome), query: nul(indicator.query) })),
         extraction: { type: nul(info.tipoOrigem), file_format: nul(info.formatoArquivo) },
@@ -687,6 +967,8 @@
             null_percentage: stat.percentualNulos ?? null,
             semantic_type: nul(doc.tipoSemantico), column_role: nul(doc.papelColuna), required: nul(doc.obrigatoriedade),
             aggregation: nul(doc.agregacao), description: nul(doc.descricao), business_rule: nul(doc.regraNegocio),
+            checks: String(doc.regrasCheck || "").split(",").map(value => value.trim()).filter(Boolean),
+            primary_key: Boolean(doc.chavePrimaria),
             candidate_primary_key: unique, ai_context: aiContext(doc),
             validated: Boolean(doc.validado), information_source: nul(doc.origem), notes: nul(doc.observacoes),
             observed: {
@@ -721,6 +1003,8 @@
         button.setAttribute("aria-expanded", String(!collapsed));
         button.setAttribute("aria-label", collapsed ? "Expandir bloco" : "Ocultar bloco");
         button.setAttribute("title", collapsed ? "Expandir bloco" : "Ocultar bloco");
+        const arrow = button.querySelector(".arrow");
+        if (arrow) arrow.textContent = collapsed ? "+" : "−";
       }
     }
     function setupPanelToggles() {
@@ -730,7 +1014,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "panel-toggle";
-        button.innerHTML = '<span class="arrow" aria-hidden="true">▼</span>';
+        button.innerHTML = '<span class="arrow" aria-hidden="true">−</span>';
         button.setAttribute("aria-label", "Ocultar bloco");
         button.setAttribute("aria-expanded", "true");
         button.addEventListener("click", event => { event.stopPropagation(); setPanelCollapsed(panel, !panel.classList.contains("collapsed")); });
@@ -830,6 +1114,7 @@
           ["papelColuna","Papel da coluna","select",OPTIONS.papelColuna],
           ["obrigatoriedade","Obrigatoriedade","select",OPTIONS.obrigatoriedade],
           ["agregacao","Regra de agregação","select",["",...OPTIONS.agregacao]],
+          ["regrasCheck","Regras de check (separadas por vírgula)","textarea"],
           ["descricao","Descrição semântica","textarea"],["regraNegocio","Regra de negócio","textarea"],
           ["origem","Origem da informação","input"],["observacoes","Observações","textarea"]
         ];
@@ -856,6 +1141,12 @@
             aiBox.append(strong,p); fields.append(aiBox);
           }
         }
+        const pkField = document.createElement("div"); pkField.className = "check";
+        const pkInput = document.createElement("input"); pkInput.type = "checkbox"; pkInput.checked = Boolean(doc.chavePrimaria);
+        pkInput.id = `doc-${column.id}-chavePrimaria`; pkInput.dataset.columnId = column.id; pkInput.dataset.docKey = "chavePrimaria";
+        pkInput.addEventListener("change", updateColumnDoc);
+        const pkLabel = document.createElement("label"); pkLabel.htmlFor = pkInput.id; pkLabel.textContent = "É chave primária";
+        pkField.append(pkInput,pkLabel); fields.append(pkField);
         const validField = document.createElement("div"); validField.className = "check";
         const validInput = document.createElement("input"); validInput.type = "checkbox"; validInput.checked = Boolean(doc.validado);
         validInput.id = `doc-${column.id}-validado`; validInput.dataset.columnId = column.id; validInput.dataset.docKey = "validado";
@@ -999,7 +1290,17 @@
     function updateGeneral(event) {
       const project = activeProject(); if (!project) return;
       const target = event.currentTarget;
-      if (target.dataset.general) project.informacoesGerais[target.dataset.general] = target.value;
+      if (target.dataset.general) {
+        if (target.dataset.general === "statusValidacao" && target.value === "Validado") {
+          const issues = auditContract(project);
+          if (issues.length) {
+            target.value = project.informacoesGerais.statusValidacao || "Não validado";
+            notify(`Validação bloqueada. Pendências: ${issues.join(" ")}`, true);
+            return;
+          }
+        }
+        project.informacoesGerais[target.dataset.general] = target.value;
+      }
       if (["origemDetalhe","nomeObjetoCompleto"].includes(target.dataset.general)) {
         if (resetSourceValidation(project.informacoesGerais)) refreshSourceFields();
         refreshFormatWarnings(); // aviso de formato em tempo real (não bloqueia)
@@ -1629,6 +1930,140 @@
       return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(r.error||new Error("Falha ao ler o arquivo."));r.readAsText(file);});
     }
     function safeFileName(name) { return String(name||"DICIONARIO").replace(/\.[^.]+$/,"").replace(/[<>:"/\\|?*\x00-\x1f]/g,"_").trim()||"DICIONARIO"; }
+    const yamlEsc = value => JSON.stringify(String(value ?? ""));
+    function auditContract(project) {
+      const info = project?.informacoesGerais || blankInfo(), issues = [];
+      if (!String(info.responsavel || "").trim()) issues.push("Responsável (owner) não informado.");
+      if (!String(info.nomeObjetoCompleto || "").trim()) issues.push("Nome do objeto completo não informado.");
+      if (!primaryKeyNames(project).length) issues.push("Chave(s) primária(s) não informada(s).");
+      const missingDesc = (project?.colunas || []).filter(column => !String(column.documentacao?.descricao || "").trim()).map(column => column.nomeOriginal);
+      if (missingDesc.length) issues.push(`Colunas sem descrição (${missingDesc.length}): ${missingDesc.slice(0,5).join(", ")}${missingDesc.length > 5 ? "…" : ""}`);
+      const longSql = (info.indicadores || []).filter(indicator => String(indicator.query || "").split(/\r?\n/).some(line => line.length > 120));
+      if (longSql.length) issues.push(`Indicador com linha SQL > 120 chars: ${longSql.map(indicator => indicator.nome || "sem nome").join(", ")}`);
+      return issues;
+    }
+    function buildCatalogYaml(project) {
+      const info = project.informacoesGerais || blankInfo();
+      const key = (info.datasetId || project.nomeProjeto || "dataset").trim().toLowerCase().replace(/[^a-z0-9_]+/g, "_");
+      const pks = primaryKeyNames(project);
+      const lines = ["datasets:", `  ${key}:`, `    layer: ${yamlEsc(info.camada || "raw")}`, `    format: ${yamlEsc(info.formatoArquivo || "CSV")}`,
+        `    uri: ${yamlEsc(info.origemDetalhe || project.nomeArquivo || "")}`, `    object_name: ${yamlEsc(info.nomeObjetoCompleto || "")}`,
+        `    owner: ${yamlEsc(info.responsavel || "")}`, `    sla: ${yamlEsc(info.sla || "")}`, "    contract:",
+        `      status: ${yamlEsc(info.statusValidacao || "Não validado")}`, `      reviewed_by: ${yamlEsc(info.revisorHumano || "")}`,
+        `      approved_at: ${yamlEsc(info.dataAprovacao || "")}`, `      updated_at: ${yamlEsc(project.atualizadoEm || "")}`,
+        `      primary_key: [${pks.map(yamlEsc).join(", ")}]`, "      columns:"];
+      for (const column of project.colunas) {
+        const stat = column.estatisticas || {}, doc = column.documentacao || blankDoc();
+        const checks = String(doc.regrasCheck || "").split(",").map(value => value.trim()).filter(Boolean);
+        lines.push(`        - name: ${yamlEsc(column.nomeOriginal)}`, `          inferred_type: ${yamlEsc(stat.tipoInferido || "")}`,
+          `          documented_type: ${yamlEsc(doc.tipoDocumentado || "")}`, `          required: ${yamlEsc(doc.obrigatoriedade || "Não definido")}`,
+          `          nullable: ${Boolean(stat.valoresNulos > 0)}`, `          validated: ${Boolean(doc.validado)}`,
+          `          description: ${yamlEsc(doc.descricao || "")}`, `          checks: [${checks.map(yamlEsc).join(", ")}]`);
+      }
+      return lines.join("\n") + "\n";
+    }
+    function buildAgentsSnippet(project) {
+      const info = project.informacoesGerais || blankInfo();
+      const key = info.datasetId || project.nomeProjeto || "dataset";
+      const primaryKeys = primaryKeyNames(project).join(", ") || "Não informada";
+      const cols = project.colunas.map(column => {
+        const doc = column.documentacao || blankDoc(), stat = column.estatisticas || {};
+        return `- \`${column.nomeOriginal}\` (${doc.tipoDocumentado || stat.tipoInferido || "?"} | ${doc.papelColuna || "Não definido"}): ${doc.descricao || "PENDENTE"}${doc.regrasCheck ? ` [checks: ${doc.regrasCheck}]` : ""}`;
+      });
+      return ["# AGENTS.md — Contrato do Dataset `" + key + "`",
+        `- **Owner:** ${info.responsavel || "Não informado"} | **Camada:** ${info.camada || "Não informado"} | **Status:** ${info.statusValidacao || "Não validado"}`,
+        `- **PK:** ${primaryKeys} | **SLA:** ${info.sla || "Não informado"} | **Aprovado por:** ${info.revisorHumano || "Não informado"} | **Data:** ${info.dataAprovacao || "Não informada"}`,
+        `- **Origem:** ${info.origemDetalhe || project.nomeArquivo || "Não informada"}`, "", "## Colunas e regras",
+        ...(cols.length ? cols : ["- Nenhuma coluna carregada."]), "", "## Restrições de CI",
+        "- Não alterar schemas sem atualizar o contrato e os testes com fixtures.",
+        "- Manter expressões de filtro/SQL dentro do limite de 120 caracteres por linha."].join("\n");
+    }
+    function parseYamlScalar(text) {
+      text = text.trim();
+      if (!text) return "";
+      if (/^\[.*\]$/.test(text) || /^".*"$/.test(text)) {
+        try { return JSON.parse(text); } catch {}
+      }
+      if (text === "true") return true;
+      if (text === "false") return false;
+      if (/^-?\d+(?:\.\d+)?$/.test(text)) return Number(text);
+      return text;
+    }
+    function parseCatalogYaml(text) {
+      const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim());
+      const datasetsIndex = lines.findIndex(line => /^datasets\s*:/.test(line));
+      if (datasetsIndex < 0) throw new Error("YAML não contém a seção datasets.");
+      let datasetName = "", blockStart = -1;
+      for (let i = datasetsIndex + 1; i < lines.length; i++) {
+        const match = lines[i].match(/^  ([A-Za-z0-9_-]+)\s*:$/);
+        if (match) { datasetName = match[1]; blockStart = i; break; }
+      }
+      if (!datasetName) throw new Error("Nenhum dataset encontrado no catalog.yml.");
+      const datasetLines = [];
+      for (let i = blockStart + 1; i < lines.length; i++) {
+        const indent = lines[i].search(/\S|$/);
+        if (indent <= 2) break;
+        datasetLines.push(lines[i]);
+      }
+      const result = { datasetId:datasetName, informacoesGerais:{}, colunas:[] };
+      const contractIndex = datasetLines.findIndex(line => /^\s{4}contract:\s*$/.test(line));
+      for (const line of datasetLines) {
+        const field = line.match(/^\s{4}([a-z_]+):\s*(.*)$/);
+        if (!field) continue;
+        const key = field[1], value = parseYamlScalar(field[2]);
+        if (["layer","format","uri","object_name","owner","sla"].includes(key)) {
+          const map = {layer:"camada",format:"formatoArquivo",uri:"origemDetalhe",object_name:"nomeObjetoCompleto",owner:"responsavel",sla:"sla"};
+          result.informacoesGerais[map[key]] = value;
+        }
+      }
+      if (contractIndex >= 0) {
+        for (const line of datasetLines.slice(contractIndex + 1)) {
+          if (/^\s{6}columns:\s*$/.test(line)) break;
+          const field = line.match(/^\s{6}([a-z_]+):\s*(.*)$/);
+          if (!field) continue;
+          const map = {status:"statusValidacao",reviewed_by:"revisorHumano",approved_at:"dataAprovacao",primary_key:"chavesPrimarias"};
+          let value = parseYamlScalar(field[2]);
+          if (field[1] === "primary_key" && Array.isArray(value)) value = value.join(", ");
+          if (map[field[1]]) result.informacoesGerais[map[field[1]]] = value;
+        }
+      }
+      let inColumns = false, currentColumn = null;
+      for (const line of datasetLines) {
+        if (/^\s{6}columns:\s*$/.test(line)) { inColumns = true; continue; }
+        if (!inColumns) continue;
+        const item = line.match(/^\s{8}- name:\s*(.*)$/);
+        if (item) {
+          if (currentColumn) result.colunas.push(currentColumn);
+          currentColumn = { nomeOriginal: parseYamlScalar(item[1]), documentacao:{} };
+          continue;
+        }
+        const field = line.match(/^\s{10}([a-z_]+):\s*(.*)$/);
+        if (field && currentColumn) {
+          let value = parseYamlScalar(field[2]);
+          const map = {description:"descricao",documented_type:"tipoDocumentado",required:"obrigatoriedade",validated:"validado",checks:"regrasCheck"};
+          if (field[1] === "checks" && Array.isArray(value)) value = value.join(", ");
+          if (map[field[1]]) currentColumn.documentacao[map[field[1]]] = value;
+        }
+      }
+      if (currentColumn) result.colunas.push(currentColumn);
+      return result;
+    }
+    function mergeContractData(project, data) {
+      if (data.informacoesGerais && typeof data.informacoesGerais === "object") Object.assign(project.informacoesGerais, data.informacoesGerais);
+      if (data.datasetId) project.informacoesGerais.datasetId = data.datasetId;
+      const importedPrimaryKeys = String(data.informacoesGerais?.chavesPrimarias || "").split(",").map(value => value.trim()).filter(Boolean);
+      const columns = Array.isArray(data.colunas) ? data.colunas : [];
+      for (const incoming of columns) {
+        const name = incoming.name ?? incoming.nomeOriginal;
+        const column = project.colunas.find(item => item.nomeOriginal === name);
+        if (!column) continue;
+        const doc = incoming.documentacao && typeof incoming.documentacao === "object" ? incoming.documentacao : incoming;
+        Object.assign(column.documentacao, doc);
+      }
+      for (const column of project.colunas) {
+        if (importedPrimaryKeys.length) column.documentacao.chavePrimaria = importedPrimaryKeys.includes(column.nomeOriginal);
+      }
+    }
     function exportProject(project) {
       if(!project)return;
       downloadBlob(`${safeFileName(project.nomeProjeto)}_PROJETO.json`,JSON.stringify(project,null,2),"application/json;charset=utf-8");
@@ -1656,6 +2091,48 @@
         else notify(`Importação concluída: ${normalized.length} projeto(s). Selecione o CSV original se quiser reanalisar.`);
       }catch(error){notify(`Falha ao importar: ${error.message}`,true);}
     }
+    async function importContractFile(file) {
+      try {
+        let text = await readFileText(file);
+        text = text.replace(/^\uFEFF/, "");
+        let data;
+        if (/\.ya?ml$/i.test(file.name)) data = parseCatalogYaml(text);
+        else {
+          let parsed;
+          try { parsed = JSON.parse(text); } catch { throw new Error("JSON de contrato inválido."); }
+          if (parsed.datasets && typeof parsed.datasets === "object") {
+            const key = Object.keys(parsed.datasets)[0], dataset = parsed.datasets[key] || {}, contract = dataset.contract || {};
+            data = {datasetId:key, informacoesGerais:{
+              camada:dataset.layer, formatoArquivo:dataset.format, origemDetalhe:dataset.uri, nomeObjetoCompleto:dataset.object_name,
+              responsavel:dataset.owner, sla:dataset.sla, statusValidacao:contract.status, revisorHumano:contract.reviewed_by,
+              dataAprovacao:contract.approved_at || contract.approvedAt, chavesPrimarias:Array.isArray(contract.primary_key)?contract.primary_key.join(", "):contract.primary_key
+            }, colunas:(contract.columns || []).map(column => ({nomeOriginal:column.name, documentacao:{
+              tipoDocumentado:column.documented_type, obrigatoriedade:column.required, descricao:column.description,
+              validado:column.validated, regrasCheck:Array.isArray(column.checks)?column.checks.join(", "):column.checks
+            }}))};
+          } else if (parsed.object || parsed.documentation || parsed.columns) {
+            const info = parsed.documentation || {}, object = parsed.object || {};
+            data = {datasetId:object.dataset_id, informacoesGerais:{
+              datasetId:object.dataset_id, camada:object.layer, nomeObjetoCompleto:object.full_name,
+              responsavel:info.responsible || info.owner, sla:info.sla, revisorHumano:info.reviewed_by,
+              dataAprovacao:info.approved_at || info.approvedAt || info.appearance_date || info.appearanceDate || info.approval_date,
+              chavesPrimarias:Array.isArray(info.primary_key)?info.primary_key.join(", "):info.primary_key,
+              statusValidacao:info.validation_status
+            }, colunas:(parsed.columns || []).map(column => ({nomeOriginal:column.name, documentacao:{
+              tipoDocumentado:column.data_type_documented, obrigatoriedade:column.required, descricao:column.description,
+              validado:column.validated, regrasCheck:Array.isArray(column.checks)?column.checks.join(", "):column.checks
+            }}))};
+          } else data = parsed;
+        }
+        const project = activeProject();
+        if (!project) throw new Error("Nenhum projeto ativo.");
+        mergeContractData(project, data);
+        project.atualizadoEm = now();
+        renderProject();
+        scheduleSave();
+        notify("Contrato importado e mesclado no projeto ativo.");
+      } catch (error) { notify(`Falha ao importar contrato: ${error.message}`, true); }
+    }
     function acceptCSV(file) {
       if(!file)return;
       if(!/\.csv$/i.test(file.name)&&file.type!=="text/csv"){byId("analysisMessage").hidden=false;byId("analysisMessage").className="notice error";byId("analysisMessage").textContent="Selecione um arquivo CSV.";return;}
@@ -1674,6 +2151,51 @@
       scheduleSave();
       if(currentFile)runAnalysis(currentFile);
     }
+    function applyUrlParameters() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.toString()) return;
+      const project = activeProject();
+      if (!project) return;
+      const info = project.informacoesGerais;
+      let applied = 0;
+
+      document.querySelectorAll("[data-general]").forEach(el => {
+        const key = el.dataset.general;
+        if (!key || !params.has(key)) return;
+        const value = params.get(key);
+        info[key] = value;
+        setValue(el.id, value);
+        applied++;
+      });
+      document.querySelectorAll("[data-src]").forEach(el => {
+        const key = el.dataset.src;
+        if (!key || !params.has(key)) return;
+        info[key] = params.get(key);
+        applied++;
+      });
+      if (params.has("nomeProjeto")) {
+        project.nomeProjeto = params.get("nomeProjeto");
+        applied++;
+      }
+
+      const config = project.configuracoes;
+      if (params.has("delimitador")) { config.delimitador=params.get("delimitador"); setValue("delimiter",config.delimitador); applied++; }
+      if (params.has("formatoData")) { config.formatoData=params.get("formatoData"); setValue("dateFormat",config.formatoData); applied++; }
+      if (params.has("separadorDecimal")) { config.separadorDecimal=params.get("separadorDecimal"); setValue("decimalSeparator",config.separadorDecimal); applied++; }
+      if (params.has("codificacao")) { config.codificacao=params.get("codificacao"); setValue("encoding",config.codificacao); applied++; }
+      if (params.has("valoresNulos")) { config.valoresNulos=params.get("valoresNulos").split(",").map(v=>v.trim()).filter(Boolean); setValue("nullValues",config.valoresNulos.join(",")); applied++; }
+      if (params.has("possuiCabecalho")) {
+        config.possuiCabecalho=["1","true","sim","yes","s"].includes(params.get("possuiCabecalho").toLowerCase());
+        byId("hasHeader").checked=config.possuiCabecalho;
+        applied++;
+      }
+      refreshSourceFields();
+      refreshFormatWarnings();
+      renderProjects();
+      updateMarkdown();
+      scheduleSave();
+      if (applied) notify(`${applied} parâmetro(s) de URL aplicados ao projeto.`);
+    }
     function initialize() {
       setupPanelToggles();
       fillOptionSelects();
@@ -1685,6 +2207,7 @@
       showStorageNotice();
       if(!projects.length){const project=makeProject(""),hasProject=false;projects.push(project);activeId=project.id;void hasProject;}
       renderProject();
+      applyUrlParameters();
       if(storageAvailable)setSaveStatus("Todas as alterações salvas","saved");
       document.querySelectorAll("[data-general]").forEach(input=>{input.addEventListener("input",updateGeneral);input.addEventListener("change",updateGeneral);});
       byId("addRelated").addEventListener("click", addRelated);
@@ -1729,10 +2252,46 @@
           setTimeout(()=>byId("copyMarkdown").querySelector("span").textContent="Copiar",1800);
         }
       });
+      const downloadMenuButton=byId("downloadMenuButton");
+      const downloadMenu=byId("downloadMenu");
+      const setDownloadMenuOpen=open=>{
+        downloadMenu.hidden=!open;
+        downloadMenuButton.setAttribute("aria-expanded",String(open));
+        if(open)downloadMenu.querySelector("button")?.focus();
+      };
+      downloadMenuButton.addEventListener("click",()=>{
+        setDownloadMenuOpen(downloadMenu.hidden);
+      });
+      downloadMenu.addEventListener("click",event=>{
+        const option=event.target.closest("[data-download-target]");
+        if(!option)return;
+        byId(option.dataset.downloadTarget)?.click();
+        setDownloadMenuOpen(false);
+        downloadMenuButton.focus();
+      });
+      document.addEventListener("click",event=>{
+        if(!event.target.closest(".download-picker"))setDownloadMenuOpen(false);
+      });
+      document.addEventListener("keydown",event=>{
+        if(event.key==="Escape"&& !downloadMenu.hidden){
+          setDownloadMenuOpen(false);
+          downloadMenuButton.focus();
+        }
+      });
       byId("downloadMarkdown").addEventListener("click",()=>downloadBlob(`${safeFileName(activeProject()?.nomeArquivo||activeProject()?.nomeProjeto)}_DICIONARIO_DADOS.md`,byId("markdownOutput").value,"text/markdown;charset=utf-8"));
       byId("downloadSemantic").addEventListener("click",()=>{
         const project=activeProject(); if(!project)return;
         downloadBlob(`${safeFileName(project.nomeArquivo||project.nomeProjeto)}.semantic.json`,JSON.stringify(buildSemanticJson(project),null,2),"application/json;charset=utf-8");
+      });
+      byId("downloadCatalogYaml").addEventListener("click",()=>{
+        const project=activeProject(); if(!project)return;
+        const issues=auditContract(project);
+        if(issues.length)notify(`Catalog exportado com pendências: ${issues.join(" ")}`,true);
+        downloadBlob("catalog.yml",buildCatalogYaml(project),"text/yaml;charset=utf-8");
+      });
+      byId("downloadAgentsMd").addEventListener("click",()=>{
+        const project=activeProject(); if(!project)return;
+        downloadBlob("AGENTS.md",buildAgentsSnippet(project),"text/markdown;charset=utf-8");
       });
       byId("backupButton").addEventListener("click",()=>{
         if(dirty)persistNow();
@@ -1761,6 +2320,36 @@
       byId("themeButton").addEventListener("click",()=>{
         const root=document.documentElement,next=root.dataset.theme==="dark"?"light":"dark";
         root.dataset.theme=next;try{localStorage.setItem("csv-data-dictionary.theme",next);}catch{}
+      });
+      const showConfig=(open)=>{
+        byId("mainApp").hidden=open;
+        byId("configView").hidden=!open;
+        if(open){window.scrollTo(0,0);byId("closeConfig").focus();}
+      };
+      byId("configButton").addEventListener("click",()=>showConfig(true));
+      byId("closeConfig").addEventListener("click",()=>showConfig(false));
+      byId("configExportBackup").addEventListener("click",()=>byId("backupButton").click());
+      byId("configImportBackup").addEventListener("click",()=>byId("restoreButton").click());
+      byId("configExportGuide").addEventListener("click",()=>{
+        const text=`# Contract Tables - Guia de configuração
+
+Use parâmetros de consulta para preencher o projeto ativo.
+
+## Campos gerais
+\`nomeProjeto, descricao, nomeObjetoCompleto, origemDetalhe, responsavel, datasetId, granularidade, camada, sla, statusValidacao, sensibilidade, revisorHumano, dataAprovacao, versaoDocumentacao\`
+
+## Origem
+\`origemTipo, tipoOrigem, tipoConexao, formatoArquivo, statusValidacaoOrigem\`
+
+## Configuração de análise
+\`delimitador, formatoData, separadorDecimal, codificacao, valoresNulos, possuiCabecalho\`
+
+## Exemplo
+\`index.html?nomeProjeto=Pedidos&descricao=Pedidos%20di%C3%A1rios&nomeObjetoCompleto=banco.schema.pedidos&possuiCabecalho=true\`
+
+Codifique os valores para URL. Campos de lista devem usar opções válidas da interface. A seleção de CSV requer interação do navegador.
+`;
+        downloadBlob("CONTRACT_TABLES_CONFIGURACAO.md",text,"text/markdown;charset=utf-8");
       });
       try{const theme=localStorage.getItem("csv-data-dictionary.theme");if(theme==="dark")document.documentElement.dataset.theme="dark";}
       catch{}

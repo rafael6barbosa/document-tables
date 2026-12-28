@@ -1,8 +1,8 @@
-# Document Tables
+# Contract Tables
 
 ## Português
 
-Document Tables é uma aplicação web estática, offline e sem dependências para analisar arquivos CSV e montar dicionários de dados.
+Contract Tables é uma aplicação web estática, offline e sem dependências para analisar arquivos CSV e montar dicionários de dados.
 
 ### Uso
 
@@ -40,7 +40,7 @@ A aplicação não envia o CSV para um servidor. O comportamento do `localStorag
 
 ## English
 
-Document Tables is an offline, dependency-free, static web application for analyzing CSV files and building data dictionaries.
+Contract Tables is an offline, dependency-free, static web application for analyzing CSV files and building data dictionaries.
 
 ### Usage
 
